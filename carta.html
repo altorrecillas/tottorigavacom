@@ -21,51 +21,15 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@200&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css">
 
 <style>
-  :root {
-    --black: #0a0806;
-    --dark: #111009;
-    --surface: #16140f;
-    --gold: #c9a96e;
-    --gold-light: #e4c98a;
-    --gold-muted: #7a6240;
-    --cream: #f0e8d8;
-    --cream-dim: #a89878;
-    --white: #faf6ef;
-    --sello: #b5342c;
-    --lamina: linear-gradient(135deg,#a8874d 0%,#e4c98a 30%,#c9a96e 48%,#f2e0b0 66%,#b8945a 100%);
-    --lamina-viva: linear-gradient(135deg,#bd9a5c 0%,#f0dca8 30%,#e4c98a 48%,#fdf0cc 66%,#c9a96e 100%);
-    --relieve: 0 1px 0 rgba(255,240,200,.34) inset;
-  }
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--black); color: var(--cream);
-    font-family: 'Montserrat', sans-serif; font-weight: 300;
-    overflow-x: hidden;
-  }
-
-  /* NOISE OVERLAY */
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    opacity: .03; pointer-events: none; z-index: 1000;
-  }
-
   /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 500;
     padding: 32px 60px;
     display: flex; align-items: center; justify-content: space-between;
     transition: background .5s, padding .4s;
-  }
-  nav.scrolled {
-    background: rgba(10,8,6,.93); backdrop-filter: blur(14px);
-    padding: 18px 60px; border-bottom: 1px solid rgba(201,169,110,.1);
   }
   .nav-logo {
     font-family: 'Noto Serif JP', serif; font-weight: 200;
@@ -77,26 +41,13 @@
     font-size: 22px; letter-spacing: .15em; color: var(--white);
     font-weight: 300; line-height: 1;
   }
-  .nav-links { display: flex; gap: 44px; list-style: none; }
-  .nav-links a {
-    font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-    color: var(--cream-dim); text-decoration: none; transition: color .3s; position: relative;
-  }
-  .nav-links a::after {
-    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
-    height: 1px; background: var(--gold); transform: scaleX(0);
-    transform-origin: left; transition: transform .35s;
-  }
-  .nav-links a:hover { color: var(--gold-light); }
-  .nav-links a:hover::after { transform: scaleX(1); }
   .nav-links a.active { color: var(--gold); }
   .nav-links a.active::after { transform: scaleX(1); }
   .nav-cta {
-    font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina); box-shadow: var(--relieve); padding: 12px 24px;
-    text-decoration: none; transition: background .3s, box-shadow .3s;
+    text-decoration: none; transition: background .3s, box-shadow .3s; font-weight:400;
   }
-  .nav-cta:hover { background: var(--lamina-viva); }
 
   /* HAMBURGER */
   .hamburger {
@@ -105,14 +56,6 @@
     width: 40px; height: 40px; gap: 5px;
     background: none; border: none; padding: 0; z-index: 600; cursor: pointer;
   }
-  .hamburger span {
-    display: block; width: 24px; height: 1px;
-    background: var(--gold); transition: transform .3s, opacity .3s, width .3s;
-    transform-origin: center;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
   .mobile-menu {
     display: none;
@@ -121,20 +64,17 @@
     flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity .4s ease;
   }
-  .mobile-menu.open { opacity: 1; pointer-events: all; }
   .mobile-menu a {
     font-family: 'Cormorant Garamond', serif; font-size: clamp(28px,8vw,44px);
     font-weight: 300; letter-spacing: .05em; color: var(--cream-dim);
     text-decoration: none; padding: 16px 40px; transition: color .3s;
     border-bottom: 1px solid rgba(201,169,110,.08); width: 100%; text-align: center;
   }
-  .mobile-menu a:last-child { border-bottom: none; }
-  .mobile-menu a:hover { color: var(--gold-light); }
   .mobile-menu .mobile-cta {
     margin-top: 32px; font-family: 'Montserrat', sans-serif;
-    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina); box-shadow: var(--relieve);
-    padding: 18px 48px; border-bottom: none; width: auto;
+    padding: 18px 48px; border-bottom: none; width: auto; font-weight:400;
   }
 
   /* PAGE HERO */
@@ -148,18 +88,23 @@
     background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(201,169,110,.04), transparent 70%);
     pointer-events: none;
   }
-  .page-hero-kanji {
-    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
-    font-family: 'Noto Serif JP', serif; font-size: clamp(100px,14vw,220px); font-weight: 200;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.1);
-    line-height: 1; writing-mode: vertical-rl; user-select: none;
-    animation: fadeInRight 2s ease .3s both;
+  /* Foto a la derecha de la cabecera: solo en ordenador (en tableta y móvil no se muestra) */
+  @media (min-width: 1025px) {
+    .page-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
   }
+  .page-hero-foto {
+    position: relative; z-index: 2; margin: 0; justify-self: end; width: 100%; max-width: 520px; aspect-ratio: 4 / 3;
+    overflow: hidden; border-radius: 12px; border: 1px solid rgba(201,169,110,.32);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.9);
+    animation: fotoEntra 1.2s ease .4s both;
+  }
+  .page-hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.96) saturate(1.1) contrast(1.04); }
+  @keyframes fotoEntra { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
   .page-hero-content { position: relative; z-index: 2; max-width: 660px; }
   .page-tag {
     display: inline-flex; align-items: center; gap: 12px;
-    font-size: 10px; letter-spacing: .35em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 24px; animation: fadeInUp 1s ease .2s both;
+    font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px; animation: fadeInUp 1s ease .2s both; font-weight:400;
   }
   .page-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
   .page-hero h1 {
@@ -167,19 +112,17 @@
     font-weight: 300; line-height: .95; letter-spacing: -.01em; color: var(--white);
     margin-bottom: 20px; animation: fadeInUp 1s ease .4s both;
   }
-  .page-hero h1 em { font-style: italic; color: var(--gold-light); }
   .page-hero p {
-    font-size: 13.5px; line-height: 1.9; color: var(--cream-dim);
+    font-size: 15px; line-height: 1.9; color: var(--cream-dim);
     animation: fadeInUp 1s ease .6s both;
   }
 
   /* SECTION LABEL */
   .section-label {
-    font-size: 9.5px; letter-spacing: .4em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .33em; text-transform: uppercase;
     color: var(--gold); margin-bottom: 16px;
-    display: flex; align-items: center; gap: 16px;
+    display: flex; align-items: center; gap: 16px; font-weight:400;
   }
-  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
   .category-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(60px, 9vw, 120px);
@@ -275,8 +218,8 @@
   }
 
   .dish-desc {
-    font-family: 'Montserrat', sans-serif; font-size: 10.5px;
-    font-weight: 300; color: var(--cream-dim); letter-spacing: .04em;
+    font-family: 'Montserrat', sans-serif; font-size: 12px;
+    font-weight: 400; color: var(--cream-dim); letter-spacing: .04em;
     line-height: 1.5; margin-top: 5px;
   }
   .dish-price {
@@ -295,21 +238,15 @@
   /* BACK LINK */
   .back-link {
     display: inline-flex; align-items: center; gap: 10px;
-    font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--cream-dim); text-decoration: none; transition: color .3s;
-    margin-top: 16px;
+    margin-top: 16px; font-weight:400;
   }
   .back-link svg { transition: transform .3s; }
   .back-link:hover { color: var(--gold); }
   .back-link:hover svg { transform: translateX(-4px); }
 
   /* FOOTER */
-  footer {
-    background: var(--black); padding: 56px 60px;
-    border-top: 1px solid rgba(201,169,110,.1);
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 24px;
-  }
   .footer-logo {
     font-family: 'Cormorant Garamond', serif; font-size: 26px;
     font-weight: 300; color: var(--white); letter-spacing: .1em;
@@ -319,23 +256,16 @@
     font-size: 10px; font-weight: 200; letter-spacing: .4em;
     color: var(--gold-muted); margin-top: 4px; text-transform: uppercase;
   }
-  .footer-links { display: flex; gap: 28px; list-style: none; }
-  .footer-links a {
-    font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--cream-dim); text-decoration: none; transition: color .3s;
-  }
-  .footer-links a:hover { color: var(--gold); }
-  .footer-copy { font-size: 10px; color: var(--gold-muted); letter-spacing: .1em; }
 
   /* PDF DOWNLOAD BUTTON */
   .pdf-btn {
     display: inline-flex; align-items: center; gap: 10px;
-    font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina);
     padding: 14px 28px; text-decoration: none;
     box-shadow: var(--relieve), 0 8px 22px -16px rgba(201,169,110,.8);
     transition: background .3s, transform .3s, box-shadow .3s;
-    margin-top: 24px;
+    margin-top: 24px; font-weight:400;
   }
   .pdf-btn:hover { background: var(--lamina-viva); transform: translateY(-2px); box-shadow: var(--relieve), 0 14px 30px -16px rgba(201,169,110,.9); }
   .pdf-btn svg { flex-shrink: 0; }
@@ -343,20 +273,15 @@
   .hero-actions .back-link { margin-top: 0 !important; }
 
   /* ANIMATIONS */
-  @keyframes fadeInUp   { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
-  @keyframes fadeInRight{ from{opacity:0;transform:translateY(-50%) translateX(40px)} to{opacity:.4;transform:translateY(-50%) translateX(0)} }
-  .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform .9s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
 
   /* ── TABLET (≤1024px) ── */
   @media(max-width:1024px){
     nav { padding: 20px 24px; }
-    nav.scrolled { padding: 14px 24px; }
     .nav-links, .nav-cta { display: none; }
     .hamburger { display: flex; }
     .mobile-menu { display: flex; }
     .page-hero { padding: 130px 24px 60px; }
-    .page-hero-kanji { display: none; }
+    .page-hero-foto { display: none; }
     .carta-section { padding: 72px 24px; }
     .divider-section { margin: 0 24px; }
     .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -369,6 +294,7 @@
   /* ── MOBILE (≤640px) ── */
   @media(max-width:640px){
     .dish-grid { grid-template-columns: repeat(2, 1fr); }
+    .page-tag, .cp-tag { letter-spacing: .2em; }
   }
 
   /* ── VERY SMALL (≤380px) ── */
@@ -380,84 +306,8 @@
     .dish-grid { grid-template-columns: 1fr; }
   }
 
-  /* ── BASE UI: selección, foco, scrollbar ── */
-  img { display: block; }
-  p { text-wrap: pretty; }
-  ::selection { background: var(--gold); color: var(--black); }
-  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-  html { scrollbar-color: #3a3126 var(--black); }
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: var(--black); }
-  ::-webkit-scrollbar-thumb { background: #3a3126; border: 2px solid var(--black); border-radius: 6px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--gold-muted); }
-
-  .skip-link {
-    position: fixed; left: 16px; top: -120px; z-index: 900;
-    background: var(--gold); color: var(--black);
-    font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
-    padding: 14px 22px; text-decoration: none; transition: top .25s;
-  }
-  .skip-link:focus { top: 16px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-    }
-    .reveal { opacity: 1 !important; transform: none !important; }
-  }
-
-  /* ── BARRA DE PROGRESO DE LECTURA ── */
-  .scroll-progress {
-    position: fixed; top: 0; left: 0; height: 2px; width: 100%;
-    transform: scaleX(0); transform-origin: 0 50%;
-    background: linear-gradient(to right, var(--gold-muted), var(--gold-light));
-    z-index: 700; pointer-events: none;
-  }
-
-  /* ── ESTADO ABIERTO / CERRADO ── */
-  .open-status:empty { display: none; }
-  .open-status {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
-    padding: 5px 11px; border: 1px solid rgba(201,169,110,.28);
-    color: var(--cream-dim); white-space: nowrap; vertical-align: middle;
-  }
-  .open-status::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--gold-muted); flex-shrink: 0;
-  }
-  .open-status.is-open { color: #9fd0a4; border-color: rgba(120,190,130,.3); }
-  .open-status.is-open::before { background: #6fbf7a; box-shadow: 0 0 0 3px rgba(111,191,122,.18); animation: pulseDot 2.4s ease-in-out infinite; }
-  .open-status.is-closed { color: #d9a0a0; border-color: rgba(200,120,120,.28); }
-  .open-status.is-closed::before { background: #c56d6d; }
-  @keyframes pulseDot { 0%,100%{box-shadow:0 0 0 3px rgba(111,191,122,.18)} 50%{box-shadow:0 0 0 6px rgba(111,191,122,0)} }
-
   /* ── BARRA DE ACCIONES MÓVIL ── */
-  .mobile-actions { display: none; }
   @media (max-width: 1024px) {
-    .mobile-actions {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 480;
-      padding: 0;
-      background: rgba(10,8,6,.95); backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(201,169,110,.18);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .mobile-actions a {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-      padding: 10px 4px 11px; text-decoration: none; min-height: 58px;
-      font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase;
-      color: var(--cream-dim); transition: color .25s, background .25s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .mobile-actions a + a { box-shadow: inset 1px 0 0 rgba(201,169,110,.1); }
-    .mobile-actions a svg { color: var(--gold); transition: transform .25s; }
-    .mobile-actions a:active { background: rgba(201,169,110,.12); color: var(--gold-light); }
-    .mobile-actions a:active svg { transform: scale(.88); }
-    .ma-wa svg { color: #6fbf7a; }
     body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
     .mobile-menu { padding-bottom: 70px; }
   }
@@ -485,9 +335,11 @@
   .carta-search:focus-within svg { color: var(--gold); }
   .carta-search input {
     flex: 1; min-width: 0; background: none; border: none; outline: none;
-    font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 300;
+    font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 400;
     color: var(--white); letter-spacing: .04em;
   }
+  /* en el móvil, a 16 px: con menos, el iPhone amplía la página al tocar el buscador */
+  @media (max-width: 1024px) { .carta-search input { font-size: 16px; } }
   .carta-search input::placeholder { color: var(--gold-muted); }
   .carta-search input::-webkit-search-cancel-button { display: none; }
   .search-clear {
@@ -507,18 +359,18 @@
   .carta-chips::-webkit-scrollbar { display: none; }
   .chip {
     flex-shrink: 0; white-space: nowrap; text-decoration: none;
-    font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
     color: var(--cream-dim); padding: 9px 15px;
     border: 1px solid rgba(201,169,110,.18);
     transition: color .25s, border-color .25s, background .25s;
-    -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent; font-weight:400;
   }
   .chip:hover { color: var(--gold-light); border-color: rgba(201,169,110,.45); }
   .chip.active { color: var(--black); background: var(--gold); border-color: var(--gold); }
 
   .carta-count {
     padding: 0 60px 11px;
-    font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-muted);
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-muted); font-weight:400;
   }
   .carta-count strong { color: var(--gold-light); font-weight: 400; }
 
@@ -528,14 +380,14 @@
     font-family: 'Noto Serif JP', serif; font-size: 90px; font-weight: 200; line-height: 1;
     color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.2); margin-bottom: 26px; user-select: none;
   }
-  .no-results p { font-size: 13.5px; color: var(--cream-dim); margin-bottom: 30px; }
+  .no-results p { font-size: 15px; color: var(--cream-dim); margin-bottom: 30px; }
   .no-results em { font-style: normal; color: var(--gold-light); }
   .btn-reset {
     font-family: 'Montserrat', sans-serif;
-    font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina); border: none;
     box-shadow: var(--relieve);
-    padding: 15px 32px; cursor: pointer; transition: background .3s, transform .3s;
+    padding: 15px 32px; cursor: pointer; transition: background .3s, transform .3s; font-weight:400;
   }
   .btn-reset:hover { background: var(--lamina-viva); transform: translateY(-2px); }
 
@@ -569,96 +421,11 @@
     .carta-count { padding: 0 16px 10px; }
   }
 
-
-  /* ── VISOR DE FOTOS ── */
-  .lightbox[hidden] { display: none; }
-  .lightbox {
-    position: fixed; inset: 0; z-index: 950;
-    background: rgba(6,5,4,.96); backdrop-filter: blur(20px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    opacity: 0; transition: opacity .28s ease;
-    padding: 72px 24px 40px;
-  }
-  .lightbox.show { opacity: 1; }
-  .lb-figure {
-    display: flex; flex-direction: column; align-items: center;
-    max-width: 720px; width: 100%; margin: auto;
-  }
-  .lb-media {
-    width: 100%; display: flex; align-items: center; justify-content: center;
-    min-height: 0;
-  }
-  .lb-media img {
-    max-width: 100%; max-height: 62vh; width: auto; height: auto;
-    object-fit: contain; opacity: 0; transform: scale(.97);
-    transition: opacity .35s ease, transform .35s ease;
-  }
-  .lb-media img.ready { opacity: 1; transform: scale(1); }
-  .lb-cap { text-align: center; margin-top: 26px; width: 100%; }
-  .lb-num {
-    display: block; font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 300;
-    color: transparent; -webkit-text-stroke: 1px var(--gold); letter-spacing: .06em; line-height: 1;
-    margin-bottom: 10px;
-  }
-  .lb-num:empty { display: none; }
-  .lb-name {
-    display: block; font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(22px, 5vw, 32px); font-weight: 400; color: var(--white); line-height: 1.15;
-  }
-  .lb-desc {
-    display: block; font-size: 11.5px; line-height: 1.7; color: var(--cream-dim);
-    margin-top: 10px; max-width: 460px; margin-left: auto; margin-right: auto;
-  }
-  .lb-desc:empty { display: none; }
-  .lb-price {
-    display: block; font-family: 'Cormorant Garamond', serif;
-    font-size: 24px; color: var(--gold-light); letter-spacing: .06em; margin-top: 14px;
-  }
-  .lb-price:empty { display: none; }
-
-  .lb-btn {
-    position: absolute; display: flex; align-items: center; justify-content: center;
-    width: 46px; height: 46px; background: rgba(201,169,110,.08);
-    border: 1px solid rgba(201,169,110,.22); color: var(--gold);
-    cursor: pointer; transition: background .25s, color .25s, border-color .25s;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .lb-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
-  .lb-close { top: 20px; right: 20px; }
-  .lb-prev  { left: 20px;  top: 50%; margin-top: -23px; }
-  .lb-next  { right: 20px; top: 50%; margin-top: -23px; }
-  .lb-counter {
-    position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
-    font-size: 9.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-muted);
-  }
-  .lb-hint {
-    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-    font-size: 8.5px; letter-spacing: .24em; text-transform: uppercase; color: rgba(122,98,64,.7);
-  }
-
   /* la tarjeta ahora sí hace algo al pulsarla */
   .dish-card, .menu-card, .g-item, .strip-item { -webkit-tap-highlight-color: transparent; }
 
-  @media (max-width: 1024px) {
-    .lightbox { padding: 64px 16px 34px; }
-    .lb-media img { max-height: 50vh; }
-    .lb-btn { width: 42px; height: 42px; }
-    .lb-close { top: 14px; right: 14px; }
-    .lb-prev { left: 10px; }
-    .lb-next { right: 10px; }
-    .lb-cap { margin-top: 20px; }
-    .lb-hint { display: none; }
-  }
-
 
   /* ── Aparición suave de las fotos (solo si hay JS) ── */
-  .js-fade .dish-card-img img,
-  .js-fade .menu-card-img img,
-  .js-fade .g-item img,
-  .js-fade .strip-item img,
-  .js-fade .about-img img,
-  .js-fade .daily-img img { opacity: 0; }
-  .js-fade img.cargada { opacity: 1; }
   .dish-card-img, .menu-card-img, .g-item, .strip-item, .about-img, .daily-img {
     background: linear-gradient(135deg, #17140e 0%, #221d14 100%);
   }
@@ -671,7 +438,7 @@
     .dish-num { font-size: 30px; }
     .dish-name { font-size: 16px; }
     .dish-price { font-size: 18px; }
-    .dish-desc { font-size: 10px; }
+    .dish-desc { font-size: 11.5px; font-weight:400; }
   }
 
   /* Texto solo para lectores de pantalla: el sello es un pseudoelemento y
@@ -681,24 +448,21 @@
     overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
   }
 
-  /* ════════ PEDIDO ONLINE POR WHATSAPP ════════
-     Solo se activa con JS (clase .pd-on en <html>): sin JS la carta queda como siempre. */
-
   /* — Cómo pedir (cabecera) — */
   .como-pedir { display: none; margin-top: 34px; scroll-margin-top: 120px; animation: fadeInUp 1s ease .75s both; }
   .pd-on .como-pedir { display: block; }
   .cp-tag {
     display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
-    font-size: 9.5px; letter-spacing: .35em; text-transform: uppercase; color: var(--gold);
+    font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-weight:400;
   }
   .cp-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); flex-shrink: 0; }
   .cp-pasos { list-style: none; display: flex; flex-wrap: wrap; gap: 14px 30px; }
-  .cp-pasos li { display: flex; align-items: center; gap: 12px; font-size: 11.5px; letter-spacing: .04em; line-height: 1.4; color: var(--cream); }
+  .cp-pasos li { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .04em; line-height: 1.4; color: var(--cream); font-weight:400; }
   .cp-pasos b {
     font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 28px; line-height: 1;
     color: transparent; -webkit-text-stroke: 1px var(--gold);
   }
-  .cp-nota { margin-top: 16px; font-size: 11px; line-height: 1.7; color: var(--cream-dim); }
+  .cp-nota { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--cream-dim); font-weight:400; }
 
   /* — Fichas: la botonera queda al pie y alineada con las fichas vecinas — */
   .pd-on .dish-card { display: flex; flex-direction: column; }
@@ -713,11 +477,11 @@
   .pd-var { margin-bottom: 12px; }
   .pd-var-t {
     display: block; margin-bottom: 3px;
-    font-size: 8.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-muted);
+    font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-muted); font-weight:400;
   }
   .pd-var-op {
     display: flex; align-items: center; gap: 9px; padding: 6px 0;
-    font-size: 11px; line-height: 1.3; color: var(--cream-dim); cursor: pointer;
+    font-size: 12.5px; line-height: 1.3; color: var(--cream-dim); cursor: pointer; font-weight:400;
   }
   .pd-var-op input {
     -webkit-appearance: none; appearance: none; flex-shrink: 0; margin: 0; cursor: pointer;
@@ -732,13 +496,13 @@
   .pd-var-op input:checked::before { transform: scale(1); }
   .pd-var-op input:checked + span { color: var(--white); }
   .pd-var-op:hover span { color: var(--gold-light); }
-  .pd-var-n { margin-left: auto; font-size: 10px; letter-spacing: .06em; color: var(--gold-light); }
+  .pd-var-n { margin-left: auto; font-size: 11px; letter-spacing: .06em; color: var(--gold-light); font-weight:400; }
 
   .pd-add, .pd-step { width: 100%; min-height: 42px; -webkit-tap-highlight-color: transparent; }
   .pd-add {
     display: flex; align-items: center; justify-content: center; gap: 9px;
     background: rgba(201,169,110,.04); border: 1px solid rgba(201,169,110,.45); color: var(--gold-light);
-    font-family: 'Montserrat', sans-serif; font-size: 9.5px; font-weight: 400;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 400;
     letter-spacing: .22em; text-transform: uppercase;
     cursor: pointer; transition: background .25s, color .25s, border-color .25s;
   }
@@ -775,7 +539,7 @@
     display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 24px 0 20px;
     background: var(--lamina); color: var(--black); border: none; cursor: pointer;
     box-shadow: var(--relieve), 0 20px 40px -18px rgba(0,0,0,.95);
-    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 400;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 400;
     letter-spacing: .22em; text-transform: uppercase;
     opacity: 0; visibility: hidden; transform: translateY(24px);
     transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.3,1), visibility 0s .45s, background .3s;
@@ -849,15 +613,15 @@
   }
   .pd-vacio p { font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--white); margin-bottom: 10px; }
   .pd-vacio .pd-sub {
-    font-family: 'Montserrat', sans-serif; font-size: 12px; line-height: 1.8;
-    color: var(--cream-dim); margin: 0 auto 28px; max-width: 320px;
+    font-family: 'Montserrat', sans-serif; font-size: 13px; line-height: 1.8;
+    color: var(--cream-dim); margin: 0 auto 28px; max-width: 320px; font-weight:400;
   }
 
   .pd-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     min-height: 50px; padding: 0 28px; border: none; cursor: pointer; text-decoration: none;
     background: var(--lamina); box-shadow: var(--relieve); color: var(--black);
-    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 400;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 400;
     letter-spacing: .24em; text-transform: uppercase; transition: background .3s, opacity .3s;
   }
   .pd-btn:hover { background: var(--lamina-viva); }
@@ -865,8 +629,8 @@
   .pd-btn-ghost:hover { background: rgba(201,169,110,.1); }
   .pd-link {
     background: none; border: none; cursor: pointer; padding: 12px;
-    font-family: 'Montserrat', sans-serif; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--cream-dim); transition: color .25s;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--cream-dim); transition: color .25s; font-weight:400;
   }
   .pd-link:hover { color: var(--gold-light); }
 
@@ -877,15 +641,15 @@
     padding: 18px 0; border-bottom: 1px solid rgba(201,169,110,.09);
   }
   .pd-l-nombre { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--white); line-height: 1.2; }
-  .pd-l-num { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: .12em; color: var(--gold); margin-right: 8px; }
-  .pd-l-var { margin-top: 4px; font-size: 11px; color: var(--gold-light); }
+  .pd-l-num { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .12em; color: var(--gold); margin-right: 8px; font-weight:400; }
+  .pd-l-var { margin-top: 4px; font-size: 12.5px; color: var(--gold-light); font-weight:400; }
   .pd-l-precio { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--gold-light); white-space: nowrap; }
   .pd-l-ctl { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 10px; }
-  .pd-l-unit { font-size: 10.5px; color: var(--gold-muted); }
+  .pd-l-unit { font-size: 12px; color: var(--gold-muted); font-weight:400; }
   .pd-quitar, .pd-vaciar {
     background: none; border: none; cursor: pointer;
-    font-family: 'Montserrat', sans-serif; font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--gold-muted); transition: color .25s;
+    font-family: 'Montserrat', sans-serif; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold-muted); transition: color .25s; font-weight:400;
   }
   .pd-quitar { margin-left: auto; padding: 10px 0 10px 10px; }
   .pd-vaciar { margin-top: 12px; padding: 10px 0; }
@@ -902,21 +666,23 @@
   .pd-sec { padding-top: 30px; }
   .pd-sec-t {
     display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
-    font-size: 9.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold);
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); font-weight:400;
   }
   .pd-sec-t::before { content: ''; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0; }
-  .pd-opt { font-size: 9px; letter-spacing: .1em; text-transform: none; color: var(--gold-muted); }
+  .pd-opt { font-size: 10.5px; letter-spacing: .1em; text-transform: none; color: var(--gold-muted); font-weight:400; }
   .pd-req { color: var(--gold); }
 
-  .pd-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pd-opcion { position: relative; display: block; cursor: pointer; }
+  /* las dos opciones, siempre del mismo tamaño (aunque el texto de una ocupe dos líneas) */
+  .pd-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pd-opcion { position: relative; display: flex; cursor: pointer; }
+  .pd-opcion span { flex: 1; }
   .pd-opcion input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; }
   .pd-opcion span {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
     min-height: 84px; padding: 14px 10px; text-align: center;
     border: 1px solid rgba(201,169,110,.22); background: rgba(201,169,110,.03);
-    font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5; color: var(--cream-dim);
-    transition: border-color .25s, background .25s, color .25s;
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5; color: var(--cream-dim);
+    transition: border-color .25s, background .25s, color .25s; font-weight:400;
   }
   .pd-opcion span svg { color: var(--gold-muted); transition: color .25s; }
   .pd-opcion:hover span { border-color: rgba(201,169,110,.5); }
@@ -927,7 +693,7 @@
 
   .pd-info {
     margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(201,169,110,.12);
-    background: rgba(201,169,110,.03); font-size: 11.5px; line-height: 1.75; color: var(--cream-dim);
+    background: rgba(201,169,110,.03); font-size: 13px; line-height: 1.75; color: var(--cream-dim); font-weight:400;
   }
   .pd-info a { color: var(--gold-light); }
   .pd-info strong { color: var(--white); font-weight: 400; }
@@ -939,12 +705,12 @@
   .pd-campo { margin-bottom: 14px; }
   .pd-campo label {
     display: block; margin-bottom: 7px;
-    font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: var(--cream-dim);
+    font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--cream-dim); font-weight:400;
   }
   .pd-campo input, .pd-campo textarea {
     width: 100%; padding: 12px 14px; border-radius: 0; outline: none;
     background: rgba(201,169,110,.04); border: 1px solid rgba(201,169,110,.22);
-    font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 300; color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 300; color: var(--white);
     transition: border-color .25s, background .25s;
   }
   .pd-campo textarea { display: block; resize: vertical; min-height: 78px; line-height: 1.6; }
@@ -954,12 +720,12 @@
     -webkit-box-shadow: 0 0 0 40px #1a170f inset; -webkit-text-fill-color: var(--white); caret-color: var(--white);
   }
   .pd-campo [aria-invalid="true"] { border-color: #c56d6d; }
-  .pd-error { margin-top: 7px; font-size: 11px; line-height: 1.5; color: #e0a4a4; }
+  .pd-error { margin-top: 7px; font-size: 12.5px; line-height: 1.5; color: #e0a4a4; font-weight:400; }
   .pd-euro { position: relative; max-width: 170px; }
   .pd-euro input { padding-right: 34px; }
   .pd-euro span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--gold-muted); pointer-events: none; }
 
-  .pd-check { display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; font-size: 12.5px; color: var(--cream); }
+  .pd-check { display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; font-size: 13.5px; color: var(--cream); font-weight:400; }
   .pd-check input {
     -webkit-appearance: none; appearance: none; flex-shrink: 0; margin: 0; cursor: pointer;
     width: 20px; height: 20px; border: 1px solid var(--gold-muted); background: rgba(201,169,110,.04);
@@ -972,22 +738,24 @@
   }
   .pd-check input:checked { background: var(--gold); border-color: var(--gold); }
   .pd-check input:checked::before { transform: rotate(-45deg) scale(1); }
-  .pd-pares { display: flex; align-items: center; gap: 12px; padding: 0 0 8px 32px; font-size: 11px; color: var(--cream-dim); }
-  .pd-recordar { margin-top: 2px; font-size: 11.5px; color: var(--cream-dim); }
+  .pd-pares { display: flex; align-items: center; gap: 12px; padding: 0 0 8px 32px; font-size: 12.5px; color: var(--cream-dim); font-weight:400; }
+  .pd-recordar { margin-top: 2px; font-size: 13px; color: var(--cream-dim); font-weight:400; }
 
   /* pie: total y envío */
   .pd-minimo {
     margin-bottom: 12px; padding: 10px 12px; border: 1px solid rgba(200,120,120,.3);
-    background: rgba(197,109,109,.08); font-size: 11px; line-height: 1.6; color: #e0b4b4;
+    background: rgba(197,109,109,.08); font-size: 12.5px; line-height: 1.6; color: #e0b4b4; font-weight:400;
   }
   .pd-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .pd-total span { font-size: 9.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--cream-dim); }
+  .pd-total span { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--cream-dim); font-weight:400; }
   .pd-total strong { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--gold-light); letter-spacing: .02em; }
-  .pd-envio { margin-top: 2px; font-size: 10.5px; color: var(--gold-muted); }
+  .pd-envio { margin-top: 2px; font-size: 12px; color: var(--gold-muted); font-weight:400; }
   .pd-enviar { width: 100%; margin-top: 14px; min-height: 54px; }
   .pd-enviar.off { opacity: .45; cursor: not-allowed; }
-  .pd-legal { margin-top: 10px; font-size: 10px; line-height: 1.6; color: var(--gold-muted); text-align: center; }
-  .pd-privacidad { margin-top: 4px; font-size: 10.5px; line-height: 1.7; color: var(--gold-muted); }
+  .pd-legal { margin-top: 10px; font-size: 11px; line-height: 1.6; color: var(--gold-muted); text-align: center; font-weight:400; }
+  .pd-privacidad { margin-top: 4px; font-size: 12px; line-height: 1.7; color: var(--gold-muted); font-weight:400; }
+  .pd-privacidad a { color: var(--gold); text-underline-offset: 2px; }
+  .pd-privacidad a:hover { color: var(--gold-light); }
 
   /* vista «enviado» */
   .pd-hecho {
@@ -1000,7 +768,7 @@
   }
   .pd-hecho h3 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 14px; }
   .pd-hecho h3 em { font-style: italic; color: var(--gold-light); }
-  .pd-hecho p { font-size: 12.5px; line-height: 1.85; color: var(--cream-dim); max-width: 340px; margin: 0 auto 30px; }
+  .pd-hecho p { font-size: 13.5px; line-height: 1.85; color: var(--cream-dim); max-width: 340px; margin: 0 auto 30px; font-weight:400; }
   .pd-hecho p strong { color: var(--white); font-weight: 400; }
   .pd-hecho .pd-btn { width: 100%; max-width: 320px; margin-bottom: 10px; }
 
@@ -1009,8 +777,8 @@
     width: max-content; max-width: min(92vw, 420px); padding: 14px 20px;
     background: rgba(17,16,9,.97); border: 1px solid rgba(201,169,110,.35);
     box-shadow: 0 20px 40px -18px rgba(0,0,0,.95);
-    font-size: 12px; line-height: 1.6; color: var(--cream); text-align: center;
-    opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+    font-size: 13px; line-height: 1.6; color: var(--cream); text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; font-weight:400;
   }
   .pd-aviso.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -1032,9 +800,8 @@
   }
   @media (max-width: 380px) {
     .cp-pasos { flex-direction: column; }
-    .pd-opcion span { min-height: 76px; font-size: 9px; letter-spacing: .12em; }
-  }
-</style>
+    .pd-opcion span { min-height: 76px; font-size: 10.5px; letter-spacing: .12em; font-weight:400; }
+  }</style>
 </head>
 <body>
 
@@ -1042,7 +809,7 @@
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Principal">
   <a href="index.html" class="nav-logo"><span>TOTTORI</span>Restaurant Japonès</a>
   <ul class="nav-links">
     <li><a href="index.html#about">El Restaurante</a></li>
@@ -1052,7 +819,7 @@
     <li><a href="index.html#location">Ubicación</a></li>
   </ul>
   <a href="tel:936388770" class="nav-cta">Reservar mesa</a>
-  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+  <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -1062,13 +829,12 @@
   <a href="carta.html" class="active" aria-current="page" onclick="closeMobile()">Carta</a>
   <a href="menu.html" onclick="closeMobile()">Menú del Día</a>
   <a href="index.html#galeria" onclick="closeMobile()">Galería</a>
-  <a href="index.html#location"onclick="closeMobile()">Ubicación</a>
+  <a href="index.html#location" onclick="closeMobile()">Ubicación</a>
   <a href="tel:936388770" class="mobile-cta">Reservar mesa</a>
 </div>
 
 <!-- PAGE HERO -->
 <div class="page-hero">
-  <div class="page-hero-kanji">料理</div>
   <div class="page-hero-content">
     <div class="page-tag">Tottori Gavà · Gavà, Barcelona</div>
     <h1>Nuestra<br><em>carta</em></h1>
@@ -1096,6 +862,7 @@
       </a>
     </div>
   </div>
+  <figure class="page-hero-foto"><img src="principal/rainbow roll.avif" alt="Rainbow roll" width="600" height="450" loading="lazy" decoding="async"></figure>
 </div>
 
 
@@ -1109,7 +876,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="carta-chips" id="cartaChips" aria-label="Categorías de la carta">
+    <div class="carta-chips" id="cartaChips" role="navigation" aria-label="Categorías de la carta">
       <a href="#cat-entrantes" class="chip" data-target="cat-entrantes">Entrantes</a>
       <a href="#cat-makis" class="chip" data-target="cat-makis">Makis</a>
       <a href="#cat-verde-makis" class="chip" data-target="cat-verde-makis">Verde Makis</a>
@@ -2096,11 +1863,11 @@
 
     <div class="dish-card reveal">
       <div class="dish-card-img">
-        <img src="imgcarta/503%20Gunkan%20de%20tobbiko%20verde.avif" alt="Gunkan de tobbiko verde" loading="lazy" decoding="async" srcset="imgcarta/sm/503%20Gunkan%20de%20tobbiko%20verde.avif 340w, imgcarta/503%20Gunkan%20de%20tobbiko%20verde.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
+        <img src="imgcarta/503%20Gunkan%20de%20tobbiko%20verde.avif" alt="Gunkan de tobikko verde" loading="lazy" decoding="async" srcset="imgcarta/sm/503%20Gunkan%20de%20tobbiko%20verde.avif 340w, imgcarta/503%20Gunkan%20de%20tobbiko%20verde.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">503</div>
-        <div class="dish-name">Gunkan de tobbiko verde</div>
+        <div class="dish-name">Gunkan de tobikko verde</div>
         <div class="dish-price">3,85 €</div>
       </div>
     </div>
@@ -2533,7 +2300,7 @@
       <div class="dish-card-body">
         <div class="dish-num">804</div>
         <div class="dish-name">Menú four</div>
-        <div class="dish-desc">1p nigiri salmón, 1p nigiri atún, 1p nigiri, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo</div>
+        <div class="dish-desc">1p nigiri salmón, 1p nigiri atún, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo</div>
         <div class="dish-price">16,90 €</div>
       </div>
     </div>
@@ -2581,7 +2348,7 @@
       <div class="dish-card-body">
         <div class="dish-num">808</div>
         <div class="dish-name">Combinación 2 (24 piezas)</div>
-        <div class="dish-desc">Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobbiko, makis de atún y salmón, california de masago y california de salmón</div>
+        <div class="dish-desc">Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobikko, makis de atún y salmón, california de masago y california de salmón</div>
         <div class="dish-price">31,60 €</div>
       </div>
     </div>
@@ -2605,7 +2372,7 @@
       <div class="dish-card-body">
         <div class="dish-num">810</div>
         <div class="dish-name">Combinación 4 (58 piezas)</div>
-        <div class="dish-desc">Nigiris de langostino, camarón, veira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón</div>
+        <div class="dish-desc">Nigiris de langostino, camarón, vieira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón</div>
         <div class="dish-price">63,00 €</div>
       </div>
     </div>
@@ -2726,7 +2493,7 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
   </button>
   <figure class="lb-figure">
-    <div class="lb-media"><img id="lbImg" alt=""></div>
+    <div class="lb-media"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
     <figcaption class="lb-cap">
       <span class="lb-num"  id="lbNum"></span>
       <span class="lb-name" id="lbName"></span>
@@ -2737,7 +2504,7 @@
   <div class="lb-hint">← → para navegar · Esc para cerrar</div>
 </div>
 
-<button class="to-top" id="toTop" aria-label="Volver arriba">
+<button type="button" class="to-top" id="toTop" aria-label="Volver arriba">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
@@ -2796,7 +2563,7 @@
               </ul>
             </div>
             <div class="pd-info" id="pdInfoRecoger" hidden>
-              Recógelo en <a href="https://maps.google.com/?q=Calle+St.+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener">Calle St. Pere nº37, Gavà</a>. Te diremos por WhatsApp a qué hora estará listo.
+              Recógelo en <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener">Calle Sant Pere 37, Gavà</a>. Te diremos por WhatsApp a qué hora estará listo.
             </div>
           </div>
 
@@ -2804,7 +2571,7 @@
             <div class="pd-sec-t">Tus datos</div>
             <div class="pd-campo">
               <label for="pdNombre">Nombre <span class="pd-req" aria-hidden="true">*</span></label>
-              <input id="pdNombre" name="name" autocomplete="name" maxlength="60" required enterkeyhint="next">
+              <input id="pdNombre" type="text" name="name" autocomplete="name" maxlength="60" required enterkeyhint="next">
               <p class="pd-error" id="pdNombreE" hidden></p>
             </div>
             <div class="pd-campo">
@@ -2815,12 +2582,16 @@
             <div id="pdCamposDomicilio">
               <div class="pd-campo">
                 <label for="pdDir">Dirección <span class="pd-req" aria-hidden="true">*</span></label>
-                <input id="pdDir" name="street-address" autocomplete="street-address" maxlength="120" placeholder="Calle, número, piso y puerta" required enterkeyhint="next">
+                <input id="pdDir" type="text" name="address-line1" autocomplete="address-line1" maxlength="100" placeholder="Calle y número" required enterkeyhint="next">
                 <p class="pd-error" id="pdDirE" hidden></p>
               </div>
               <div class="pd-campo">
+                <label for="pdPiso">Piso y puerta <span class="pd-opt">(si hay)</span></label>
+                <input id="pdPiso" type="text" name="address-line2" autocomplete="address-line2" maxlength="40" placeholder="Ej. 2º 1ª, escalera B" enterkeyhint="next">
+              </div>
+              <div class="pd-campo">
                 <label for="pdPob">Población <span class="pd-req" aria-hidden="true">*</span></label>
-                <input id="pdPob" name="address-level2" autocomplete="address-level2" maxlength="50" placeholder="Gavà" required enterkeyhint="next">
+                <input id="pdPob" type="text" name="address-level2" autocomplete="address-level2" maxlength="50" placeholder="Gavà" required enterkeyhint="next">
                 <p class="pd-error" id="pdPobE" hidden></p>
               </div>
             </div>
@@ -2840,7 +2611,7 @@
             <p class="pd-error" id="pdPagoE" hidden></p>
             <div class="pd-campo" id="pdCambioCampo" style="margin-top:14px" hidden>
               <label for="pdCambio">¿Con cuánto pagarás? <span class="pd-opt">(opcional, para llevarte el cambio)</span></label>
-              <div class="pd-euro"><input id="pdCambio" inputmode="decimal" maxlength="7" placeholder="Ej. 50" enterkeyhint="next"><span aria-hidden="true">€</span></div>
+              <div class="pd-euro"><input id="pdCambio" type="text" inputmode="decimal" maxlength="7" placeholder="Ej. 50" enterkeyhint="next"><span aria-hidden="true">€</span></div>
               <p class="pd-error" id="pdCambioE" hidden></p>
             </div>
           </div>
@@ -2867,7 +2638,7 @@
               <label for="pdNotas" class="sr-solo">Observaciones</label>
               <textarea id="pdNotas" rows="3" maxlength="300" aria-describedby="pdNotasT" placeholder="¿Algún comentario o nota? Alergias, sin sésamo, timbre, piso, hora…"></textarea>
             </div>
-            <p class="pd-privacidad">Usamos tus datos únicamente para preparar y entregar este pedido.</p>
+            <p class="pd-privacidad">Usamos tus datos únicamente para preparar y entregar este pedido. <a href="avisolegal.html#proteccion-datos" target="_blank" rel="noopener">Protección de datos</a></p>
           </div>
         </form>
       </div>
@@ -2878,7 +2649,7 @@
       <p class="pd-minimo" id="pdMinimo" hidden></p>
       <div class="pd-total"><span id="pdTotalT">Total productos</span><strong id="pdTotal">0,00 €</strong></div>
       <p class="pd-envio" id="pdEnvio">+ envío según distancia (gratis en Gavà y hasta 3 km)</p>
-      <a class="pd-btn pd-enviar" id="pdEnviar" href="https://wa.me/34688033077" target="_blank" rel="noopener">
+      <a class="pd-btn pd-enviar" id="pdEnviar" data-no-medir href="https://wa.me/34688033077" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg>
         Enviar pedido por WhatsApp
       </a>
@@ -2893,7 +2664,7 @@
     <h3>¡Muchas <em>gracias</em>!</h3>
     <p id="pdHechoTxt"></p>
     <button type="button" class="pd-btn" id="pdHechoOk">Ya lo he enviado</button>
-    <a class="pd-btn pd-btn-ghost" id="pdReabrir" href="https://wa.me/34688033077" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+    <a class="pd-btn pd-btn-ghost" id="pdReabrir" data-no-medir href="https://wa.me/34688033077" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
     <button type="button" class="pd-link" id="pdModificar">← Modificar el pedido</button>
   </div>
 </div>
@@ -2901,95 +2672,8 @@
 <div class="pd-aviso" id="pdAviso" role="status" aria-live="polite"></div>
 <div class="sr-solo" id="pdVivo" aria-live="polite"></div>
 
+<script src="comun.js"></script>
 <script>
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 80));
-
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-  function closeMobile() {
-    mobileMenu.classList.remove('open');
-    hamburger.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  /* ── Barra de progreso de lectura ── */
-  (function(){
-    const bar = document.querySelector('.scroll-progress');
-    if (!bar) return;
-    let ticking = false;
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
-  })();
-
-  /* ── ¿Abierto ahora? Calculado en hora de Madrid ──
-     estadoApertura() también la usa el panel del pedido para avisar si está cerrado. */
-  const estadoApertura = (function(){
-    // 0 domingo … 6 sábado. Tramos en minutos desde medianoche.
-    const HORARIO = {
-      0: [[720, 960], [1140, 1380]],
-      1: [],
-      2: [[720, 960], [1140, 1380]],
-      3: [[720, 960], [1140, 1380]],
-      4: [[720, 960], [1140, 1380]],
-      5: [[720, 960], [1140, 1440]],
-      6: [[720, 960], [1140, 1440]]
-    };
-    const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-    function ahoraMadrid() {
-      const f = new Intl.DateTimeFormat('es-ES', {
-        timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-      }).formatToParts(new Date());
-      const g = t => f.find(p => p.type === t).value;
-      const wd = { 'dom': 0, 'lun': 1, 'mar': 2, 'mié': 3, 'mie': 3, 'jue': 4, 'vie': 5, 'sáb': 6, 'sab': 6 };
-      const key = g('weekday').toLowerCase().replace('.', '').slice(0, 3);
-      return { dia: wd[key] ?? new Date().getDay(), min: +g('hour') * 60 + +g('minute') };
-    }
-    function hhmm(m) { return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
-    return function() {
-      const { dia, min } = ahoraMadrid();
-      const hoy = HORARIO[dia];
-      let abierto = null;
-      for (const [a, b] of hoy) if (min >= a && min < b) { abierto = b; break; }
-      if (abierto !== null) return { abierto: true, texto: 'Abierto ahora · hasta las ' + hhmm(abierto) };
-      const prox = hoy.find(([a]) => min < a);
-      if (prox) return { abierto: false, texto: 'Cerrado · abre a las ' + hhmm(prox[0]) };
-      let d = dia, saltos = 0;
-      do { d = (d + 1) % 7; saltos++; } while (!HORARIO[d].length && saltos < 8);
-      return { abierto: false, texto: 'Cerrado · abre el ' + DIAS[d] + ' a las ' + hhmm(HORARIO[d][0][0]) };
-    };
-  })();
-  function pintarEstadoApertura() {
-    const { abierto, texto } = estadoApertura();
-    document.querySelectorAll('[data-open-status]').forEach(n => {
-      n.textContent = texto;
-      n.classList.remove('is-open', 'is-closed');
-      n.classList.add(abierto ? 'is-open' : 'is-closed');
-    });
-  }
-  pintarEstadoApertura();
-
   /* ── Altura real del nav: la barra de categorías se pega justo debajo ── */
   const setNavH = () => document.documentElement.style.setProperty('--nav-h', navbar.offsetHeight + 'px');
   setNavH();
@@ -3075,7 +2759,7 @@
         if (s.hidden || !s.id) continue;
         if (s.getBoundingClientRect().top <= linea) actual = s.id;
       }
-      if (actual && actual !== ultima) { ultima = actual; activar(actual); }
+      if (actual !== ultima) { ultima = actual; activar(actual); }   // arriba del todo (actual vacío) no queda ninguna marcada
     }
     let esperando = false;
     window.addEventListener('scroll', () => {
@@ -3093,128 +2777,6 @@
     bt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', () => bt.classList.toggle('show', window.scrollY > 900), { passive: true });
   })();
-
-  /* ── Visor de fotos a pantalla completa ── */
-  (function(){
-    const lb = document.getElementById('lightbox');
-    if (!lb) return;
-    const img = document.getElementById('lbImg');
-    const elNum = document.getElementById('lbNum'), elName = document.getElementById('lbName');
-    const elDesc = document.getElementById('lbDesc'), elPrice = document.getElementById('lbPrice');
-    const elCount = document.getElementById('lbCounter');
-    const btPrev = document.getElementById('lbPrev'), btNext = document.getElementById('lbNext');
-
-    const txt = (el, sel) => { const n = el.querySelector(sel); return n ? n.textContent.trim() : ''; };
-    const items = [...document.querySelectorAll('.dish-card, .menu-card, .g-item, .strip-item, .about-img, .daily-img')]
-      .filter(el => el.querySelector('img'))
-      .map(el => ({
-        el,
-        src:   el.querySelector('img').getAttribute('src'),
-        num:   txt(el, '.dish-num') || txt(el, '.card-num'),
-        name:  txt(el, '.dish-name') || txt(el, 'h3') || el.querySelector('img').alt || '',
-        desc:  txt(el, '.dish-desc') || txt(el, '.menu-card-body p'),
-        price: txt(el, '.dish-price') || txt(el, '.card-price')
-      }));
-    if (!items.length) return;
-
-    items.forEach((it, i) => {
-      // La ficha de plato lleva dentro los botones del pedido: para teclado y lectores
-      // de pantalla, lo que abre el visor es la foto; con el ratón, toda la ficha salvo esos botones.
-      const disparador = it.el.classList.contains('dish-card') ? it.el.querySelector('.dish-card-img') : it.el;
-      disparador.setAttribute('role', 'button');
-      disparador.setAttribute('tabindex', '0');
-      if (disparador !== it.el) disparador.setAttribute('aria-label', 'Ver foto: ' + it.name);
-      it.el.addEventListener('click', e => { if (!e.target.closest('.pd-ctl')) abrir(i); });
-      disparador.addEventListener('keydown', e => {
-        if (e.target !== disparador) return;
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(i); }
-      });
-    });
-
-    let idx = -1, previo = null;
-    const visibles = () => items.filter(it => !it.el.hidden && it.el.offsetParent !== null);
-
-    function pintar(i) {
-      const lista = visibles();
-      const pos = lista.findIndex(x => x === items[i]);
-      const it = items[i];
-      img.classList.remove('ready');
-      const tmp = new Image();
-      tmp.onload = () => { img.src = it.src; img.alt = it.name; img.classList.add('ready'); };
-      tmp.src = it.src;
-      if (tmp.complete) tmp.onload();
-      elNum.textContent = it.num;
-      elName.textContent = it.name;
-      elDesc.textContent = it.desc;
-      elPrice.textContent = it.price;
-      elCount.textContent = pos >= 0 ? (pos + 1) + ' / ' + lista.length : '';
-      const varios = lista.length > 1;
-      btPrev.hidden = btNext.hidden = !varios;
-      // precarga vecinos
-      if (pos >= 0) [lista[pos - 1], lista[pos + 1]].forEach(v => { if (v) new Image().src = v.src; });
-    }
-
-    function abrir(i) {
-      previo = document.activeElement;
-      idx = i;
-      lb.hidden = false;
-      requestAnimationFrame(() => lb.classList.add('show'));
-      document.body.style.overflow = 'hidden';
-      pintar(idx);
-      document.getElementById('lbClose').focus();
-    }
-    function cerrar() {
-      lb.classList.remove('show');
-      document.body.style.overflow = '';
-      setTimeout(() => { lb.hidden = true; img.removeAttribute('src'); }, 280);
-      if (previo && previo.focus) previo.focus();
-    }
-    function mover(paso) {
-      const lista = visibles();
-      if (lista.length < 2) return;
-      let pos = lista.findIndex(x => x === items[idx]);
-      if (pos < 0) pos = 0;
-      const sig = lista[(pos + paso + lista.length) % lista.length];
-      idx = items.indexOf(sig);
-      pintar(idx);
-    }
-
-    document.getElementById('lbClose').addEventListener('click', cerrar);
-    btPrev.addEventListener('click', () => mover(-1));
-    btNext.addEventListener('click', () => mover(1));
-    lb.addEventListener('click', e => { if (e.target === lb || e.target === img || e.target.classList.contains('lb-figure') || e.target.classList.contains('lb-media')) cerrar(); });
-    document.addEventListener('keydown', e => {
-      if (lb.hidden) return;
-      if (e.key === 'Escape') cerrar();
-      else if (e.key === 'ArrowLeft') mover(-1);
-      else if (e.key === 'ArrowRight') mover(1);
-    });
-
-    /* gestos: deslizar para cambiar o cerrar */
-    let x0 = null, y0 = null;
-    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    lb.addEventListener('touchend', e => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) mover(dx < 0 ? 1 : -1);
-      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) cerrar();
-      x0 = y0 = null;
-    }, { passive: true });
-  })();
-
-  /* ── Las fotos entran con un fundido en cuanto cargan ── */
-  (function(){
-    document.documentElement.classList.add('js-fade');
-    const marcar = im => im.classList.add('cargada');
-    document.querySelectorAll('.dish-card-img img, .menu-card-img img, .g-item img, .strip-item img, .about-img img, .daily-img img')
-      .forEach(im => {
-        im.style.transition = 'opacity .55s ease, transform .6s, filter .5s';
-        if (im.complete && im.naturalWidth) marcar(im);
-        else { im.addEventListener('load', () => marcar(im)); im.addEventListener('error', () => marcar(im)); }
-      });
-    // red de seguridad: pase lo que pase, a los 4 s se ven todas
-    setTimeout(() => document.querySelectorAll('.js-fade img:not(.cargada)').forEach(marcar), 4000);
-  })();
 </script>
 
 <script>
@@ -3225,7 +2787,7 @@
    data-sabores piden elegir sabor. No pasa nada por ningún servidor: el pedido
    se abre ya escrito en WhatsApp y el cliente lo envía desde su teléfono. */
 (function(){
-  const WHATSAPP = '34688033077';         // número que recibe los pedidos
+  // WHATSAPP (número que recibe los pedidos) y el horario están en comun.js
   const MINIMO_DOMICILIO = 1800;           // pedido mínimo a domicilio, en céntimos
   const CADUCIDAD = 12 * 60 * 60 * 1000;   // un pedido que nadie toca en 12 h se descarta
   const K_PEDIDO = 'tottori-pedido', K_CLIENTE = 'tottori-cliente';
@@ -3242,7 +2804,7 @@
 
   const panel = $('pdPanel'), fondo = $('pdFondo'), form = $('pdForm'), barra = $('pdBarra'), enviar = $('pdEnviar');
   if (!panel) return;
-  const campo = { nombre: $('pdNombre'), tel: $('pdTel'), dir: $('pdDir'), pob: $('pdPob'), cambio: $('pdCambio'), notas: $('pdNotas') };
+  const campo = { nombre: $('pdNombre'), tel: $('pdTel'), dir: $('pdDir'), piso: $('pdPiso'), pob: $('pdPob'), cambio: $('pdCambio'), notas: $('pdNotas') };
   let panelAbierto = false, antesDelPanel = null, pares = 1, intentado = false, enviado = false, avisoT, vaciarT;
 
   /* ── 1. Platos que se pueden pedir ── */
@@ -3497,8 +3059,8 @@
     // fuera de horario se puede preparar el pedido, pero no enviarlo
     $('pdCerrado').hidden = est.abierto;
     $('pdCerrado').textContent = est.abierto ? '' : 'Ahora estamos cerrados (' + est.texto.replace(/^Cerrado · /, '') +
-      '). Solo aceptamos pedidos online en nuestro horario: de martes a domingo, de 12:00 a 16:00 y de 19:00 a 23:00 ' +
-      '(viernes y sábado, hasta las 24:00). Tu pedido se queda guardado para cuando abramos.';
+      '). Solo aceptamos pedidos online en nuestro horario: ' + horarioFrase() +
+      '. Tu pedido se queda guardado para cuando abramos.';
     $('pdTotal').textContent = euros(cent);
     $('pdTotalT').textContent = dom ? 'Total productos' : 'Total';
     $('pdEnvio').hidden = !dom;
@@ -3544,7 +3106,7 @@
     revisar(campo.nombre, 'pdNombreE', campo.nombre.value.trim().length < 2 ? 'Escribe tu nombre.' : '');
     revisar(campo.tel, 'pdTelE', !campo.tel.value.trim() ? 'Necesitamos un teléfono de contacto.'
       : telValido(campo.tel.value) ? '' : 'Revisa el teléfono: tiene que tener 9 cifras.');
-    revisar(campo.dir, 'pdDirE', dom && campo.dir.value.trim().length < 5 ? 'Escribe la dirección: calle, número, piso y puerta.' : '');
+    revisar(campo.dir, 'pdDirE', dom && campo.dir.value.trim().length < 5 ? 'Escribe la calle y el número.' : '');
     revisar(campo.pob, 'pdPobE', dom && campo.pob.value.trim().length < 2 ? 'Indica la población.' : '');
     revisar($('pdPagoGrupo'), 'pdPagoE', pg ? '' : 'Elige cómo vas a pagar.', form.querySelector('[name="pdPago"]'));
     revisar(campo.cambio, 'pdCambioE', Number.isNaN(paga) ? 'Escribe solo el importe, por ejemplo 50.'
@@ -3571,7 +3133,7 @@
     pedido.forEach((n, c) => { const [p, v] = partes(c); L.push(n + ' × ' + enMensaje(p, v) + ' — ' + euros(n * v.precio)); });
     L.push('', '*' + (dom ? 'Total productos' : 'Total') + ': ' + euros(totales().cent) + '*', '');
     L.push('*Nombre:* ' + campo.nombre.value.trim(), '*Teléfono:* ' + tel);
-    if (dom) L.push('*Dirección:* ' + campo.dir.value.trim(), '*Población:* ' + campo.pob.value.trim());
+    if (dom) L.push('*Dirección:* ' + [campo.dir.value.trim(), campo.piso.value.trim()].filter(Boolean).join(', '), '*Población:* ' + campo.pob.value.trim());
     L.push('*Pago:* ' + (pg === 'tarjeta' ? 'Tarjeta' : 'Efectivo' + (paga ? ' (paga con ' + euros(paga) + ')' : '')), '');
     L.push('*Palillos:* ' + ($('pdPalillos').checked ? pares + (pares === 1 ? ' par' : ' pares') : 'No'));
     L.push('*Jengibre:* ' + ($('pdJengibre').checked ? 'Sí' : 'No'));
@@ -3598,10 +3160,11 @@
     enviar.href = url;
     $('pdReabrir').href = url;
     guardar(K_CLIENTE, $('pdRecordar').checked
-      ? { nombre: campo.nombre.value.trim(), tel: campo.tel.value.trim(), dir: campo.dir.value.trim(), pob: campo.pob.value.trim(), modo: modo() }
+      ? { nombre: campo.nombre.value.trim(), tel: campo.tel.value.trim(), dir: campo.dir.value.trim(), piso: campo.piso.value.trim(), pob: campo.pob.value.trim(), modo: modo() }
       : null);
     enviado = true;
     persistir();
+    medir('Pedido enviado');
     setTimeout(() => mostrarVista('enviado'), 400);
   });
 
@@ -3624,7 +3187,7 @@
     $('pdPalillos').checked = $('pdJengibre').checked = $('pdWasabi').checked = $('pdSoja').checked = false;
     pares = 1;
     campo.cambio.value = campo.notas.value = '';
-    if (!$('pdRecordar').checked) campo.nombre.value = campo.tel.value = campo.dir.value = campo.pob.value = '';
+    if (!$('pdRecordar').checked) campo.nombre.value = campo.tel.value = campo.dir.value = campo.piso.value = campo.pob.value = '';
     intentado = false;
     limpiarErrores();
     cerrarPanel();
@@ -3648,6 +3211,7 @@
     campo.nombre.value = cliente.nombre || '';
     campo.tel.value = cliente.tel || '';
     campo.dir.value = cliente.dir || '';
+    campo.piso.value = cliente.piso || '';
     campo.pob.value = cliente.pob || '';
     if (cliente.modo === 'recoger') form.querySelector('[name="pdModo"][value="recoger"]').checked = true;
     $('pdRecordar').checked = true;
@@ -3660,13 +3224,13 @@
   <a href="tel:936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
   <a class="ma-wa" href="#como-pedir" aria-label="Pedido online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
   <a href="menu.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 003 3v7M7 3v6M10 3v6"/><path d="M18 3c-1.5 2-2 4-2 7h4c0-3-.5-5-2-7zM18 10v11"/></svg><span>Menú día</span></a>
-  <a href="https://maps.google.com/?q=Calle+St.+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
+  <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
 </div>
 
 
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Menu","name":"Carta de Tottori Gavà","inLanguage":"es","url":"https://tottorigava.com/carta.html","provider":{"@type":"Restaurant","name":"Tottori Gavà","@id":"https://tottorigava.com/#restaurante"},"hasMenuSection":[{"@type":"MenuSection","name":"Entrantes","hasMenuItem":[{"@type":"MenuItem","name":"Edamame","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada wakame","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada tottori","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sopa de miso","offers":{"@type":"Offer","price":"4.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de verduras","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de pollo","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba con gambas","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakimeshi","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gyoza de carne","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollito de marisco","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chicken teriyaki","offers":{"@type":"Offer","price":"6.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tempura batter mix","description":"Selección de tempuras de gambas, zanahoria, calabaza, cebolla, pimiento y berenjena","offers":{"@type":"Offer","price":"10.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Oyakodon","description":"Pollo crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Katsudon","description":"Chuleta crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz blanco","offers":{"@type":"Offer","price":"3.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz con huevo","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Takoyaki","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada de salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Makis","hasMenuItem":[{"@type":"MenuItem","name":"Makis de salmón 6p","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de atún 6p","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de anguila 6p","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de langostino 6p","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de aguacate 6p","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de cangrejo 6p","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de tortilla 6p","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de pepino 6p","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 6p","description":"Salmón, atún y aguacate","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 12p","description":"Salmón, atún, langostino, aguacate","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis plátano","offers":{"@type":"Offer","price":"5.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis fresa","offers":{"@type":"Offer","price":"5.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis foie fras"},{"@type":"MenuItem","name":"Makis de pollo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maki de Queso 6p","offers":{"@type":"Offer","price":"4.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Verde Makis","hasMenuItem":[{"@type":"MenuItem","name":"Verde maki de salmón y aguacate 6p","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de atún y aguacate 6p","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de langostino y aguacate 6p","offers":{"@type":"Offer","price":"7.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de cangrejo y aguacate 6p","offers":{"@type":"Offer","price":"6.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Futomakis","hasMenuItem":[{"@type":"MenuItem","name":"Futomaki de cangrejo, aguacate y queso 8p","offers":{"@type":"Offer","price":"9.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, mango y langostino","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón y aguacate 8p","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de atún y aguacate 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de tempura de gambas 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, queso y mango 8p","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de pollo crujiente 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de Cangrejo 8p","description":"Ensalada, mayonesa masago, y cangrejo rebozado","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Temakis","hasMenuItem":[{"@type":"MenuItem","name":"Temaki de salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de atún, aguacate y sésamo","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de langostino, aguacate y sésamo","offers":{"@type":"Offer","price":"5.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki vegetal","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"4.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de anguila, aguacate y sésamo","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Especialidades y California","hasMenuItem":[{"@type":"MenuItem","name":"Verde roll salmón 2p","description":"Aguacate, pimiento rojo, lechuga, tortilla, sésamo y salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde roll vegetal 2p","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll 8p","description":"Cangrejo, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"7.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rainbow roll 8p","description":"Salmón, atún, langostino, dorada, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll salmón 8p","description":"Salmón, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll atún 8p","description":"Atún, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tottori roll 8p","description":"Atún, cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"11.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salmón ikura roll 8p","description":"Salmón, huevos de salmón, queso, cangrejo y aguacate","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de cangrejo 8p","description":"Cangrejo, aguacate y sésamo","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California masago 8p","description":"Cangrejo, aguacate y masago","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de salmón 8p","description":"Salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"8.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de atún 8p","description":"Atún, aguacate y sésamo","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll salmón 9p","description":"Salmón, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll atún 9p","description":"Atún, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll cangrejo 9p","description":"Cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll con salmón 8p","description":"Salmón, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de pollo 8p","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollin salmón cheese 6p","offers":{"@type":"Offer","price":"7.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki yamasa","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki salmón flameado","offers":{"@type":"Offer","price":"9.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki foie gras","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll anguila 8p","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Gunkan","hasMenuItem":[{"@type":"MenuItem","name":"Gunkan de ikura (huevos de salmón)","offers":{"@type":"Offer","price":"3.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko rojo","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobbiko verde","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de salmón picante","offers":{"@type":"Offer","price":"3.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de atún picante","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de cangrejo","offers":{"@type":"Offer","price":"2.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tulipa de ikura","description":"Salmón, huevos de salmón","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de Cangrejo","offers":{"@type":"Offer","price":"3.15","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de salmón","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de atún","offers":{"@type":"Offer","price":"3.65","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Nigiri","hasMenuItem":[{"@type":"MenuItem","name":"Nigiri de salmón 6p","offers":{"@type":"Offer","price":"8.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de atún 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de langostino 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tortilla 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de anguila 6p","offers":{"@type":"Offer","price":"11.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de dorada 6p","offers":{"@type":"Offer","price":"9.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de camarón 6p","offers":{"@type":"Offer","price":"11.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tofu 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de vieira 6p","offers":{"@type":"Offer","price":"12.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de salmón flambeado 6p","description":"Salmón y salsa mayonesa","offers":{"@type":"Offer","price":"9.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Chirashi Tataki","hasMenuItem":[{"@type":"MenuItem","name":"Paste de Tottori","description":"Atún, salmón, aguacate, menta y almendras","offers":{"@type":"Offer","price":"12.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi de Salmón","offers":{"@type":"Offer","price":"10.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi variado","description":"Atún, salmón y anguila","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de atún","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de salmón","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Sashimi","hasMenuItem":[{"@type":"MenuItem","name":"Sashimi de salmón 9p","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi de atún 9p","offers":{"@type":"Offer","price":"14.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi variado 9p","offers":{"@type":"Offer","price":"17.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke de salmón","offers":{"@type":"Offer","price":"11.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke pollo","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Menús Sushi","hasMenuItem":[{"@type":"MenuItem","name":"Maki combinado","description":"6p salmón, 6p atún, 6p aguacate, 6p cangrejo","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú one","description":"3p nigiri salmón, 3p nigiri atún, 3p maki salmón, 3p maki atún","offers":{"@type":"Offer","price":"11.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú two","description":"6p nigiri salmón, 6p california salmón","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú three","description":"4p nigiri salmón, 4p nigiri atún, 2p maki atún, 2p maki salmón, 2p california salmón","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú four","description":"1p nigiri salmón, 1p nigiri atún, 1p nigiri, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo","offers":{"@type":"Offer","price":"16.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 1","description":"6p maki salmón, 6p maki atún y 6p spicy atún","offers":{"@type":"Offer","price":"15.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 2","description":"6p verde salmón, 6p california salmón, 6p maki salmón","offers":{"@type":"Offer","price":"15.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 1 (17 piezas)","description":"Nigiri salmón, nigiri atún, nigiri langostino, nigiri dorada, nigiri anguila, ikura y california salmón con mango","offers":{"@type":"Offer","price":"26.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 2 (24 piezas)","description":"Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobbiko, makis de atún y salmón, california de masago y california de salmón","offers":{"@type":"Offer","price":"31.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 3 (42 piezas)","description":"Nigiris de atún, langostino, dorada, salmón; gunkan de masago, tobikko; makis de salmón y atún; sashimi de salmón y atún; california de salmón","offers":{"@type":"Offer","price":"45.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 4 (58 piezas)","description":"Nigiris de langostino, camarón, veira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón","offers":{"@type":"Offer","price":"63.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 5 (44 piezas)","description":"6p spicy roll salmón, 4p crunch cali roll, 6p maki de atún, 6p maki de aguacate, 6p maki de salmón, 6p maki de cangrejo, 2p nigiri de salmón, 2p nigiri de atún, 2p langostino, 4p dragon roll wakame","offers":{"@type":"Offer","price":"39.90","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Postres","hasMenuItem":[{"@type":"MenuItem","name":"Mochi de fresa, chocolate o té verde 1p","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Torayaki 1p","offers":{"@type":"Offer","price":"4.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Helado de sésamo negro o té verde 2 bolas","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tiramisú de té verde","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mochi de Yogurt, Coco o chocolate 2p","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}}]}]}
+{"@context":"https://schema.org","@type":"Menu","name":"Carta de Tottori Gavà","inLanguage":"es","url":"https://tottorigava.com/carta.html","provider":{"@type":"Restaurant","name":"Tottori Gavà","@id":"https://tottorigava.com/#restaurante"},"hasMenuSection":[{"@type":"MenuSection","name":"Entrantes","hasMenuItem":[{"@type":"MenuItem","name":"Edamame","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada wakame","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada tottori","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sopa de miso","offers":{"@type":"Offer","price":"4.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de verduras","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de pollo","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba con gambas","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakimeshi","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gyoza de carne","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollito de marisco","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chicken teriyaki","offers":{"@type":"Offer","price":"6.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tempura batter mix","description":"Selección de tempuras de gambas, zanahoria, calabaza, cebolla, pimiento y berenjena","offers":{"@type":"Offer","price":"10.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Oyakodon","description":"Pollo crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Katsudon","description":"Chuleta crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz blanco","offers":{"@type":"Offer","price":"3.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz con huevo","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Takoyaki","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada de salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Makis","hasMenuItem":[{"@type":"MenuItem","name":"Makis de salmón 6p","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de atún 6p","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de anguila 6p","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de langostino 6p","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de aguacate 6p","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de cangrejo 6p","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de tortilla 6p","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de pepino 6p","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 6p","description":"Salmón, atún y aguacate","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 12p","description":"Salmón, atún, langostino, aguacate","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis plátano","offers":{"@type":"Offer","price":"5.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis fresa","offers":{"@type":"Offer","price":"5.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis foie fras"},{"@type":"MenuItem","name":"Makis de pollo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maki de Queso 6p","offers":{"@type":"Offer","price":"4.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Verde Makis","hasMenuItem":[{"@type":"MenuItem","name":"Verde maki de salmón y aguacate 6p","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de atún y aguacate 6p","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de langostino y aguacate 6p","offers":{"@type":"Offer","price":"7.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de cangrejo y aguacate 6p","offers":{"@type":"Offer","price":"6.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Futomakis","hasMenuItem":[{"@type":"MenuItem","name":"Futomaki de cangrejo, aguacate y queso 8p","offers":{"@type":"Offer","price":"9.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, mango y langostino","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón y aguacate 8p","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de atún y aguacate 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de tempura de gambas 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, queso y mango 8p","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de pollo crujiente 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de Cangrejo 8p","description":"Ensalada, mayonesa masago, y cangrejo rebozado","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Temakis","hasMenuItem":[{"@type":"MenuItem","name":"Temaki de salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de atún, aguacate y sésamo","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de langostino, aguacate y sésamo","offers":{"@type":"Offer","price":"5.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki vegetal","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"4.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de anguila, aguacate y sésamo","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Especialidades y California","hasMenuItem":[{"@type":"MenuItem","name":"Verde roll salmón 2p","description":"Aguacate, pimiento rojo, lechuga, tortilla, sésamo y salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde roll vegetal 2p","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll 8p","description":"Cangrejo, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"7.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rainbow roll 8p","description":"Salmón, atún, langostino, dorada, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll salmón 8p","description":"Salmón, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll atún 8p","description":"Atún, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tottori roll 8p","description":"Atún, cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"11.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salmón ikura roll 8p","description":"Salmón, huevos de salmón, queso, cangrejo y aguacate","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de cangrejo 8p","description":"Cangrejo, aguacate y sésamo","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California masago 8p","description":"Cangrejo, aguacate y masago","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de salmón 8p","description":"Salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"8.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de atún 8p","description":"Atún, aguacate y sésamo","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll salmón 9p","description":"Salmón, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll atún 9p","description":"Atún, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll cangrejo 9p","description":"Cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll con salmón 8p","description":"Salmón, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de pollo 8p","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollin salmón cheese 6p","offers":{"@type":"Offer","price":"7.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki yamasa","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki salmón flameado","offers":{"@type":"Offer","price":"9.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki foie gras","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll anguila 8p","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Gunkan","hasMenuItem":[{"@type":"MenuItem","name":"Gunkan de ikura (huevos de salmón)","offers":{"@type":"Offer","price":"3.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko rojo","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko verde","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de salmón picante","offers":{"@type":"Offer","price":"3.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de atún picante","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de cangrejo","offers":{"@type":"Offer","price":"2.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tulipa de ikura","description":"Salmón, huevos de salmón","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de Cangrejo","offers":{"@type":"Offer","price":"3.15","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de salmón","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de atún","offers":{"@type":"Offer","price":"3.65","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Nigiri","hasMenuItem":[{"@type":"MenuItem","name":"Nigiri de salmón 6p","offers":{"@type":"Offer","price":"8.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de atún 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de langostino 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tortilla 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de anguila 6p","offers":{"@type":"Offer","price":"11.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de dorada 6p","offers":{"@type":"Offer","price":"9.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de camarón 6p","offers":{"@type":"Offer","price":"11.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tofu 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de vieira 6p","offers":{"@type":"Offer","price":"12.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de salmón flambeado 6p","description":"Salmón y salsa mayonesa","offers":{"@type":"Offer","price":"9.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Chirashi Tataki","hasMenuItem":[{"@type":"MenuItem","name":"Paste de Tottori","description":"Atún, salmón, aguacate, menta y almendras","offers":{"@type":"Offer","price":"12.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi de Salmón","offers":{"@type":"Offer","price":"10.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi variado","description":"Atún, salmón y anguila","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de atún","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de salmón","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Sashimi","hasMenuItem":[{"@type":"MenuItem","name":"Sashimi de salmón 9p","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi de atún 9p","offers":{"@type":"Offer","price":"14.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi variado 9p","offers":{"@type":"Offer","price":"17.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke de salmón","offers":{"@type":"Offer","price":"11.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke pollo","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Menús Sushi","hasMenuItem":[{"@type":"MenuItem","name":"Maki combinado","description":"6p salmón, 6p atún, 6p aguacate, 6p cangrejo","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú one","description":"3p nigiri salmón, 3p nigiri atún, 3p maki salmón, 3p maki atún","offers":{"@type":"Offer","price":"11.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú two","description":"6p nigiri salmón, 6p california salmón","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú three","description":"4p nigiri salmón, 4p nigiri atún, 2p maki atún, 2p maki salmón, 2p california salmón","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú four","description":"1p nigiri salmón, 1p nigiri atún, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo","offers":{"@type":"Offer","price":"16.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 1","description":"6p maki salmón, 6p maki atún y 6p spicy atún","offers":{"@type":"Offer","price":"15.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 2","description":"6p verde salmón, 6p california salmón, 6p maki salmón","offers":{"@type":"Offer","price":"15.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 1 (17 piezas)","description":"Nigiri salmón, nigiri atún, nigiri langostino, nigiri dorada, nigiri anguila, ikura y california salmón con mango","offers":{"@type":"Offer","price":"26.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 2 (24 piezas)","description":"Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobikko, makis de atún y salmón, california de masago y california de salmón","offers":{"@type":"Offer","price":"31.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 3 (42 piezas)","description":"Nigiris de atún, langostino, dorada, salmón; gunkan de masago, tobikko; makis de salmón y atún; sashimi de salmón y atún; california de salmón","offers":{"@type":"Offer","price":"45.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 4 (58 piezas)","description":"Nigiris de langostino, camarón, vieira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón","offers":{"@type":"Offer","price":"63.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 5 (44 piezas)","description":"6p spicy roll salmón, 4p crunch cali roll, 6p maki de atún, 6p maki de aguacate, 6p maki de salmón, 6p maki de cangrejo, 2p nigiri de salmón, 2p nigiri de atún, 2p langostino, 4p dragon roll wakame","offers":{"@type":"Offer","price":"39.90","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Postres","hasMenuItem":[{"@type":"MenuItem","name":"Mochi de fresa, chocolate o té verde 1p","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Torayaki 1p","offers":{"@type":"Offer","price":"4.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Helado de sésamo negro o té verde 2 bolas","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tiramisú de té verde","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mochi de Yogurt, Coco o chocolate 2p","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}}]}]}
 </script>
 
 </body>
