@@ -1017,7 +1017,7 @@
     </div>
     <div class="loc-row">
       <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-      <div><div class="loc-label">Horario</div><div class="loc-val" data-horario>Lunes: cerrado<br>Mar–Jue &amp; Dom: 12:00–16:00 &amp; 19:00–23:00<br>Vie–Sáb: 12:00–16:00 &amp; 19:00–24:00</div>
+      <div><div class="loc-label">Horario</div><div class="loc-val" data-horario>Lunes: cerrado<br>Mar–Dom: 12:00–16:00 &amp; 19:00–23:00</div>
       <div style="margin-top:12px"><span class="open-status" data-open-status></span></div></div>
     </div>
     <div class="loc-row">
@@ -1120,10 +1120,8 @@
   "hasMenu": "https://tottorigava.com/carta.html",
   "acceptsReservations": "True",
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "12:00", "closes": "16:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "19:00", "closes": "23:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:00", "closes": "16:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "19:00", "closes": "23:59" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "12:00", "closes": "16:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "19:00", "closes": "23:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "00:00", "closes": "00:00" }
   ]
 }
