@@ -22,7 +22,14 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Modo blanco: si la visita ya lo eligió, se pone antes de pintar nada (el botón está en el menú; lo maneja comun.js) -->
+<script>(function(d){d.classList.add('con-js');try{if(localStorage.getItem('tema')==='blanco'){d.setAttribute('data-tema','blanco');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff'}}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="comun.css">
+<script src="comun.js" defer onerror="document.documentElement.classList.add('sin-js')"></script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.open-status:empty{display:none}</style></noscript>
 
 <style>
   /* NAV */
@@ -30,8 +37,8 @@
     position: fixed; top:0; left:0; right:0; z-index:500;
     padding: 32px 60px;
     display: flex; align-items: center; justify-content: space-between;
-    background: rgba(10,8,6,.93); backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(201,169,110,.1);
+    background: rgba(var(--black-rgb),.93); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(var(--gold-rgb),.1);
   }
   .nav-logo {
     font-family: 'Noto Serif JP',serif; font-weight:200;
@@ -52,14 +59,14 @@
   /* HERO MINI */
   .page-hero {
     padding: 160px 60px 80px;
-    border-bottom: 1px solid rgba(201,169,110,.1);
+    border-bottom: 1px solid rgba(var(--gold-rgb),.1);
     position: relative;
     overflow: hidden;
   }
   .page-hero::before {
     content: '法'; position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
     font-family: 'Noto Serif JP', serif; font-size: clamp(120px, 18vw, 260px); font-weight: 200;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.08);
+    color: transparent; -webkit-text-stroke: 1px rgba(var(--gold-rgb),.08);
     line-height: 1; user-select: none;
   }
   .section-label {
@@ -72,6 +79,13 @@
     font-weight:300; line-height:1; color:var(--white); letter-spacing:-.01em;
   }
 
+  .legal-volver {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 36px;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase; font-weight: 400;
+    color: var(--black); background: var(--gold); padding: 16px 36px; text-decoration: none; transition: background .3s;
+  }
+  .legal-volver:hover { background: var(--gold-light); }
+
   /* CONTENT */
   .legal-content {
     max-width: 860px;
@@ -81,7 +95,7 @@
   .legal-block {
     margin-bottom: 64px;
     padding-bottom: 64px;
-    border-bottom: 1px solid rgba(201,169,110,.1);
+    border-bottom: 1px solid rgba(var(--gold-rgb),.1);
   }
   .legal-block:last-child {
     border-bottom: none;
@@ -101,6 +115,10 @@
   }
   .legal-block p:last-child { margin-bottom: 0; }
   .legal-block strong { color: var(--cream); font-weight: 400; }
+  .legal-block a { color: var(--gold-light); text-decoration: none; }
+  .legal-block p a { text-decoration: underline; text-decoration-color: rgba(228,201,138,.5); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .legal-block a:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
+  .legal-block h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--white); letter-spacing: .02em; margin: 30px 0 10px; }
 
   .legal-data {
     display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
@@ -111,7 +129,7 @@
     padding: 24px 28px;
   }
   .legal-data-label {
-    font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
     color: var(--gold-muted); margin-bottom: 8px; font-weight:400;
   }
   .legal-data-val {
@@ -121,17 +139,17 @@
 
   /* FOOTER */
   .footer-logo { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:300; color:var(--white); letter-spacing:.1em; }
-  .footer-logo span { display:block; font-family:'Noto Serif JP',serif; font-size:10px; font-weight:200; letter-spacing:.4em; color:var(--gold-muted); margin-top:4px; text-transform:uppercase; }
+  .footer-logo span { display:block; font-family:'Noto Serif JP',serif; font-size:11px; font-weight:200; letter-spacing:.4em; color:var(--gold-muted); margin-top:4px; text-transform:uppercase; }
 
   /* MOBILE */
   .hamburger {
     display: none; flex-direction: column; justify-content: center; align-items: center;
-    width: 40px; height: 40px; gap: 5px; cursor: pointer;
+    width: 44px; height: 44px; margin: -2px; gap: 5px; cursor: pointer;
     background: none; border: none; padding: 0; z-index: 600;
   }
   .mobile-menu {
     display: none; position: fixed; inset: 0; z-index: 499;
-    background: rgba(10,8,6,.97); backdrop-filter: blur(16px);
+    background: rgba(var(--black-rgb),.97); backdrop-filter: blur(16px);
     flex-direction: column; align-items: center; justify-content: center; gap: 0;
     opacity: 0; pointer-events: none; transition: opacity .4s ease;
   }
@@ -139,7 +157,7 @@
     font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 8vw, 44px);
     font-weight: 300; letter-spacing: .05em; color: var(--cream-dim);
     text-decoration: none; padding: 16px 40px; transition: color .3s;
-    border-bottom: 1px solid rgba(201,169,110,.08); width: 100%; text-align: center;
+    border-bottom: 1px solid rgba(var(--gold-rgb),.08); width: 100%; text-align: center;
   }
   .mobile-menu .mobile-cta {
     margin-top: 32px; font-family: 'Montserrat', sans-serif;
@@ -175,7 +193,7 @@
 <!-- NAV -->
 <nav id="navbar" aria-label="Principal" data-fija>
   <a href="index.html" class="nav-logo">
-    とっとり
+    <span lang="ja">とっとり</span>
     <span>TOTTORI</span>
   </a>
   <ul class="nav-links">
@@ -184,29 +202,35 @@
     <li><a href="menu.html">Menú</a></li>
     <li><a href="avisolegal.html">Aviso Legal</a></li>
   </ul>
-  <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-fin">
+    <button type="button" class="tema-btn" id="temaBtn" aria-label="Cambiar a modo blanco" title="Modo blanco">
+      <svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú">
   <a href="index.html#about" onclick="closeMobile()">El Restaurante</a>
   <a href="carta.html" onclick="closeMobile()">Carta</a>
   <a href="menu.html" onclick="closeMobile()">Menú</a>
-  <a href="tel:936388770" class="mobile-cta" onclick="closeMobile()">Llamar ahora</a>
+  <a href="tel:+34936388770" class="mobile-cta" onclick="closeMobile()">Llamar ahora</a>
 </div>
+
+<main id="contenido">
 
 <!-- HERO -->
 <div class="page-hero">
   <div class="section-label">Legal</div>
   <h1>Aviso <em>Legal</em></h1>
-  <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;margin-top:36px;font-size:10.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:16px 36px;text-decoration:none;transition:background .3s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">
-    ← Volver al inicio
-  </a>
+  <a href="index.html" class="legal-volver">← Volver al inicio</a>
 </div>
 
 <!-- CONTENT -->
-<div id="contenido" class="legal-content">
+<div class="legal-content">
 
   <div class="legal-block">
     <h2>Datos del <em>titular</em></h2>
@@ -226,7 +250,15 @@
       </div>
       <div class="legal-data-item">
         <div class="legal-data-label">Dominio</div>
-        <div class="legal-data-val">www.tottorigava.com</div>
+        <div class="legal-data-val">tottorigava.com</div>
+      </div>
+      <div class="legal-data-item">
+        <div class="legal-data-label">Correo electrónico</div>
+        <div class="legal-data-val"><a href="mailto:tottorigava@gmail.com">tottorigava@gmail.com</a></div>
+      </div>
+      <div class="legal-data-item">
+        <div class="legal-data-label">Teléfono</div>
+        <div class="legal-data-val"><a href="tel:+34936388770">93&nbsp;638&nbsp;87&nbsp;70</a></div>
       </div>
     </div>
   </div>
@@ -235,7 +267,14 @@
     <h2>Condiciones de <em>uso</em></h2>
     <p>Las presentes condiciones de uso regulan el acceso a esta web por parte de los clientes de TOTTORI y demás usuarios de internet. Por el mero uso de esta web, el usuario manifiesta su aceptación sin reservas de las presentes condiciones de uso.</p>
     <p>TOTTORI se reserva el derecho unilateral de modificar las presentes condiciones de acceso a la web, así como los contenidos en ella incluidos. El contenido de esta web es de carácter general y tiene una finalidad y efectos exclusivamente informativos.</p>
-    <p>La finalidad de la web es dar a conocer el negocio de restauración y servir como herramienta de contacto e informativa.</p>
+    <p>La finalidad de la web es dar a conocer el negocio de restauración, servir como herramienta de contacto e informativa y permitir preparar pedidos a domicilio o para recoger.</p>
+  </div>
+
+  <div class="legal-block">
+    <h2 id="pedidos">Pedidos <em>online</em></h2>
+    <p>Desde la carta puedes preparar tu pedido y enviárnoslo por WhatsApp. El pedido no pasa por ningún servidor de esta web: se abre ya escrito en tu WhatsApp y eres tú quien lo envía. Queda confirmado cuando el restaurante te responde indicando el tiempo de entrega o la hora de recogida.</p>
+    <p>Solo aceptamos pedidos online dentro de nuestro horario de apertura. El pedido mínimo a domicilio es de 18&nbsp;€; el envío es gratuito en Gavà y hasta 3&nbsp;km, cuesta 3&nbsp;€ entre 3 y 5&nbsp;km y 5&nbsp;€ a más de 5&nbsp;km. El pago se hace en efectivo o con tarjeta al recibir o recoger el pedido.</p>
+    <p>Los precios de la carta están en euros e incluyen el IVA. Si tienes alguna alergia o intolerancia alimentaria, consúltanos antes de pedir: tenemos a tu disposición la información de alérgenos de todos los platos.</p>
   </div>
 
   <div class="legal-block">
@@ -253,11 +292,24 @@
 
   <div class="legal-block">
     <h2 id="proteccion-datos">Protección de <em>datos</em></h2>
-    <p>La utilización de esta web y de sus formularios requiere la aceptación del tratamiento de los datos del usuario bajo la responsabilidad de TOTTORI, para finalidades que incluyen la provisión de la web, la recopilación de datos de acceso y el envío de información comercial por vía electrónica, en determinados casos y siempre bajo consentimiento del receptor.</p>
-    <p>Para ejercer los derechos de acceso, rectificación, supresión, oposición, y otros derechos de protección de datos, puede contactar con nosotros a través de los siguientes medios:</p>
-    <p>· Por teléfono al número <strong><a href="tel:936388770" style="color:var(--gold-light);text-decoration:none;">93&nbsp;638&nbsp;87&nbsp;70</a></strong><br>
-    · Por correo electrónico a <strong><a href="mailto:tottorigava@gmail.com" style="color:var(--gold-light);text-decoration:none;">tottorigava@gmail.com</a></strong><br>
-    · Por escrito dirigiéndose a: <strong>TOTTORI, Calle Sant Pere 37, Gavà, Barcelona.</strong></p>
+    <p><strong>Responsable del tratamiento:</strong> H&amp;J SUSHI YA S.L. (TOTTORI), con los datos de contacto que figuran al principio de esta página.</p>
+
+    <h3>Qué datos tratamos y para qué</h3>
+    <p><strong>Pedidos online.</strong> Para preparar y entregar tu pedido necesitamos tu nombre, un teléfono de contacto y, si es a domicilio, la dirección de entrega, además de las observaciones que quieras añadir. Estos datos viajan únicamente dentro del mensaje de WhatsApp que tú envías al restaurante: la web no los guarda en ningún servidor. La base legal es la gestión del pedido que nos solicitas.</p>
+    <p><strong>Reservas y consultas.</strong> Si nos llamas o nos escribes por WhatsApp o por correo electrónico, usamos los datos que nos facilites solo para atender tu reserva o tu consulta.</p>
+    <p>No enviamos publicidad ni cedemos tus datos a terceros, salvo obligación legal. Los conservamos el tiempo necesario para atender el pedido o la reserva y cumplir nuestras obligaciones legales. Los mensajes de WhatsApp se rigen, además, por la política de privacidad de WhatsApp.</p>
+
+    <h3 id="cookies">Cookies y datos guardados en tu dispositivo</h3>
+    <p>Esta web no utiliza cookies propias ni de publicidad. Para que el pedido online funcione, tu navegador guarda en tu propio dispositivo el pedido que estás preparando (se borra a las 12 horas si no lo tocas) y, solo si marcas «Recordar mis datos en este dispositivo», tu nombre, teléfono y dirección para no tener que escribirlos la próxima vez. Esa información no sale de tu dispositivo y puedes eliminarla desmarcando la casilla o borrando los datos de navegación.</p>
+    <p><strong>Estadísticas.</strong> Medimos las visitas con Umami, una herramienta que no utiliza cookies ni recoge datos personales: solo obtenemos cifras anónimas y agregadas (páginas vistas, tipo de dispositivo o país aproximado).</p>
+    <p><strong>Mapa.</strong> La portada muestra un mapa de Google Maps. Al cargarlo, tu navegador se conecta a los servidores de Google, que puede recibir tu dirección IP y utilizar sus propias cookies conforme a su política de privacidad.</p>
+
+    <h3>Tus derechos</h3>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad por cualquiera de estos medios:</p>
+    <p>· Por teléfono al número <strong><a href="tel:+34936388770">93&nbsp;638&nbsp;87&nbsp;70</a></strong><br>
+    · Por correo electrónico a <strong><a href="mailto:tottorigava@gmail.com">tottorigava@gmail.com</a></strong><br>
+    · Por escrito dirigiéndote a: <strong>TOTTORI, Calle Sant Pere 37, 08850 Gavà, Barcelona.</strong></p>
+    <p>Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
   </div>
 
   <div class="legal-block">
@@ -267,6 +319,8 @@
 
 </div>
 
+</main>
+
 <footer>
   <div class="footer-logo">TOTTORI <span>Restaurant japonès · Gavà</span></div>
   <ul class="footer-links">
@@ -275,14 +329,13 @@
     <li><a href="menu.html">Menú</a></li>
     <li><a href="avisolegal.html">Aviso Legal</a></li>
   </ul>
-  <div class="footer-copy">© 2026 Tottori Gavà · Barcelona</div>
+  <div class="footer-copy">© <span data-anio>2026</span> Tottori Gavà · Barcelona</div>
 </footer>
 
-<script src="comun.js"></script>
 
 <div class="mobile-actions" role="navigation" aria-label="Acciones rápidas">
-  <a href="tel:936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
-  <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedido online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
+  <a href="tel:+34936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
+  <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedir online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
   <a href="carta.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z"/><path d="M20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/></svg><span>Carta</span></a>
   <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
 </div>

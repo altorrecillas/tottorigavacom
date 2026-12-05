@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tottori Gavà — Restaurante japonés en Gavà · Sushi, Take Away y Domicilio</title>
+<title>Tottori Gavà — Restaurante japonés · Sushi, take away y domicilio</title>
 <meta name="description" content="Restaurante japonés en el centro de Gavà desde 2017. Sushi elaborado al momento, menú del día desde 14,90 €, take away y entrega a domicilio. Calle Sant Pere 37. Reservas: 93 638 87 70.">
 <link rel="canonical" href="https://tottorigava.com/">
 <meta name="theme-color" content="#0a0806">
@@ -25,7 +25,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <link rel="preload" as="image" href="img/logohero.avif" imagesrcset="img/sm/logohero.avif 780w, img/logohero.avif 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" href="fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Modo blanco: si la visita ya lo eligió, se pone antes de pintar nada (el botón está en el menú; lo maneja comun.js) -->
+<script>(function(d){d.classList.add('con-js');try{if(localStorage.getItem('tema')==='blanco'){d.setAttribute('data-tema','blanco');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff'}}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="comun.css">
+<script src="comun.js" defer onerror="document.documentElement.classList.add('sin-js')"></script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.open-status:empty{display:none}</style></noscript>
 
 <style>
   /* NAV */
@@ -77,12 +84,12 @@
   @keyframes heroZoom { from{transform:scale(1.06)} to{transform:scale(1)} }
   .hero-overlay {
     position:absolute; inset:0;
-    background: linear-gradient(to bottom, rgba(10,8,6,.12) 0%, rgba(10,8,6,.2) 45%, rgba(10,8,6,.82) 100%);
+    background: linear-gradient(to bottom, rgba(var(--black-rgb),.12) 0%, rgba(var(--black-rgb),.2) 45%, rgba(var(--black-rgb),.82) 100%);
   }
   .hero-kanji {
     position:absolute; right:7%; bottom:clamp(40px, 8vh, 90px); white-space:nowrap;
     font-family:'Noto Serif JP',serif; font-size:clamp(90px, min(11vw, 20vh), 200px); font-weight:200;
-    color:transparent; -webkit-text-stroke:1px rgba(201,169,110,.18);
+    color:transparent; -webkit-text-stroke:1px rgba(var(--gold-rgb),.18);
     line-height:1; writing-mode:vertical-rl; user-select:none;
     animation: fadeInRight 2s ease .4s both;
   }
@@ -101,21 +108,22 @@
   h1 em { font-style:italic; color:var(--gold-light); }
   .hero-sub {
     font-family:'Noto Serif JP',serif; font-size:13px; font-weight:200;
-    letter-spacing:.3em; color:rgba(240,232,216,.7); margin-bottom:48px;
+    letter-spacing:.3em; color:rgba(var(--cream-rgb),.7); margin-bottom:48px;
     animation:fadeInUp 1s ease .7s both;
   }
   .hero-actions { display:flex; align-items:center; gap:32px; animation:fadeInUp 1s ease .9s both; }
   .btn-primary {
     display:inline-block; font-size:11.5px; letter-spacing:.25em; text-transform:uppercase; white-space:nowrap;
     color:var(--black); background:var(--lamina); padding:18px 40px; text-decoration:none;
-    box-shadow:var(--relieve), 0 8px 22px -16px rgba(201,169,110,.8);
+    box-shadow:var(--relieve), 0 8px 22px -16px rgba(var(--gold-rgb),.8);
     transition:background .3s, transform .3s, box-shadow .3s; font-weight:400;
   }
-  .btn-primary:hover { background:var(--lamina-viva); transform:translateY(-2px); box-shadow:var(--relieve), 0 14px 30px -16px rgba(201,169,110,.9); }
+  .btn-primary:hover { background:var(--lamina-viva); transform:translateY(-2px); box-shadow:var(--relieve), 0 14px 30px -16px rgba(var(--gold-rgb),.9); }
   .btn-ghost {
     display:inline-flex; align-items:center; gap:10px; white-space:nowrap;
     font-size:11.5px; letter-spacing:.25em; text-transform:uppercase;
-    color:rgba(240,232,216,.7); text-decoration:none; transition:color .3s; font-weight:400;
+    color:rgba(var(--cream-rgb),.7); text-decoration:none; transition:color .3s; font-weight:400;
+    min-height:44px; margin-block:-10px;   /* zona táctil de 44 px sin separar más las líneas */
   }
   .btn-ghost svg { transition:transform .3s; }
   .btn-ghost:hover { color:var(--white); }
@@ -174,11 +182,11 @@
   .about-visual { position:relative; }
   .about-img {
     position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer;
-    border-radius:12px; border:1px solid rgba(201,169,110,.32);
-    box-shadow: 0 14px 30px -20px rgba(0,0,0,.7);
+    border-radius:12px; border:1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 14px 30px -20px rgba(var(--sombra-rgb),.7);
     transition: border-color .35s, box-shadow .35s;
   }
-  .about-img:hover { border-color: rgba(201,169,110,.6); }
+  .about-img:hover { border-color: rgba(var(--gold-rgb),.6); }
   .about-img img {
     width:100%; height:100%; object-fit:cover;
     filter:brightness(.82) saturate(.8) contrast(1.05); transition:transform .8s ease;
@@ -187,11 +195,11 @@
   .about-badge {
     position:absolute; bottom:-28px; left:-28px;
     width:116px; height:116px; background:var(--lamina);
-    box-shadow:0 2px 0 rgba(255,240,200,.4) inset, 0 16px 38px -20px rgba(201,169,110,.85);
+    box-shadow:0 2px 0 rgba(255,240,200,.4) inset, 0 16px 38px -20px rgba(var(--gold-rgb),.85);
     display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;
   }
   .about-badge .big { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:400; color:var(--black); line-height:1; }
-  .about-badge .small { font-size:9px; letter-spacing:.12em; color:rgba(10,8,6,.65); text-transform:uppercase; text-align:center; margin-top:4px; font-weight:400; }
+  .about-badge .small { font-size:10px; letter-spacing:.1em; color:rgba(var(--black-rgb),.65); text-transform:uppercase; text-align:center; margin-top:4px; font-weight:400; }
 
   /* MENU */
   #menu { padding:100px 60px; background:var(--surface); position:relative; overflow:hidden; }
@@ -203,24 +211,25 @@
   .menu-tabs { display:flex; gap:4px; }
   .menu-tab {
     font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--cream-dim);
-    padding:10px 20px; border:1px solid rgba(201,169,110,.2); cursor:pointer;
+    padding:10px 20px; border:1px solid rgba(var(--gold-rgb),.2); cursor:pointer;
     background:transparent; font-family:'Montserrat',sans-serif; transition:all .3s; font-weight:400;
   }
+  @media (max-width:1024px) { .menu-tab { padding:14px 20px; } }   /* 44 px de alto en pantallas táctiles */
   .menu-tab.active, .menu-tab:hover { background:var(--gold); color:var(--black); border-color:var(--gold); }
   .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
   .menu-card { position:relative; background:var(--dark); overflow:hidden; cursor:pointer;
-    border-radius:12px; border:1px solid rgba(201,169,110,.32);
-    box-shadow: 0 14px 30px -20px rgba(0,0,0,.7);
+    border-radius:12px; border:1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 14px 30px -20px rgba(var(--sombra-rgb),.7);
     transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s, border-color .45s; }
   .menu-card:hover { transform:translateY(-6px); z-index:2;
-    border-color: rgba(201,169,110,.6);
-    box-shadow: 0 26px 50px -24px rgba(0,0,0,1); }
+    border-color: rgba(var(--gold-rgb),.6);
+    box-shadow: 0 26px 50px -24px rgba(var(--sombra-rgb),1); }
   /* Tarjeta destacada (Combinación 5) */
-  .menu-card-featured { background:rgba(201,169,110,.05); border-color: rgba(201,169,110,.5); }
-  .menu-card-featured:hover { border-color: rgba(201,169,110,.75); box-shadow: 0 26px 50px -24px rgba(0,0,0,1); }
+  .menu-card-featured { background:rgba(var(--gold-rgb),.05); border-color: rgba(var(--gold-rgb),.5); }
+  .menu-card-featured:hover { border-color: rgba(var(--gold-rgb),.75); box-shadow: 0 26px 50px -24px rgba(var(--sombra-rgb),1); }
   .menu-card-featured .card-num, .menu-card-featured .card-jp { color:var(--gold); }
   .menu-card-featured .card-price { color:var(--gold-light); }
-  .menu-card-featured .card-tag { color:var(--gold); border-color:rgba(201,169,110,.4); }
+  .menu-card-featured .card-tag { color:var(--gold); border-color:rgba(var(--gold-rgb),.4); }
 
   /* — Sello 特選: marca de especialidad de la casa. Hace eco del sello rojo
        que llevan estampado las pizarras en las propias fotos del restaurante. — */
@@ -231,7 +240,7 @@
     font-family: 'Noto Serif JP', serif; font-weight: 200; font-size: 17px;
     -webkit-text-stroke: .4px #fff5ee;
     box-shadow: inset 0 0 0 3px var(--sello), inset 0 0 0 4px rgba(255,245,238,.45),
-                0 4px 14px -4px rgba(0,0,0,.85);
+                0 4px 14px -4px rgba(var(--sombra-rgb),.85);
     pointer-events: none;
   }
   .menu-card-img { aspect-ratio:4/3; overflow:hidden; position:relative; }
@@ -240,43 +249,43 @@
     filter:brightness(.96) saturate(1.1) contrast(1.04); transition:transform .6s, filter .5s;
   }
   .menu-card:hover .menu-card-img img { transform:scale(1.06); filter:brightness(1.03) saturate(1.18) contrast(1.04); }
-  .menu-card-body { padding:26px 30px 30px; border-top: 1px solid rgba(201,169,110,.18); }
+  .menu-card-body { padding:26px 30px 30px; border-top: 1px solid rgba(var(--gold-rgb),.18); }
   .card-num { font-family:'Cormorant Garamond',serif; font-size:11px; color:var(--gold-muted); letter-spacing:.2em; margin-bottom:8px; }
   .card-jp { font-family:'Noto Serif JP',serif; font-size:20px; font-weight:200; color:var(--gold-light); margin-bottom:6px; }
   .menu-card h3 { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; color:var(--white); margin-bottom:8px; letter-spacing:.02em; }
   .menu-card p { font-size:13px; line-height:1.8; color:var(--cream-dim); font-weight:400; }
-  .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding-top:16px; border-top:1px solid rgba(201,169,110,.1); }
+  .card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding-top:16px; border-top:1px solid rgba(var(--gold-rgb),.1); }
   .card-price { font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--gold); letter-spacing:.05em; }
-  .card-tag { font-size:10px; letter-spacing:.15em; color:var(--gold-muted); border:1px solid rgba(201,169,110,.2); padding:3px 9px; text-transform:uppercase; font-weight:400; }
+  .card-tag { font-size:11px; letter-spacing:.13em; color:var(--gold-muted); border:1px solid rgba(var(--gold-rgb),.2); padding:3px 9px; text-transform:uppercase; font-weight:400; }
 
   /* DAILY */
   #daily { padding:110px 60px; display:grid; grid-template-columns:1fr 1.2fr; gap:100px; align-items:center; }
   .daily-visual { position:relative; }
   .daily-img {
     aspect-ratio:1; overflow:hidden; position:relative; cursor:pointer;
-    border-radius:12px; border:1px solid rgba(201,169,110,.32);
-    box-shadow: 0 14px 30px -20px rgba(0,0,0,.7);
+    border-radius:12px; border:1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 14px 30px -20px rgba(var(--sombra-rgb),.7);
     transition: border-color .35s;
   }
-  .daily-img:hover { border-color: rgba(201,169,110,.6); }
+  .daily-img:hover { border-color: rgba(var(--gold-rgb),.6); }
   .daily-img img { width:100%; height:100%; object-fit:cover; filter:brightness(.82) saturate(.8) contrast(1.05); transition:transform .6s; }
   .daily-img:hover img { transform:scale(1.04); }
   .daily-badge {
     position:absolute; bottom:-24px; right:-24px; width:130px; height:130px;
     background:var(--lamina); border-radius:50%;
-    box-shadow:0 2px 0 rgba(255,240,200,.4) inset, 0 18px 40px -20px rgba(201,169,110,.9);
+    box-shadow:0 2px 0 rgba(255,240,200,.4) inset, 0 18px 40px -20px rgba(var(--gold-rgb),.9);
     display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:2;
   }
   .daily-badge .price { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:400; color:var(--black); line-height:1; }
-  .daily-badge .lbl { font-size:9px; letter-spacing:.15em; color:rgba(10,8,6,.65); text-transform:uppercase; text-align:center; margin-top:3px; font-weight:400; }
+  .daily-badge .lbl { font-size:10px; letter-spacing:.13em; color:rgba(var(--black-rgb),.65); text-transform:uppercase; text-align:center; margin-top:3px; font-weight:400; }
   .daily-text h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,3.5vw,48px); font-weight:300; color:var(--white); margin-bottom:24px; line-height:1.1; }
   .daily-text h2 em { font-style:italic; color:var(--gold-light); }
   .daily-text > p { font-size:15px; line-height:2; color:var(--cream-dim); margin-bottom:40px; }
   .courses { list-style:none; }
-  .courses li { display:grid; grid-template-columns:1fr auto; align-items:center; padding:18px 0; border-bottom:1px solid rgba(201,169,110,.1); gap:16px; }
+  .courses li { display:grid; grid-template-columns:1fr auto; align-items:center; padding:18px 0; border-bottom:1px solid rgba(var(--gold-rgb),.1); gap:16px; }
   .course-name { font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--white); font-weight:400; }
   .course-desc { font-size:12.5px; color:var(--cream-dim); margin-top:2px; font-weight:400; }
-  .course-tag { font-size:10px; letter-spacing:.2em; color:var(--gold); border:1px solid rgba(201,169,110,.3); padding:4px 10px; text-transform:uppercase; white-space:nowrap; font-weight:400; }
+  .course-tag { font-size:11px; letter-spacing:.16em; color:var(--gold); border:1px solid rgba(var(--gold-rgb),.3); padding:4px 10px; text-transform:uppercase; white-space:nowrap; font-weight:400; }
 
   /* GALLERY */
   #galeria { padding:100px 60px; background:var(--dark); }
@@ -290,9 +299,9 @@
     gap:4px;
   }
   .g-item { position:relative; overflow:hidden; cursor:pointer;
-    border-radius:12px; border:1px solid rgba(201,169,110,.32);
+    border-radius:12px; border:1px solid rgba(var(--gold-rgb),.32);
     transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s, border-color .35s; }
-  .g-item:hover { z-index:2; border-color: rgba(201,169,110,.6); box-shadow: 0 26px 50px -24px rgba(0,0,0,1); }
+  .g-item:hover { z-index:2; border-color: rgba(var(--gold-rgb),.6); box-shadow: 0 26px 50px -24px rgba(var(--sombra-rgb),1); }
   .g-item.wide { grid-column:span 2; }
   .g-item.tall { grid-row:span 2; }
   .g-item img { width:100%; height:100%; object-fit:cover; filter:brightness(.94) saturate(1.08) contrast(1.03); transition:transform .6s, filter .5s; }
@@ -301,36 +310,37 @@
   /* RESERVAS */
   #reservas { padding:110px 60px; background:var(--surface); position:relative; text-align:center; overflow:hidden; }
   #reservas::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139,26,26,.07), transparent 70%); pointer-events:none; }
-  .reservas-kanji { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:'Noto Serif JP',serif; font-size:370px; font-weight:200; color:transparent; -webkit-text-stroke:1px rgba(201,169,110,.04); user-select:none; pointer-events:none; line-height:1; }
+  .reservas-kanji { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:'Noto Serif JP',serif; font-size:370px; font-weight:200; color:transparent; -webkit-text-stroke:1px rgba(var(--gold-rgb),.04); user-select:none; pointer-events:none; line-height:1; }
   .reservas-inner { position:relative; z-index:2; max-width:600px; margin:0 auto; }
   .reservas-inner h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5vw,68px); font-weight:300; color:var(--white); line-height:1; margin-bottom:16px; }
   .reservas-inner h2 em { font-style:italic; color:var(--gold-light); }
   .reservas-inner > p { font-size:15px; line-height:1.9; color:var(--cream-dim); margin-bottom:56px; }
   .contact-cards { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-bottom:48px; }
-  .contact-card { background:rgba(201,169,110,.06); border:1px solid rgba(201,169,110,.15); padding:30px 40px; text-decoration:none; transition:background .3s, border-color .3s; min-width:200px; }
-  .contact-card:hover { background:rgba(201,169,110,.12); border-color:rgba(201,169,110,.4); }
-  .cc-label { font-size:10.5px; letter-spacing:.23em; text-transform:uppercase; color:var(--gold-muted); margin-bottom:8px; font-weight:400; }
+  .contact-card { background:rgba(var(--gold-rgb),.06); border:1px solid rgba(var(--gold-rgb),.15); padding:30px 40px; text-decoration:none; transition:background .3s, border-color .3s; min-width:200px; }
+  .contact-card:hover { background:rgba(var(--gold-rgb),.12); border-color:rgba(var(--gold-rgb),.4); }
+  .cc-label { font-size:11px; letter-spacing:.23em; text-transform:uppercase; color:var(--gold-muted); margin-bottom:8px; font-weight:400; }
   .cc-val { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--white); font-weight:400; letter-spacing:.03em; }
 
   /* LOCATION */
   #location { padding:110px 60px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
   .loc-info h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,4vw,52px); font-weight:300; color:var(--white); margin-bottom:40px; line-height:1.1; }
   .loc-info h2 em { font-style:italic; color:var(--gold-light); }
-  .loc-row { display:flex; gap:20px; padding:22px 0; border-bottom:1px solid rgba(201,169,110,.1); align-items:flex-start; }
-  .loc-icon { width:36px; height:36px; background:rgba(201,169,110,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .loc-row { display:flex; gap:20px; padding:22px 0; border-bottom:1px solid rgba(var(--gold-rgb),.1); align-items:flex-start; }
+  .loc-icon { width:36px; height:36px; background:rgba(var(--gold-rgb),.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .loc-icon svg { color:var(--gold); }
-  .loc-label { font-size:10.5px; letter-spacing:.23em; text-transform:uppercase; color:var(--gold-muted); margin-bottom:4px; font-weight:400; }
+  .loc-label { font-size:11px; letter-spacing:.23em; text-transform:uppercase; color:var(--gold-muted); margin-bottom:4px; font-weight:400; }
   .loc-val { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--white); font-weight:400; line-height:1.5; }
   .loc-val a { color:inherit; text-decoration:none; transition:color .3s; }
   .loc-val a:hover { color:var(--gold-light); }
-  .map-wrap { aspect-ratio:1; position:relative; overflow:hidden; border:1px solid rgba(201,169,110,.1); }
+  .loc-val a[href^="tel:"], .loc-val a[href^="mailto:"] { display:inline-block; padding:5px 0; }   /* más fáciles de tocar */
+  .map-wrap { aspect-ratio:1; position:relative; overflow:hidden; border:1px solid rgba(var(--gold-rgb),.1); }
   .map-wrap iframe { width:100%; height:100%; border:none; filter:grayscale(1) invert(.9) contrast(.88) sepia(20%); opacity:.68; }
-  .map-wrap::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 60px rgba(10,8,6,.5); pointer-events:none; }
+  .map-wrap::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 60px rgba(var(--black-rgb),.5); pointer-events:none; }
 
   /* DELIVERY CONDITIONS */
   .delivery-conditions {
     margin-top: 48px;
-    border: 1px solid rgba(201,169,110,.2);
+    border: 1px solid rgba(var(--gold-rgb),.2);
     padding: 32px 36px;
     max-width: 480px;
     margin-left: auto;
@@ -346,12 +356,12 @@
   .delivery-min {
     font-size: 12.5px; letter-spacing: .1em; color: var(--cream-dim);
     margin-bottom: 20px; padding-bottom: 16px;
-    border-bottom: 1px solid rgba(201,169,110,.1); font-weight:400;
+    border-bottom: 1px solid rgba(var(--gold-rgb),.1); font-weight:400;
   }
   .delivery-rows { display: flex; flex-direction: column; gap: 0; }
   .delivery-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 13px 0; border-bottom: 1px solid rgba(201,169,110,.07);
+    padding: 13px 0; border-bottom: 1px solid rgba(var(--gold-rgb),.07);
   }
   .delivery-row:last-child { border-bottom: none; }
   .delivery-zone { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--white); font-weight: 400; }
@@ -360,7 +370,7 @@
 
   /* FOOTER */
   .footer-logo { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:300; color:var(--white); letter-spacing:.1em; }
-  .footer-logo span { display:block; font-family:'Noto Serif JP',serif; font-size:10px; font-weight:200; letter-spacing:.4em; color:var(--gold-muted); margin-top:4px; text-transform:uppercase; }
+  .footer-logo span { display:block; font-family:'Noto Serif JP',serif; font-size:11px; font-weight:200; letter-spacing:.4em; color:var(--gold-muted); margin-top:4px; text-transform:uppercase; }
 
   /* ANIMATIONS */
   @keyframes fadeInRight { from{opacity:0;transform:translateX(40px)} to{opacity:.45;transform:translateX(0)} }
@@ -370,14 +380,14 @@
   .hamburger {
     display: none;
     flex-direction: column; justify-content: center; align-items: center;
-    width: 40px; height: 40px; gap: 5px; cursor: pointer;
+    width: 44px; height: 44px; margin: -2px; gap: 5px; cursor: pointer;
     background: none; border: none; padding: 0; z-index: 600;
   }
 
   .mobile-menu {
     display: none;
     position: fixed; inset: 0; z-index: 499;
-    background: rgba(10,8,6,.97); backdrop-filter: blur(16px);
+    background: rgba(var(--black-rgb),.97); backdrop-filter: blur(16px);
     flex-direction: column; align-items: center; justify-content: center; gap: 0;
     opacity: 0; pointer-events: none;
     transition: opacity .4s ease;
@@ -386,7 +396,7 @@
     font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 8vw, 44px);
     font-weight: 300; letter-spacing: .05em; color: var(--cream-dim);
     text-decoration: none; padding: 16px 40px; transition: color .3s;
-    border-bottom: 1px solid rgba(201,169,110,.08); width: 100%; text-align: center;
+    border-bottom: 1px solid rgba(var(--gold-rgb),.08); width: 100%; text-align: center;
   }
   .mobile-menu .mobile-cta {
     margin-top: 32px; font-family: 'Montserrat', sans-serif;
@@ -572,10 +582,10 @@
   #pedido-online {
     position: relative; overflow: hidden; overflow: clip; padding: 110px 60px;
     background:
-      radial-gradient(ellipse 55% 70% at 85% 50%, rgba(201,169,110,.09), transparent 70%),
+      radial-gradient(ellipse 55% 70% at 85% 50%, rgba(var(--gold-rgb),.09), transparent 70%),
       radial-gradient(ellipse 40% 50% at 10% 20%, rgba(181,52,44,.06), transparent 70%),
       var(--surface);
-    border-top: 1px solid rgba(201,169,110,.14); border-bottom: 1px solid rgba(201,169,110,.14);
+    border-top: 1px solid rgba(var(--gold-rgb),.14); border-bottom: 1px solid rgba(var(--gold-rgb),.14);
   }
   #pedido-online::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
@@ -584,7 +594,7 @@
   .po-kanji {
     position: absolute; left: -2%; bottom: -60px; pointer-events: none; user-select: none;
     font-family: 'Noto Serif JP', serif; font-weight: 200; font-size: clamp(160px, 22vw, 340px); line-height: 1;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.06);
+    color: transparent; -webkit-text-stroke: 1px rgba(var(--gold-rgb),.06);
   }
   .po-inner {
     position: relative; z-index: 2; max-width: 1240px; margin: 0 auto;
@@ -599,7 +609,7 @@
     background: var(--sello); color: #fff5ee;
     font-family: 'Noto Serif JP', serif; font-weight: 200; font-size: 19px; letter-spacing: 0;
     -webkit-text-stroke: .4px #fff5ee;
-    box-shadow: inset 0 0 0 3px var(--sello), inset 0 0 0 4px rgba(255,245,238,.45), 0 6px 18px -6px rgba(0,0,0,.9);
+    box-shadow: inset 0 0 0 3px var(--sello), inset 0 0 0 4px rgba(255,245,238,.45), 0 6px 18px -6px rgba(var(--sombra-rgb),.9);
     transform: rotate(-4deg);
   }
   .po-texto h2 {
@@ -609,8 +619,8 @@
   .po-texto h2 em { font-style: italic; color: var(--gold-light); }
   .po-intro { font-size: 15px; line-height: 1.95; color: var(--cream-dim); max-width: 500px; margin-bottom: 40px; }
   .po-intro strong { color: var(--cream); font-weight: 400; }
-  .po-pasos { list-style: none; display: grid; gap: 0; max-width: 500px; margin-bottom: 44px; border-top: 1px solid rgba(201,169,110,.12); }
-  .po-pasos li { display: flex; align-items: center; gap: 22px; padding: 17px 0; border-bottom: 1px solid rgba(201,169,110,.12); }
+  .po-pasos { list-style: none; display: grid; gap: 0; max-width: 500px; margin-bottom: 44px; border-top: 1px solid rgba(var(--gold-rgb),.12); }
+  .po-pasos li { display: flex; align-items: center; gap: 22px; padding: 17px 0; border-bottom: 1px solid rgba(var(--gold-rgb),.12); }
   .po-pasos b {
     width: 36px; flex-shrink: 0; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 34px; line-height: 1;
     color: transparent; -webkit-text-stroke: 1px var(--gold);
@@ -637,14 +647,14 @@
   .po-chat {
     width: 100%; max-width: 380px; padding: 0 0 26px; border-radius: 30px; overflow: hidden;
     background: linear-gradient(180deg, #14110c 0%, #0d0b08 100%);
-    border: 1px solid rgba(201,169,110,.3);
-    box-shadow: 0 50px 90px -40px rgba(0,0,0,.95), 0 0 0 8px rgba(201,169,110,.035), var(--relieve);
+    border: 1px solid rgba(var(--gold-rgb),.3);
+    box-shadow: 0 50px 90px -40px rgba(var(--sombra-rgb),.95), 0 0 0 8px rgba(var(--gold-rgb),.035), var(--relieve);
     transform: rotate(-2deg); animation: poFlota 7s ease-in-out infinite;
   }
   @keyframes poFlota { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-10px); } }
   .po-chat-cab {
     display: flex; align-items: center; gap: 12px; padding: 18px 20px; margin-bottom: 22px;
-    background: rgba(201,169,110,.06); border-bottom: 1px solid rgba(201,169,110,.14);
+    background: rgba(var(--gold-rgb),.06); border-bottom: 1px solid rgba(var(--gold-rgb),.14);
   }
   .po-av {
     width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
@@ -657,8 +667,8 @@
     font-size: 11px; line-height: 1.75; color: var(--cream); border-radius: 14px;
   }
   .po-burbuja strong { display: block; font-weight: 400; color: var(--white); letter-spacing: .04em; }
-  .po-sale { margin-left: auto; background: rgba(201,169,110,.13); border: 1px solid rgba(201,169,110,.28); border-top-right-radius: 3px; }
-  .po-entra { background: #1d1912; border: 1px solid rgba(201,169,110,.1); border-top-left-radius: 3px; }
+  .po-sale { margin-left: auto; background: rgba(var(--gold-rgb),.13); border: 1px solid rgba(var(--gold-rgb),.28); border-top-right-radius: 3px; }
+  .po-entra { background: #1d1912; border: 1px solid rgba(var(--gold-rgb),.1); border-top-left-radius: 3px; }
   .po-linea { display: block; color: var(--cream-dim); }
   .po-total { margin-top: 6px; }
   .po-hora { position: absolute; right: 12px; bottom: 6px; font-size: 9px; color: var(--gold-muted); }
@@ -681,13 +691,63 @@
   }
   @media (max-width: 380px) {
     #pedido-online { padding: 64px 16px 72px; }
-  }</style>
+  }  /* ══ MODO BLANCO (los colores de la casa; lo común está en comun.css) ══ */
+  /* hero: en vez del rótulo dorado, el logotipo del pincel a la derecha y, abajo, la ola roja subiendo hacia él.
+     --ola es el alto de la ola: de él salen el hueco que se deja bajo el texto (la ola es baja a la izquierda)
+     y el suelo del logotipo (a la derecha llega casi a su alto entero), para que nada se monte encima de ella. */
+  html[data-tema="blanco"] .hero-bg, html[data-tema="blanco"] .hero-overlay, html[data-tema="blanco"] .hero-img-mobile { display:none; }
+  html[data-tema="blanco"] nav:not(.scrolled) .nav-logo { opacity:1; visibility:visible; }
+  html[data-tema="blanco"] #hero { --ola:clamp(210px, 36vh, 380px); }
+  html[data-tema="blanco"] .hero-casa {
+    display:block; position:absolute; z-index:1; top:112px; bottom:calc(var(--ola) * .93 + 26px); right:max(5vw, 44px);
+    width:min(37vw, 540px);
+    background:url(img/logo-casa.svg) right center / contain no-repeat;
+    animation:fadeInUp 1s ease .2s both;
+  }
+  html[data-tema="blanco"] .hero-ola { position:absolute; z-index:0; left:0; right:0; bottom:0; height:var(--ola); }
+  html[data-tema="blanco"] .hero-content { margin-top:auto; padding-bottom:calc(var(--ola) * .6 + 30px); max-width:min(780px, 56vw); }
+  html[data-tema="blanco"] .hero-kanji {
+    right:6%; bottom:calc(var(--ola) * .09); font-size:calc(var(--ola) * .3);
+    -webkit-text-stroke:1px rgba(255,255,255,.55);
+  }
+  html[data-tema="blanco"] .hero-scroll span { color:#fff; }
+  html[data-tema="blanco"] .hero-scroll .scroll-line { background:linear-gradient(to bottom, #fff, transparent); }
+  html[data-tema="blanco"] .hero-scroll { right:26px; }
+  /* sobre el rojo, la letra pequeña de los sellos en blanco pleno; y el mapa, sin el filtro que lo oscurecía */
+  html[data-tema="blanco"] .about-badge .small, html[data-tema="blanco"] .daily-badge .lbl { color:rgba(255,255,255,.94); }
+  html[data-tema="blanco"] .map-wrap iframe { filter:grayscale(.2); opacity:1; }
+  html[data-tema="blanco"] .map-wrap::after { box-shadow:none; }
+  /* la maqueta del chat del pedido, en claro */
+  html[data-tema="blanco"] .po-chat {
+    background:linear-gradient(180deg, #fff 0%, #f8f4f1 100%); border-color:rgba(26,22,20,.16);
+    box-shadow:0 40px 70px -42px rgba(26,22,20,.5), 0 0 0 8px rgba(26,22,20,.03);
+  }
+  html[data-tema="blanco"] .po-chat-cab small { color:#1f7a33; }
+  html[data-tema="blanco"] .po-sale { background:#fdeceb; border-color:#f2c2bf; }
+  html[data-tema="blanco"] .po-entra { background:#f1ece8; }
+  html[data-tema="blanco"] .po-hora i { color:#2e9e4a; }
+  @media(max-width:1024px){
+    /* el texto ocupa todo el ancho: la ola, más baja, y más hueco bajo los botones */
+    html[data-tema="blanco"] #hero { --ola:clamp(170px, 24vh, 280px); }
+    html[data-tema="blanco"] .hero-casa { top:96px; right:24px; width:min(42vw, 400px); background-position:right top; }   /* arriba, junto al menú: el texto queda debajo */
+    html[data-tema="blanco"] .hero-content { max-width:100%; padding-bottom:calc(var(--ola) * .82 + 28px); }
+  }
+  @media(max-width:640px){
+    /* móvil: el logotipo arriba, centrado, y el texto debajo */
+    html[data-tema="blanco"] #hero { --ola:132px; padding-top:92px; }
+    html[data-tema="blanco"] .hero-casa {
+      position:relative; top:auto; bottom:auto; right:auto; width:min(74vw, 330px); aspect-ratio:1410 / 1150;
+      margin:6px auto 0; flex:none; animation:none; background-position:center;
+    }
+    html[data-tema="blanco"] .hero-content { margin-top:26px; padding-bottom:150px; }
+  }
+</style>
 </head>
 <body>
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
-<a href="#about" class="skip-link">Saltar al contenido</a>
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
 
 <nav id="navbar" aria-label="Principal">
   <a href="#" class="nav-logo"><span>TOTTORI</span>Restaurant Japonès</a>
@@ -698,46 +758,57 @@
     <li><a href="#galeria">Galería</a></li>
     <li><a href="#location">Ubicación</a></li>
   </ul>
-  <a href="tel:936388770" class="nav-cta">Reservar mesa</a>
-  <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-fin">
+    <button type="button" class="tema-btn" id="temaBtn" aria-label="Cambiar a modo blanco" title="Modo blanco">
+      <svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <a href="tel:+34936388770" class="nav-cta">Reservar mesa</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú">
   <a href="#about"     onclick="closeMobile()">El Restaurante</a>
   <a href="carta.html" onclick="closeMobile()">Carta</a>
   <a href="menu.html"  onclick="closeMobile()">Menú del Día</a>
   <a href="#galeria"   onclick="closeMobile()">Galería</a>
   <a href="#location"  onclick="closeMobile()">Ubicación</a>
-  <a href="tel:936388770" class="mobile-cta">Reservar mesa</a>
+  <a href="tel:+34936388770" class="mobile-cta">Reservar mesa</a>
 </div>
+
+<main id="contenido">
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
   <img class="hero-img-mobile" src="img/logohero.avif" srcset="img/sm/logohero.avif 780w, img/logohero.avif 1600w" sizes="100vw" width="1600" height="900" alt="Rótulo del restaurante Tottori Gavà" fetchpriority="high" decoding="async">
   <div class="hero-overlay"></div>
-  <div class="hero-kanji">鳥取</div>
+  <!-- solo en el modo blanco: el logotipo de la casa y su ola roja (se pintan desde comun.css) -->
+  <div class="hero-casa" role="img" aria-label="Tottori · Menjar Japonès"></div>
+  <div class="hero-ola" aria-hidden="true"></div>
+  <div class="hero-kanji" lang="ja" aria-hidden="true">鳥取</div>
   <div class="hero-content">
     <div class="hero-tag">Gavà, Barcelona — desde 2017</div>
     <h1>Cocina<br><em>japonesa</em><br>auténtica</h1>
-    <p class="hero-sub">鳥取 · とっとり</p>
+    <p class="hero-sub" lang="ja">鳥取 · とっとり</p>
     <div class="hero-actions">
       <a href="carta.html" class="btn-primary">Ver la carta</a>
       <a href="menu.html" class="btn-ghost">Menú del día <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M0 5H18M14 1L18 5L14 9" stroke="currentColor" stroke-width="1"/></svg></a>
       <a href="carta.html#como-pedir" class="btn-ghost">Pedir online <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M0 5H18M14 1L18 5L14 9" stroke="currentColor" stroke-width="1"/></svg></a>
     </div>
   </div>
-  <div class="hero-scroll"><div class="scroll-line"></div><span>Scroll</span></div>
+  <div class="hero-scroll" aria-hidden="true"><div class="scroll-line"></div><span>Scroll</span></div>
 </section>
 
 <!-- NOVEDAD: PEDIDO ONLINE -->
 <section id="pedido-online" aria-labelledby="poTitulo">
-  <div class="po-kanji" aria-hidden="true">注文</div>
+  <div class="po-kanji" lang="ja" aria-hidden="true">注文</div>
   <div class="po-inner">
     <div class="po-texto reveal">
-      <div class="po-novedad"><span class="po-sello" aria-hidden="true">新</span>Novedad · Pedido online</div>
+      <div class="po-novedad"><span class="po-sello" lang="ja" aria-hidden="true">新</span>Novedad · Pedido online</div>
       <h2 id="poTitulo">Tu sushi,<br><em>a un mensaje</em></h2>
       <p class="po-intro">Ahora puedes hacer tu pedido directamente desde nuestra carta y enviárnoslo por <strong>WhatsApp</strong> en un instante. Elige tus platos, dinos si te lo llevamos a casa o pasas a recogerlo, y en unos minutos te contestamos indicándote el tiempo de llegada.</p>
       <ol class="po-pasos">
@@ -775,14 +846,14 @@
     <div class="section-label">El Restaurante</div>
     <h2>El <em>arte</em> de<br>la cocina japonesa</h2>
     <div class="divider-gold"></div>
-    <p>Tottori es el nombre que recibe la capital y provincia de Tottori, en el centro de Japón. Tiene unos 200.000 habitantes y es una zona conocida por sus dunas, sus playas y sus edificios históricos.</p>
+    <p>Tottori es el nombre de una ciudad y de su prefectura, en el oeste de Japón, a orillas del mar del Japón. La ciudad tiene cerca de 190.000 habitantes y la zona es conocida por sus dunas, sus playas y sus edificios históricos.</p>
     <p>En Tottori Gavà, cada plato es un viaje a los sabores más auténticos de Japón. Nuestra cocina combina técnicas tradicionales con ingredientes seleccionados para ofrecer una experiencia gastronómica única en el corazón de Gavà.</p>
     <p>Ubicados en la illa peatonal del Centre, con terraza exterior y servicio a domicilio. Desde el sushi más delicado hasta los platos calientes, cada elaboración lleva el respeto y la precisión que define la cultura culinaria japonesa.</p>
     <a href="#reservas" class="btn-primary" style="display:inline-block;margin-top:16px;">Hacer una reserva</a>
   </div>
   <div class="about-visual reveal">
     <div class="about-img">
-      <img src="principal/portada1.avif" alt="Restaurante Tottori Gavà" loading="lazy" decoding="async" srcset="principal/sm/portada1.avif 340w, principal/portada1.avif 700w" sizes="(max-width:1024px) 92vw, 44vw" width="700" height="940">
+      <img src="principal/portada1.avif" alt="Fachada del restaurante Tottori en Gavà" loading="lazy" decoding="async" srcset="principal/sm/portada1.avif 340w, principal/portada1.avif 700w" sizes="(max-width:1024px) 92vw, 44vw" width="700" height="940">
     </div>
     <div class="about-badge">
       <span class="big" data-anios-desde="2017">9</span>
@@ -811,7 +882,7 @@
       <div class="menu-card-img"><img src="principal/rainbow roll.avif" alt="Rainbow Roll" loading="lazy" decoding="async" srcset="principal/sm/rainbow%20roll.avif 340w, principal/rainbow%20roll.avif 600w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="600" height="450"></div>
       <div class="menu-card-body">
         <div class="card-num">403</div>
-        <div class="card-jp">レインボー巻き</div>
+        <div class="card-jp" lang="ja">レインボー巻き</div>
         <h3>Rainbow Roll</h3>
         <p>Salmón, atún, langostino, dorada, aguacate, cangrejo y pepino · 8 piezas.</p>
         <div class="card-footer"><span class="card-price">9,65 €</span><span class="card-tag">Especialidad</span></div>
@@ -822,7 +893,7 @@
       <div class="menu-card-body">
         <span class="sr-solo">Especialidad de la casa</span>
         <div class="card-num">406</div>
-        <div class="card-jp">鳥取ロール</div>
+        <div class="card-jp" lang="ja">鳥取ロール</div>
         <h3>Tottori Roll</h3>
         <p>Atún, cangrejo, aguacate, pepino y salsa picante · 8 piezas.</p>
         <div class="card-footer"><span class="card-price">11,30 €</span><span class="card-tag">La firma</span></div>
@@ -832,7 +903,7 @@
       <div class="menu-card-img"><img src="principal/dragon roll salmon.avif" alt="Dragon Roll Salmón" loading="lazy" decoding="async" srcset="principal/sm/dragon%20roll%20salmon.avif 340w, principal/dragon%20roll%20salmon.avif 600w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="600" height="450"></div>
       <div class="menu-card-body">
         <div class="card-num">404</div>
-        <div class="card-jp">龍ロール</div>
+        <div class="card-jp" lang="ja">龍ロール</div>
         <h3>Dragon Roll Salmón</h3>
         <p>Salmón fresco, aguacate cremoso, cangrejo y pepino · 8 piezas.</p>
         <div class="card-footer"><span class="card-price">9,35 €</span><span class="card-tag">Muy pedido</span></div>
@@ -844,7 +915,7 @@
       <div class="menu-card-img"><img src="principal/nigiri de salmon.avif" alt="Nigiri de Salmón" loading="lazy" decoding="async" srcset="principal/sm/nigiri%20de%20salmon.avif 340w, principal/nigiri%20de%20salmon.avif 600w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="600" height="450"></div>
       <div class="menu-card-body">
         <div class="card-num">601</div>
-        <div class="card-jp">鮭の握り</div>
+        <div class="card-jp" lang="ja">鮭の握り</div>
         <h3>Nigiri de Salmón</h3>
         <p>Seis piezas de nigiri con salmón noruego fresco sobre arroz de sushi.</p>
         <div class="card-footer"><span class="card-price">8,90 €</span><span class="card-tag">Nigiri</span></div>
@@ -854,7 +925,7 @@
       <div class="menu-card-img"><img src="principal/nigiri%20de%20atun.avif" alt="Nigiri de Atún" loading="lazy" decoding="async" srcset="principal/sm/nigiri%20de%20atun.avif 340w, principal/nigiri%20de%20atun.avif 671w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="671" height="671"></div>
       <div class="menu-card-body">
         <div class="card-num">602</div>
-        <div class="card-jp">まぐろの握り</div>
+        <div class="card-jp" lang="ja">まぐろの握り</div>
         <h3>Nigiri de Atún</h3>
         <p>Seis piezas de nigiri con atún rojo fresco sobre arroz de sushi.</p>
         <div class="card-footer"><span class="card-price">10,50 €</span><span class="card-tag">Nigiri</span></div>
@@ -864,7 +935,7 @@
       <div class="menu-card-img"><img src="principal/nigiri%20de%20dorada.avif" alt="Nigiri de Dorada" loading="lazy" decoding="async" srcset="principal/sm/nigiri%20de%20dorada.avif 340w, principal/nigiri%20de%20dorada.avif 671w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="671" height="671"></div>
       <div class="menu-card-body">
         <div class="card-num">606</div>
-        <div class="card-jp">鯛のにぎり</div>
+        <div class="card-jp" lang="ja">鯛のにぎり</div>
         <h3>Nigiri de Dorada</h3>
         <p>Seis piezas de nigiri de dorada.</p>
         <div class="card-footer"><span class="card-price">9,20 €</span><span class="card-tag">Nigiri</span></div>
@@ -876,7 +947,7 @@
       <div class="menu-card-img"><img src="principal/tataki de atun.avif" alt="Tataki de atún" loading="lazy" decoding="async" srcset="principal/sm/tataki%20de%20atun.avif 340w, principal/tataki%20de%20atun.avif 600w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="600" height="450"></div>
       <div class="menu-card-body">
         <div class="card-num">703</div>
-        <div class="card-jp">まぐろたたき</div>
+        <div class="card-jp" lang="ja">まぐろたたき</div>
         <h3>Tataki de Atún</h3>
         <p>Atún rojo sellado a la plancha, láminas finas con salsa ponzu y jengibre.</p>
         <div class="card-footer"><span class="card-price">11,60 €</span><span class="card-tag">Tataki</span></div>
@@ -886,7 +957,7 @@
       <div class="menu-card-img"><img src="principal/gyozacarne.avif" alt="Gyoza de carne" loading="lazy" decoding="async" srcset="principal/sm/gyozacarne.avif 340w, principal/gyozacarne.avif 671w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="671" height="671"></div>
       <div class="menu-card-body">
         <div class="card-num">907</div>
-        <div class="card-jp">餃子</div>
+        <div class="card-jp" lang="ja">餃子</div>
         <h3>Gyoza de carne</h3>
         <p>Gyoza de carne 6 unidades.</p>
         <div class="card-footer"><span class="card-price">6,90 €</span><span class="card-tag">Entrante</span></div>
@@ -896,7 +967,7 @@
       <div class="menu-card-img"><img src="principal/combinacion 5.avif" alt="Combinación 5" loading="lazy" decoding="async" srcset="principal/sm/combinacion%205.avif 340w, principal/combinacion%205.avif 600w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 31vw" width="600" height="450"></div>
       <div class="menu-card-body">
         <div class="card-num">811</div>
-        <div class="card-jp">大皿盛り</div>
+        <div class="card-jp" lang="ja">大皿盛り</div>
         <h3>Combinación 5 · 44 piezas</h3>
         <p>Spicy roll salmón, crunch cali roll, makis variados, nigiris y dragon roll.</p>
         <div class="card-footer"><span class="card-price">39,90 €</span><span class="card-tag">Para 2–3</span></div>
@@ -913,7 +984,7 @@
 <section id="daily">
   <div class="daily-visual reveal">
     <div class="daily-img">
-      <img src="principal/restaurante.avif" alt="Menú del día" loading="lazy" decoding="async" srcset="principal/sm/restaurante.avif 340w, principal/restaurante.avif 700w" sizes="(max-width:1024px) 92vw, 40vw" width="700" height="700">
+      <img src="principal/restaurante.avif" alt="Comedor del restaurante Tottori" loading="lazy" decoding="async" srcset="principal/sm/restaurante.avif 340w, principal/restaurante.avif 700w" sizes="(max-width:1024px) 92vw, 40vw" width="700" height="700">
     </div>
     <div class="daily-badge">
       <div class="price">14,90</div>
@@ -923,25 +994,26 @@
   <div class="daily-text reveal">
     <div class="section-label">Menú del Día</div>
     <h2>Una comida<br><em>completa</em>,<br>cada día</h2>
-    <p>De lunes a viernes al mediodía disfruta de nuestro menú completo. Cocina japonesa auténtica a precio accesible. También disponible menú premium de 17,90 €.</p>
+    <p>De martes a viernes al mediodía disfruta de nuestro menú completo: tres platos y bebida. Cocina japonesa auténtica a precio accesible. También tenemos el Menú Two, de 17,90 €, con postre.</p>
     <ul class="courses">
       <li>
-        <div><div class="course-name">Primero a elegir</div><div class="course-desc">Ensalada wakame · Sopa miso · Gyoza · Edamame</div></div>
-        <span class="course-tag">4 opciones</span>
+        <div><div class="course-name">Primero a elegir</div><div class="course-desc">Edamame · Sopa de miso · Wakame · Gyozas · Ensalada de pollo</div></div>
+        <span class="course-tag">5 opciones</span>
       </li>
       <li>
-        <div><div class="course-name">Segundo a elegir</div><div class="course-desc">Chicken teriyaki · Tempura · Yakimeshi · Maki de salmón</div></div>
-        <span class="course-tag">4 opciones</span>
+        <div><div class="course-name">Segundo a elegir</div><div class="course-desc">Sushi variado, en tres combinaciones</div></div>
+        <span class="course-tag">3 opciones</span>
       </li>
       <li>
-        <div><div class="course-name">Postre o café</div><div class="course-desc">Mochi · Helado de matcha o sésamo negro · Café o té</div></div>
-        <span class="course-tag">incluido</span>
+        <div><div class="course-name">Tercero a elegir</div><div class="course-desc">Yakisoba · Yakimeshi · Chicken teriyaki</div></div>
+        <span class="course-tag">3 opciones</span>
       </li>
       <li>
-        <div><div class="course-name">Bebida</div><div class="course-desc">Agua · Cerveza · Vino · Refresco</div></div>
+        <div><div class="course-name">Bebida</div><div class="course-desc">Con el menú</div></div>
         <span class="course-tag">incluida</span>
       </li>
     </ul>
+    <div style="margin-top:34px"><a href="menu.html" class="btn-ghost">Ver el menú del día <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M0 5H18M14 1L18 5L14 9" stroke="currentColor" stroke-width="1"/></svg></a></div>
   </div>
 </section>
 
@@ -953,7 +1025,7 @@
   </div>
   <div class="gallery-grid reveal">
     <div class="g-item wide"><img src="principal/gran combinacion.avif" alt="Gran combinación" loading="lazy" decoding="async" srcset="principal/sm/gran%20combinacion.avif 340w, principal/gran%20combinacion.avif 900w" sizes="(max-width:640px) 92vw, 47vw" width="900" height="400"></div>
-    <div class="g-item"><img src="principal/poke de salmon.avif" alt="Poke de salmón" loading="lazy" decoding="async"></div>
+    <div class="g-item"><img src="principal/poke de salmon.avif" alt="Poke de salmón" loading="lazy" decoding="async" width="450" height="600"></div>
     <div class="g-item"><img src="principal/salmon ikura roll.avif" alt="Salmón ikura roll" loading="lazy" decoding="async" srcset="principal/sm/salmon%20ikura%20roll.avif 340w, principal/salmon%20ikura%20roll.avif 500w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 24vw" width="500" height="280"></div>
     <div class="g-item"><img src="principal/futomaki salmon mango.avif" alt="Futomaki salmón mango" loading="lazy" decoding="async" srcset="principal/sm/futomaki%20salmon%20mango.avif 340w, principal/futomaki%20salmon%20mango.avif 500w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 24vw" width="500" height="280"></div>
     <div class="g-item"><img src="principal/mochi.avif" alt="Mochi" loading="lazy" decoding="async" srcset="principal/sm/mochi.avif 340w, principal/mochi.avif 500w" sizes="(max-width:640px) 92vw, (max-width:1024px) 47vw, 24vw" width="500" height="280"></div>
@@ -964,13 +1036,13 @@
 
 <!-- RESERVAS -->
 <section id="reservas">
-  <div class="reservas-kanji">予</div>
+  <div class="reservas-kanji" lang="ja" aria-hidden="true">予</div>
   <div class="reservas-inner reveal">
     <div class="section-label" style="justify-content:center;">Reservas &amp; Contacto</div>
     <h2>Reserva tu<br><em>mesa</em></h2>
     <p>Llámanos o escríbenos por WhatsApp para reservar. También ofrecemos servicio a domicilio y Take Away: haz tu pedido desde la carta y envíanoslo por WhatsApp.</p>
     <div class="contact-cards">
-      <a href="tel:936388770" class="contact-card">
+      <a href="tel:+34936388770" class="contact-card">
         <div class="cc-label">Teléfono principal</div>
         <div class="cc-val">93&nbsp;638&nbsp;87&nbsp;70</div>
       </a>
@@ -979,7 +1051,7 @@
         <div class="cc-val">688&nbsp;033&nbsp;077</div>
       </a>
     </div>
-    <a href="tel:936388770" class="btn-primary">Llamar ahora</a>
+    <a href="tel:+34936388770" class="btn-primary">Llamar ahora</a>
     <div style="margin-top:28px"><a href="carta.html#como-pedir" class="btn-ghost">Hacer un pedido online <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M0 5H18M14 1L18 5L14 9" stroke="currentColor" stroke-width="1"/></svg></a></div>
 
     <div class="delivery-conditions">
@@ -1022,7 +1094,7 @@
     </div>
     <div class="loc-row">
       <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></div>
-      <div><div class="loc-label">Contacto</div><div class="loc-val"><a href="tel:936388770">93&nbsp;638&nbsp;87&nbsp;70</a><br><a href="tel:688033077">688&nbsp;033&nbsp;077</a><br><a href="mailto:tottorigava@gmail.com">tottorigava@gmail.com</a></div></div>
+      <div><div class="loc-label">Contacto</div><div class="loc-val"><a href="tel:+34936388770">93&nbsp;638&nbsp;87&nbsp;70</a><br><a href="tel:+34688033077">688&nbsp;033&nbsp;077</a><br><a href="mailto:tottorigava@gmail.com">tottorigava@gmail.com</a></div></div>
     </div>
     <div class="loc-row">
       <div class="loc-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
@@ -1030,9 +1102,11 @@
     </div>
   </div>
   <div class="map-wrap reveal">
-    <iframe title="Mapa: Tottori, Calle Sant Pere 37, Gavà" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.5!2d2.003!3d41.302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a49ceabce88e73%3A0x1!2sCalle+de+Sant+Pere%2C+37%2C+08850+Gav%C3%A0!5e0!3m2!1ses!2ses!4v1" allowfullscreen="" loading="lazy"></iframe>
+    <iframe title="Mapa: Tottori, Calle Sant Pere 37, Gavà" src="https://www.google.com/maps?q=Tottori%2C+Carrer+de+Sant+Pere%2C+37%2C+08850+Gav%C3%A0&amp;z=17&amp;hl=es&amp;output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="footer-logo">TOTTORI <span>Restaurant japonès · Gavà</span></div>
@@ -1043,7 +1117,7 @@
     <li><a href="#reservas">Reservas</a></li>
     <li><a href="avisolegal.html">Aviso Legal</a></li>
   </ul>
-  <div class="footer-copy">© 2026 Tottori Gavà · Barcelona</div>
+  <div class="footer-copy">© <span data-anio>2026</span> Tottori Gavà · Barcelona</div>
 </footer>
 
 
@@ -1071,7 +1145,6 @@
   <div class="lb-hint">← → para navegar · Esc para cerrar</div>
 </div>
 
-<script src="comun.js"></script>
 <script>
   /* ── Filtro de especialidades ── */
   const tabs = document.querySelectorAll('.menu-tab');
@@ -1128,8 +1201,8 @@
 </script>
 
 <div class="mobile-actions" role="navigation" aria-label="Acciones rápidas">
-  <a href="tel:936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
-  <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedido online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
+  <a href="tel:+34936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
+  <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedir online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
   <a href="carta.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z"/><path d="M20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/></svg><span>Carta</span></a>
   <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
 </div>

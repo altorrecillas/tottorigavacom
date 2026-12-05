@@ -34,12 +34,18 @@
   --cream-dim: #bcae92;
   --white: #faf6ef;
   --sello: #b5342c;
+  /* los mismos colores, en números sueltos: para darles transparencia con rgba(var(--gold-rgb), .2) */
+  --gold-rgb: 201,169,110;
+  --black-rgb: 10,8,6;
+  --cream-rgb: 240,232,216;
+  --sombra-rgb: 0,0,0;          /* el color de las sombras */
   --lamina: linear-gradient(135deg,#a8874d 0%,#e4c98a 30%,#c9a96e 48%,#f2e0b0 66%,#b8945a 100%);
   --lamina-viva: linear-gradient(135deg,#bd9a5c 0%,#f0dca8 30%,#e4c98a 48%,#fdf0cc 66%,#c9a96e 100%);
   --relieve: 0 1px 0 rgba(255,240,200,.34) inset;
 }
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* scrollbar-gutter: al abrir el visor o el pedido la página no da un salto al quitarse la barra de desplazamiento */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body {
   background: var(--black); color: var(--cream);
   font-family: 'Montserrat', sans-serif; font-weight: 300;
@@ -55,8 +61,8 @@ body::before {
 
 /* NAV */
 nav.scrolled {
-  background: rgba(10,8,6,.93); backdrop-filter: blur(14px);
-  padding: 18px 60px; border-bottom: 1px solid rgba(201,169,110,.1);
+  background: rgba(var(--black-rgb),.93); backdrop-filter: blur(14px);
+  padding: 18px 60px; border-bottom: 1px solid rgba(var(--gold-rgb),.1);
 }
 .nav-links { display: flex; gap: 44px; list-style: none; }
 .nav-logo, .nav-links a, .nav-cta { white-space: nowrap; }
@@ -88,6 +94,8 @@ nav.scrolled {
 .hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
 .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .mobile-menu.open { opacity: 1; pointer-events: all; }
+/* cerrado no se ve ni se puede recorrer con el tabulador (antes sus enlaces recibían el foco sin verse) */
+div.mobile-menu:not(.open) { visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .mobile-menu a:last-child { border-bottom: none; }
 .mobile-menu a:hover { color: var(--gold-light); }
 
@@ -100,7 +108,7 @@ nav.scrolled {
 /* FOOTER */
 footer {
   background: var(--black); padding: 56px 60px;
-  border-top: 1px solid rgba(201,169,110,.1);
+  border-top: 1px solid rgba(var(--gold-rgb),.1);
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 24px;
 }
@@ -110,12 +118,18 @@ footer {
   color: var(--cream-dim); text-decoration: none; transition: color .3s; font-weight:400;
 }
 .footer-links a:hover { color: var(--gold); }
+/* zona táctil de 44 px de alto aunque la letra sea pequeña (el margen negativo deja el pie como estaba) */
+.footer-links a { display: inline-block; padding: 15px 2px; }
+footer .footer-links { row-gap: 0; margin-block: -10px; }
 .footer-copy { font-size: 11px; color: var(--gold-muted); letter-spacing: .1em; font-weight:400; }
 
 /* ANIMATIONS */
 @keyframes fadeInUp   { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
 .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+/* Si comun.js no llega a cargar (clase «sin-js», la pone el propio <script> al fallar), todo se ve igualmente.
+   Sin JavaScript en absoluto, lo mismo lo hace el <noscript> de cada página. */
+.sin-js .reveal { opacity: 1; transform: none; }
 
 /* ── TABLET (≤1024px) ── */
 @media(max-width:1024px){
@@ -127,6 +141,9 @@ img { display: block; }
 p { text-wrap: pretty; }
 ::selection { background: var(--gold); color: var(--black); }
 :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+/* las fotos que abren el visor recortan lo que sobresale: su marco de foco va por dentro */
+.dish-card-img:focus-visible, .menu-card-img:focus-visible, .g-item:focus-visible,
+.about-img:focus-visible, .daily-img:focus-visible { outline-offset: -3px; }
 html { scrollbar-color: #3a3126 var(--black); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--black); }
@@ -136,8 +153,8 @@ html { scrollbar-color: #3a3126 var(--black); }
 .skip-link {
   position: fixed; left: 16px; top: -120px; z-index: 900;
   background: var(--gold); color: var(--black);
-  font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
-  padding: 14px 22px; text-decoration: none; transition: top .25s;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  padding: 16px 22px; text-decoration: none; transition: top .25s;
 }
 .skip-link:focus { top: 16px; }
 
@@ -159,12 +176,15 @@ html { scrollbar-color: #3a3126 var(--black); }
 }
 
 /* ── ESTADO ABIERTO / CERRADO ── */
-.open-status:empty { display: none; }
+/* Vacío (hasta que comun.js lo rellena) ocupa ya su sitio, sin verse: al aparecer no empuja lo de debajo. */
+.open-status:empty { visibility: hidden; }
+.open-status:empty::after { content: '\00a0'; }
+.sin-js .open-status:empty { display: none; }
 .open-status {
   display: inline-flex; align-items: center; gap: 7px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase;
-  padding: 5px 11px; border: 1px solid rgba(201,169,110,.28);
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  padding: 5px 11px; border: 1px solid rgba(var(--gold-rgb),.28);
   color: var(--cream-dim); white-space: nowrap; vertical-align: middle; font-weight:400;
 }
 .open-status::before {
@@ -184,20 +204,20 @@ html { scrollbar-color: #3a3126 var(--black); }
     display: grid; grid-template-columns: repeat(4, 1fr);
     position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 480;
     padding: 0;
-    background: rgba(10,8,6,.95); backdrop-filter: blur(18px);
-    border-top: 1px solid rgba(201,169,110,.18);
+    background: rgba(var(--black-rgb),.95); backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(var(--gold-rgb),.18);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .mobile-actions a {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     padding: 10px 4px 11px; text-decoration: none; min-height: 58px;
-    font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+    font-size: 10px; letter-spacing: .09em; text-transform: uppercase;
     color: var(--cream-dim); transition: color .25s, background .25s;
     -webkit-tap-highlight-color: transparent; font-weight:400;
   }
-  .mobile-actions a + a { box-shadow: inset 1px 0 0 rgba(201,169,110,.1); }
+  .mobile-actions a + a { box-shadow: inset 1px 0 0 rgba(var(--gold-rgb),.1); }
   .mobile-actions a svg { color: var(--gold); transition: transform .25s; }
-  .mobile-actions a:active { background: rgba(201,169,110,.12); color: var(--gold-light); }
+  .mobile-actions a:active { background: rgba(var(--gold-rgb),.12); color: var(--gold-light); }
   .mobile-actions a:active svg { transform: scale(.88); }
   .ma-wa svg { color: #6fbf7a; }
 }
@@ -255,8 +275,8 @@ html { scrollbar-color: #3a3126 var(--black); }
 
 .lb-btn {
   position: absolute; display: flex; align-items: center; justify-content: center;
-  width: 46px; height: 46px; background: rgba(201,169,110,.08);
-  border: 1px solid rgba(201,169,110,.22); color: var(--gold);
+  width: 46px; height: 46px; background: rgba(var(--gold-rgb),.08);
+  border: 1px solid rgba(var(--gold-rgb),.22); color: var(--gold);
   cursor: pointer; transition: background .25s, color .25s, border-color .25s;
   -webkit-tap-highlight-color: transparent;
 }
@@ -270,7 +290,7 @@ html { scrollbar-color: #3a3126 var(--black); }
 }
 .lb-hint {
   position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-  font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: rgba(122,98,64,.7); font-weight:400;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-muted); font-weight:400;
 }
 
 /* la tarjeta ahora sí hace algo al pulsarla */
@@ -295,3 +315,127 @@ html { scrollbar-color: #3a3126 var(--black); }
 .js-fade .about-img img,
 .js-fade .daily-img img { opacity: 0; }
 .js-fade img.cargada { opacity: 1; }
+
+/* ── PLATO SIN FOTO (o foto que no llega a cargar: la clase la pone comun.js) ── */
+.sin-foto { position: relative; background: var(--surface); }
+.sin-foto::after {
+  content: 'TOTTORI'; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 300;
+  letter-spacing: .42em; text-indent: .42em; color: rgba(var(--gold-rgb),.38);
+  background: repeating-linear-gradient(135deg, rgba(var(--gold-rgb),.04) 0 1px, transparent 1px 10px);
+}
+
+/* ── SOLO PARA LECTORES DE PANTALLA ── */
+.sr-solo {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ══ BOTÓN DE MODO (oscuro / blanco), en el menú ═════════════════════════════════════════════
+   Solo se ve si hay JavaScript (clase «con-js», la pone el guion del <head>). */
+.nav-fin { display: flex; align-items: center; gap: 18px; }
+.tema-btn {
+  display: none; flex: none; width: 40px; height: 40px; place-items: center; padding: 0;
+  border: 1px solid rgba(var(--gold-rgb),.32); border-radius: 50%; background: none; color: var(--gold);
+  cursor: pointer; transition: border-color .3s, color .3s;
+}
+.con-js .tema-btn { display: grid; }
+.sin-js .tema-btn { display: none; }
+.tema-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+.tema-btn svg { width: 18px; height: 18px; }
+.tema-btn .i-luna, html[data-tema="blanco"] .tema-btn .i-sol { display: none; }
+html[data-tema="blanco"] .tema-btn .i-luna { display: block; }
+@media(max-width:1024px){
+  .nav-fin { gap: 2px; }
+  .tema-btn { width: 44px; height: 44px; border-color: transparent; }
+}
+
+/* ══ MODO BLANCO: los colores de la casa (blanco, rojo y negro) ═══════════════════════════════
+   Se activa con <html data-tema="blanco">. Casi todo sale de cambiar las variables: el fondo pasa a blanco,
+   la letra a tinta negra y el oro al rojo del logotipo. Los filetes y los fondos tenues (--gold-rgb) no van
+   en rojo sino en el gris de la tinta, para que el rojo quede para lo que tiene que destacar.
+   Lo propio de cada página está al final de su <style>, con el mismo selector. */
+html[data-tema="blanco"] {
+  color-scheme: light;
+  --black: #ffffff;
+  --dark: #faf7f5;
+  --surface: #f5f1ee;
+  --gold: #d6211f;
+  --gold-light: #b81a18;
+  --gold-muted: #6b625c;
+  --cream: #2b2522;
+  --cream-dim: #5a524d;
+  --white: #1a1614;
+  --sello: #d6211f;
+  --gold-rgb: 26,22,20;
+  --black-rgb: 255,255,255;
+  --cream-rgb: 43,37,34;
+  --sombra-rgb: 74,60,54;
+  --lamina: linear-gradient(#d6211f,#d6211f);            /* los botones, en el rojo plano de la casa */
+  --lamina-viva: linear-gradient(#b81a18,#b81a18);
+  --relieve: 0 0 0 0 transparent;
+  --tinta: #1a1614;
+  --rojo-casa: #d6211f;
+  scrollbar-color: #cfc6c0 #fff;
+}
+html[data-tema="blanco"] body { font-weight: 400; }          /* la letra fina (300) se pierde sobre blanco */
+html[data-tema="blanco"] ::-webkit-scrollbar-thumb { background: #cfc6c0; }
+html[data-tema="blanco"] .open-status.is-open { color: #1f7a33; border-color: rgba(31,122,51,.35); }
+html[data-tema="blanco"] .open-status.is-open::before { background: #2e9e4a; box-shadow: 0 0 0 3px rgba(46,158,74,.16); }
+html[data-tema="blanco"] .open-status.is-closed { color: #a8322c; border-color: rgba(168,50,44,.35); }
+html[data-tema="blanco"] .open-status.is-closed::before { background: #c0443d; }
+html[data-tema="blanco"] .ma-wa svg { color: #1f9d55; }
+
+/* el visor de fotos, también en blanco (los platos están fotografiados sobre blanco) */
+html[data-tema="blanco"] .lightbox { background: rgba(255,255,255,.97); }
+/* las fotos del local se oscurecían para el fondo negro: aquí van al natural */
+html[data-tema="blanco"] .about-img img, html[data-tema="blanco"] .daily-img img, html[data-tema="blanco"] .page-hero-foto img { filter: none; }
+
+/* las fotos, mientras cargan */
+html[data-tema="blanco"] .dish-card-img, html[data-tema="blanco"] .menu-card-img, html[data-tema="blanco"] .g-item,
+html[data-tema="blanco"] .about-img, html[data-tema="blanco"] .daily-img { background: linear-gradient(135deg, #f1ece8 0%, #e7e0db 100%); }
+
+/* el pie, en negro: cierra la página con el otro color de la casa. Dentro de él las variables vuelven a ser
+   las de fondo oscuro (con el rojo aclarado, para que se lea) y todo lo que contiene se adapta solo */
+html[data-tema="blanco"] footer {
+  --black: #1a1614; --dark: #1a1614; --surface: #26201d;
+  --cream: #f3ece8; --cream-dim: #d2c8c2; --white: #ffffff;
+  --gold: #ff7a70; --gold-light: #ffa39b; --gold-muted: #c2b7b1;
+  --gold-rgb: 255,255,255; --black-rgb: 26,22,20; --cream-rgb: 243,236,232;
+  background: #1a1614; color: var(--cream); border-top: 3px solid #d6211f;
+}
+
+/* la ola de la casa: un campo rojo de espirales recortado con la silueta de la ola, y encima su trazo negro.
+   Se estira al ancho que haga falta sin deformar las espirales (son un fondo que se repite). */
+.hero-casa, .hero-ola { display: none; }
+html[data-tema="blanco"] .ola-casa, html[data-tema="blanco"] .hero-ola { display: block; pointer-events: none; }
+html[data-tema="blanco"] .hero-ola::before, html[data-tema="blanco"] .hero-ola::after { content: ''; position: absolute; inset: 0; }
+html[data-tema="blanco"] .hero-ola::before {
+  background: #d6211f url(img/espirales.svg) 0 0 / 138px auto;
+  -webkit-mask: url(img/ola.svg) 0 0 / 100% 100% no-repeat; mask: url(img/ola.svg) 0 0 / 100% 100% no-repeat;
+}
+html[data-tema="blanco"] .hero-ola::after {
+  background: #1a1614;
+  -webkit-mask: url(img/ola-trazo.svg) 0 0 / 100% 100% no-repeat; mask: url(img/ola-trazo.svg) 0 0 / 100% 100% no-repeat;
+}
+
+/* ── IMPRESIÓN: fondo claro, sin barras ni botones, todo el contenido a la vista ── */
+@media print {
+  :root { --black: #fff; --dark: #fff; --surface: #fff; --cream: #222; --cream-dim: #444; --white: #111; --gold: #7a5c22; --gold-light: #7a5c22; --gold-muted: #6b5a3c; }
+  html { scrollbar-gutter: auto; }
+  body { background: #fff; color: #222; padding-bottom: 0 !important; }
+  body::before, nav, .mobile-menu, .mobile-actions, .scroll-progress, .skip-link, .lightbox, .hero-scroll,
+  .carta-toolbar, .to-top, .pd-barra, .pd-panel, .pd-fondo, .pd-aviso, .pd-ctl, .pd-cuenta, .map-wrap,
+  .hero-actions, .po-movil, .menu-tabs, .back-link, .open-status, .como-pedir, #pedido-online { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .js-fade img { opacity: 1 !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  .dish-card, .menu-card { break-inside: avoid; }
+  a { color: inherit; }
+  /* en el modo blanco el pie va en negro y el hero lleva la ola: en papel, no */
+  html[data-tema="blanco"] footer {
+    --cream: #222; --cream-dim: #444; --white: #111; --gold: #7a5c22; --gold-light: #7a5c22; --gold-muted: #6b5a3c;
+    --gold-rgb: 26,22,20; background: none; color: #222; border-top: 0;
+  }
+  .hero-ola { display: none !important; }
+}

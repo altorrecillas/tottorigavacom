@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#0a0806">
 <meta name="robots" content="noindex,follow">
 
+<!-- Modo blanco: si la visita lo eligió en la web, esta página lo respeta (el botón está en el menú de las demás) -->
+<script>try{if(localStorage.getItem('tema')==='blanco'){document.documentElement.setAttribute('data-tema','blanco');document.querySelector('meta[name="theme-color"]').content='#ffffff'}}catch(e){}</script>
+
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -27,6 +30,9 @@
     --cream: #f0e8d8;
     --cream-dim: #bcae92;
   }
+  /* modo blanco: los colores de la casa (como en comun.css) */
+  html[data-tema="blanco"] { color-scheme: light; --black: #ffffff; --gold: #d6211f; --gold-light: #b81a18; --cream: #1a1614; --cream-dim: #5a524d; }
+  html[data-tema="blanco"] body { font-weight: 400; }
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: var(--black); color: var(--cream);
@@ -73,7 +79,8 @@
 </head>
 <body>
 
-  <div class="kanji">とっとり</div>
+<main>
+  <div class="kanji" lang="ja" aria-hidden="true">とっとり</div>
   <div class="code">404</div>
   <h1>Esta página <em>no existe</em></h1>
   <div class="regla"></div>
@@ -83,8 +90,9 @@
     <a class="primario" href="/">Inicio</a>
     <a href="/carta.html">Carta</a>
     <a href="/menu.html">Menú del día</a>
-    <a href="tel:936388770">Llamar</a>
+    <a href="tel:+34936388770">Llamar</a>
   </nav>
+</main>
 
 </body>
 </html>

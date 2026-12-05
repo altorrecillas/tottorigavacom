@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Menú del Día — Tottori Gavà · Japonés en Gavà desde 14,90 €</title>
-<meta name="description" content="Menú del día en Tottori Gavà: primero, segundo, postre y bebida incluida desde 14,90 €. Mediodía de martes a viernes en el centro de Gavà.">
+<meta name="description" content="Menú del día en Tottori Gavà: primero, sushi variado y plato caliente, con bebida incluida, desde 14,90 €. Mediodía de martes a viernes en el centro de Gavà.">
 <link rel="canonical" href="https://tottorigava.com/menu.html">
 <meta name="theme-color" content="#0a0806">
 
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Tottori Gavà">
 <meta property="og:url" content="https://tottorigava.com/menu.html">
 <meta property="og:title" content="Menú del día — Tottori Gavà">
-<meta property="og:description" content="Menú japonés completo desde 14,90 €, con bebida y postre incluidos.">
+<meta property="og:description" content="Menú japonés de tres platos desde 14,90 €, con bebida incluida. Mediodía de martes a viernes.">
 <meta property="og:image" content="https://tottorigava.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,15 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="principal/restaurante.avif" media="(min-width: 1025px)">
+<link rel="preload" href="fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Modo blanco: si la visita ya lo eligió, se pone antes de pintar nada (el botón está en el menú; lo maneja comun.js) -->
+<script>(function(d){d.classList.add('con-js');try{if(localStorage.getItem('tema')==='blanco'){d.setAttribute('data-tema','blanco');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff'}}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="comun.css">
+<script src="comun.js" defer onerror="document.documentElement.classList.add('sin-js')"></script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.open-status:empty{display:none}</style></noscript>
 
 <style>
   /* NAV */
@@ -53,14 +61,14 @@
   .hamburger {
     display: none;
     flex-direction: column; justify-content: center; align-items: center;
-    width: 40px; height: 40px; gap: 5px;
+    width: 44px; height: 44px; margin: -2px; gap: 5px;
     background: none; border: none; padding: 0; z-index: 600; cursor: pointer;
   }
 
   .mobile-menu {
     display: none;
     position: fixed; inset: 0; z-index: 499;
-    background: rgba(10,8,6,.97); backdrop-filter: blur(16px);
+    background: rgba(var(--black-rgb),.97); backdrop-filter: blur(16px);
     flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity .4s ease;
   }
@@ -68,7 +76,7 @@
     font-family: 'Cormorant Garamond', serif; font-size: clamp(28px,8vw,44px);
     font-weight: 300; letter-spacing: .05em; color: var(--cream-dim);
     text-decoration: none; padding: 16px 40px; transition: color .3s;
-    border-bottom: 1px solid rgba(201,169,110,.08); width: 100%; text-align: center;
+    border-bottom: 1px solid rgba(var(--gold-rgb),.08); width: 100%; text-align: center;
   }
   .mobile-menu .mobile-cta {
     margin-top: 32px; font-family: 'Montserrat', sans-serif;
@@ -81,11 +89,11 @@
   .page-hero {
     padding: 160px 60px 80px;
     position: relative; overflow: hidden;
-    border-bottom: 1px solid rgba(201,169,110,.08);
+    border-bottom: 1px solid rgba(var(--gold-rgb),.08);
   }
   .page-hero::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(201,169,110,.04), transparent 70%);
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(var(--gold-rgb),.04), transparent 70%);
     pointer-events: none;
   }
   /* Foto a la derecha de la cabecera: solo en ordenador (en tableta y móvil no se muestra) */
@@ -94,8 +102,8 @@
   }
   .page-hero-foto {
     position: relative; z-index: 2; margin: 0; justify-self: end; width: 100%; max-width: 440px; aspect-ratio: 1 / 1;
-    overflow: hidden; border-radius: 12px; border: 1px solid rgba(201,169,110,.32);
-    box-shadow: 0 30px 60px -30px rgba(0,0,0,.9);
+    overflow: hidden; border-radius: 12px; border: 1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 30px 60px -30px rgba(var(--sombra-rgb),.9);
     animation: fotoEntra 1.2s ease .4s both;
   }
   .page-hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82) saturate(.8) contrast(1.05); }
@@ -119,7 +127,7 @@
 
   /* BACK LINK */
   .back-link {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
     font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--cream-dim); text-decoration: none; transition: color .3s;
     margin-top: 32px; animation: fadeInUp 1s ease .7s both; font-weight:400;
@@ -142,7 +150,7 @@
   }
   .menu-section::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0;
-    height: 1px; background: linear-gradient(to right, transparent, rgba(201,169,110,.2), transparent);
+    height: 1px; background: linear-gradient(to right, transparent, rgba(var(--gold-rgb),.2), transparent);
   }
   .menu-section.alt-bg { background: var(--surface); }
 
@@ -174,7 +182,7 @@
   .menu-description {
     font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
     color: var(--cream-dim); margin-top: 20px; margin-bottom: 64px;
-    padding-left: 40px; border-left: 1px solid rgba(201,169,110,.2);
+    padding-left: 40px; border-left: 1px solid rgba(var(--gold-rgb),.2);
     line-height: 1.8; font-weight:400;
   }
 
@@ -190,7 +198,7 @@
   }
   .curso-label::after {
     content: ''; flex: 1; height: 1px;
-    background: linear-gradient(to right, rgba(201,169,110,.2), transparent);
+    background: linear-gradient(to right, rgba(var(--gold-rgb),.2), transparent);
   }
   .curso-label span {
     font-family: 'Noto Serif JP', serif; font-size: 11px; font-weight: 200;
@@ -214,14 +222,14 @@
   .dish-card {
     position: relative; background: var(--dark); overflow: hidden; cursor: pointer;
     border-radius: 12px;
-    border: 1px solid rgba(201,169,110,.32);
-    box-shadow: 0 14px 30px -20px rgba(0,0,0,.7);
+    border: 1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 14px 30px -20px rgba(var(--sombra-rgb),.7);
     transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s, border-color .45s;
   }
   .dish-card:hover {
     transform: translateY(-6px); z-index: 2;
-    border-color: rgba(201,169,110,.6);
-    box-shadow: 0 26px 50px -24px rgba(0,0,0,1);
+    border-color: rgba(var(--gold-rgb),.6);
+    box-shadow: 0 26px 50px -24px rgba(var(--sombra-rgb),1);
   }
   .dish-card-img {
     aspect-ratio: 4/3; overflow: hidden; position: relative;
@@ -233,7 +241,7 @@
   .dish-card:hover .dish-card-img img {
     transform: scale(1.06); filter: brightness(1.03) saturate(1.18) contrast(1.04);
   }
-  .dish-card-body { padding: 20px 22px 24px; border-top: 1px solid rgba(201,169,110,.18); }
+  .dish-card-body { padding: 20px 22px 24px; border-top: 1px solid rgba(var(--gold-rgb),.18); }
   .dish-name {
     font-family: 'Cormorant Garamond', serif; font-size: 18px;
     font-weight: 400; color: var(--white); line-height: 1.2; letter-spacing: .02em;
@@ -243,7 +251,7 @@
   .elegir-badge {
     display: inline-block;
     font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
-    color: var(--gold); border: 1px solid rgba(201,169,110,.3);
+    color: var(--gold); border: 1px solid rgba(var(--gold-rgb),.3);
     padding: 5px 10px; margin-bottom: 20px; font-weight:400;
   }
 
@@ -254,7 +262,7 @@
   }
   .footer-logo span {
     display: block; font-family: 'Noto Serif JP', serif;
-    font-size: 10px; font-weight: 200; letter-spacing: .4em;
+    font-size: 11px; font-weight: 200; letter-spacing: .4em;
     color: var(--gold-muted); margin-top: 4px; text-transform: uppercase;
   }
 
@@ -308,7 +316,7 @@
     .dish-num { font-size: 30px; }
     .dish-name { font-size: 16px; }
     .dish-price { font-size: 18px; }
-    .dish-desc { font-size: 11.5px; font-weight:400; }
+    .dish-desc { font-size: 12.5px; font-weight:400; }
   }
 
   /* la tarjeta ahora sí hace algo al pulsarla */
@@ -329,26 +337,35 @@
     <li><a href="index.html#galeria">Galería</a></li>
     <li><a href="index.html#location">Ubicación</a></li>
   </ul>
-  <a href="tel:936388770" class="nav-cta">Reservar mesa</a>
-  <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-fin">
+    <button type="button" class="tema-btn" id="temaBtn" aria-label="Cambiar a modo blanco" title="Modo blanco">
+      <svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <a href="tel:+34936388770" class="nav-cta">Reservar mesa</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú">
   <a href="index.html#about" onclick="closeMobile()">El Restaurante</a>
   <a href="carta.html" onclick="closeMobile()">Carta</a>
+  <a href="menu.html" class="active" aria-current="page" onclick="closeMobile()">Menú del Día</a>
   <a href="index.html#galeria" onclick="closeMobile()">Galería</a>
   <a href="index.html#location" onclick="closeMobile()">Ubicación</a>
-  <a href="tel:936388770" class="mobile-cta">Reservar mesa</a>
+  <a href="tel:+34936388770" class="mobile-cta">Reservar mesa</a>
 </div>
+
+<main id="contenido">
 
 <!-- PAGE HERO -->
 <div class="page-hero">
   <div class="page-hero-content">
     <div class="page-tag">Tottori Gavà · Gavà, Barcelona</div>
     <h1>Menú<br><em>del día</em></h1>
-    <p>Menú mediodía, días laborables.<br>Elaborado con los mejores ingredientes frescos de temporada.</p>
+    <p>Al mediodía, de martes a viernes (días laborables).<br>Elaborado con los mejores ingredientes frescos de temporada.</p>
     <div style="margin-top:20px"><span class="open-status" data-open-status></span></div>
     <a href="index.html" class="back-link">
       <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><path d="M20 5H2M6 1L2 5L6 9" stroke="currentColor" stroke-width="1"/></svg>
@@ -359,12 +376,12 @@
 </div>
 
 <!-- MENÚ 14,90 € -->
-<section id="contenido" class="menu-section">
+<section class="menu-section">
 
   <div class="menu-header reveal">
     <div class="menu-header-left">
       <div class="section-label">Menú del día</div>
-      <div class="menu-title"><em>Menú</em> One</div>
+      <h2 class="menu-title"><em>Menú</em> One</h2>
     </div>
     <div class="menu-price-badge">14,90 €</div>
   </div>
@@ -375,7 +392,7 @@
 
   <!-- PRIMEROS -->
   <div class="curso-block">
-    <div class="curso-label reveal">Primeros <span>一品目</span></div>
+    <h3 class="curso-label reveal">Primeros <span lang="ja">一品目</span></h3>
     <div class="elegir-badge reveal">A elegir</div>
     <div class="dish-grid">
 
@@ -384,7 +401,7 @@
           <img src="imgmenu/Edamame.avif" alt="Edamame" loading="lazy" decoding="async" srcset="imgmenu/sm/Edamame.avif 340w, imgmenu/Edamame.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Edamame</div>
+          <h4 class="dish-name">Edamame</h4>
         </div>
       </div>
 
@@ -393,7 +410,7 @@
           <img src="imgmenu/Sopa%20de%20miso.avif" alt="Sopa de miso" loading="lazy" decoding="async" srcset="imgmenu/sm/Sopa%20de%20miso.avif 340w, imgmenu/Sopa%20de%20miso.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sopa de miso</div>
+          <h4 class="dish-name">Sopa de miso</h4>
         </div>
       </div>
 
@@ -402,7 +419,7 @@
           <img src="imgmenu/Wakame.avif" alt="Wakame" loading="lazy" decoding="async" srcset="imgmenu/sm/Wakame.avif 340w, imgmenu/Wakame.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Wakame</div>
+          <h4 class="dish-name">Wakame</h4>
         </div>
       </div>
 
@@ -411,7 +428,7 @@
           <img src="imgmenu/Gyozas.avif" alt="Gyozas" loading="lazy" decoding="async" srcset="imgmenu/sm/Gyozas.avif 340w, imgmenu/Gyozas.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Gyozas</div>
+          <h4 class="dish-name">Gyozas</h4>
         </div>
       </div>
 
@@ -420,7 +437,7 @@
           <img src="imgmenu/Ensalada%20de%20pollo.avif" alt="Ensalada de pollo" loading="lazy" decoding="async" srcset="imgmenu/sm/Ensalada%20de%20pollo.avif 340w, imgmenu/Ensalada%20de%20pollo.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Ensalada de pollo</div>
+          <h4 class="dish-name">Ensalada de pollo</h4>
         </div>
       </div>
 
@@ -429,34 +446,34 @@
 
   <!-- SEGUNDOS -->
   <div class="curso-block">
-    <div class="curso-label reveal">Segundos <span>二品目</span></div>
+    <h3 class="curso-label reveal">Segundos <span lang="ja">二品目</span></h3>
     <div class="elegir-badge reveal">A elegir</div>
     <div class="dish-grid">
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Sushi%20variado%201.1.avif" alt="Sushi variado 1" loading="lazy" decoding="async">
+          <img src="imgmenu/Sushi%20variado%201.1.avif" alt="Sushi variado 1" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sushi variado 1</div>
+          <h4 class="dish-name">Sushi variado 1</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Sushi%20variado%201.2.avif" alt="Sushi variado 2" loading="lazy" decoding="async">
+          <img src="imgmenu/Sushi%20variado%201.2.avif" alt="Sushi variado 2" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sushi variado 2</div>
+          <h4 class="dish-name">Sushi variado 2</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Sushi%20variado%201.3.avif" alt="Sushi variado 3" loading="lazy" decoding="async">
+          <img src="imgmenu/Sushi%20variado%201.3.avif" alt="Sushi variado 3" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sushi variado 3</div>
+          <h4 class="dish-name">Sushi variado 3</h4>
         </div>
       </div>
 
@@ -465,7 +482,7 @@
 
   <!-- TERCEROS -->
   <div class="curso-block">
-    <div class="curso-label reveal">Terceros <span>三品目</span></div>
+    <h3 class="curso-label reveal">Terceros <span lang="ja">三品目</span></h3>
     <div class="elegir-badge reveal">A elegir</div>
     <div class="dish-grid">
 
@@ -474,25 +491,25 @@
           <img src="imgmenu/Yakisoba.avif" alt="Yakisoba" loading="lazy" decoding="async" srcset="imgmenu/sm/Yakisoba.avif 340w, imgmenu/Yakisoba.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Yakisoba</div>
+          <h4 class="dish-name">Yakisoba</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Yakimeshi.avif" alt="Yakimeshi" loading="lazy" decoding="async">
+          <img src="imgmenu/Yakimeshi.avif" alt="Yakimeshi" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Yakimeshi</div>
+          <h4 class="dish-name">Yakimeshi</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Chicken%20teriyaki.avif" alt="Chicken teriyaki" loading="lazy" decoding="async">
+          <img src="imgmenu/Chicken%20teriyaki.avif" alt="Chicken teriyaki" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Chicken teriyaki</div>
+          <h4 class="dish-name">Chicken teriyaki</h4>
         </div>
       </div>
 
@@ -509,7 +526,7 @@
   <div class="menu-header reveal">
     <div class="menu-header-left">
       <div class="section-label">Menú del día</div>
-      <div class="menu-title"><em>Menú</em> Two</div>
+      <h2 class="menu-title"><em>Menú</em> Two</h2>
     </div>
     <div class="menu-price-badge">17,90 €</div>
   </div>
@@ -520,34 +537,34 @@
 
   <!-- PRIMEROS -->
   <div class="curso-block">
-    <div class="curso-label reveal">Primeros <span>一品目</span></div>
+    <h3 class="curso-label reveal">Primeros <span lang="ja">一品目</span></h3>
     <div class="elegir-badge reveal">A elegir</div>
     <div class="dish-grid">
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Ensalada%20tottori.avif" alt="Ensalada tottori" loading="lazy" decoding="async">
+          <img src="imgmenu/Ensalada%20tottori.avif" alt="Ensalada Tottori" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Ensalada tottori</div>
+          <h4 class="dish-name">Ensalada Tottori</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Rollo%20de%20marisco.avif" alt="Rollo de marisco" loading="lazy" decoding="async">
+          <img src="imgmenu/Rollo%20de%20marisco.avif" alt="Rollo de marisco" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Rollo de marisco</div>
+          <h4 class="dish-name">Rollo de marisco</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Takoyaki.avif" alt="Takoyaki" loading="lazy" decoding="async">
+          <img src="imgmenu/Takoyaki.avif" alt="Takoyaki" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Takoyaki</div>
+          <h4 class="dish-name">Takoyaki</h4>
         </div>
       </div>
 
@@ -556,7 +573,7 @@
           <img src="imgmenu/Langostinos%20con%20panko.avif" alt="Langostinos con panko" loading="lazy" decoding="async" srcset="imgmenu/sm/Langostinos%20con%20panko.avif 340w, imgmenu/Langostinos%20con%20panko.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Langostinos con panko</div>
+          <h4 class="dish-name">Langostinos con panko</h4>
         </div>
       </div>
 
@@ -565,34 +582,34 @@
 
   <!-- SEGUNDOS -->
   <div class="curso-block">
-    <div class="curso-label reveal">Segundos <span>二品目</span></div>
+    <h3 class="curso-label reveal">Segundos <span lang="ja">二品目</span></h3>
     <div class="elegir-badge reveal">A elegir</div>
     <div class="dish-grid">
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Sushi%20variado%202.1.avif" alt="Sushi variado 1" loading="lazy" decoding="async">
+          <img src="imgmenu/Sushi%20variado%202.1.avif" alt="Sushi variado 1" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sushi variado 1</div>
+          <h4 class="dish-name">Sushi variado 1</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Sushi%20variado%202.2.avif" alt="Sushi variado 2" loading="lazy" decoding="async">
+          <img src="imgmenu/Sushi%20variado%202.2.avif" alt="Sushi variado 2" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sushi variado 2</div>
+          <h4 class="dish-name">Sushi variado 2</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Sushi%20variado%202.3.avif" alt="Sushi variado 3" loading="lazy" decoding="async">
+          <img src="imgmenu/Sushi%20variado%202.3.avif" alt="Sushi variado 3" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Sushi variado 3</div>
+          <h4 class="dish-name">Sushi variado 3</h4>
         </div>
       </div>
 
@@ -601,7 +618,7 @@
 
   <!-- TERCEROS -->
   <div class="curso-block">
-    <div class="curso-label reveal">Terceros <span>三品目</span></div>
+    <h3 class="curso-label reveal">Terceros <span lang="ja">三品目</span></h3>
     <div class="elegir-badge reveal">A elegir</div>
     <div class="dish-grid">
 
@@ -610,25 +627,25 @@
           <img src="imgmenu/Yakisoba%20de%20gambas.avif" alt="Yakisoba de gambas" loading="lazy" decoding="async" srcset="imgmenu/sm/Yakisoba%20de%20gambas.avif 340w, imgmenu/Yakisoba%20de%20gambas.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Yakisoba de gambas</div>
+          <h4 class="dish-name">Yakisoba de gambas</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Yakisoba%20de%20pollo.avif" alt="Yakisoba de pollo" loading="lazy" decoding="async">
+          <img src="imgmenu/Yakisoba%20de%20pollo.avif" alt="Yakisoba de pollo" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Yakisoba de pollo</div>
+          <h4 class="dish-name">Yakisoba de pollo</h4>
         </div>
       </div>
 
       <div class="dish-card reveal">
         <div class="dish-card-img">
-          <img src="imgmenu/Oyakodon.avif" alt="Oyakodon" loading="lazy" decoding="async">
+          <img src="imgmenu/Oyakodon.avif" alt="Oyakodon" loading="lazy" decoding="async" width="286" height="286">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Oyakodon</div>
+          <h4 class="dish-name">Oyakodon</h4>
         </div>
       </div>
 
@@ -637,7 +654,7 @@
 
   <!-- POSTRE -->
   <div class="curso-block">
-    <div class="curso-label reveal">Postre <span>デザート</span></div>
+    <h3 class="curso-label reveal">Postre <span lang="ja">デザート</span></h3>
     <div class="curso-note reveal">Incluido en el menú</div>
     <div class="dish-grid">
 
@@ -646,7 +663,7 @@
           <img src="imgcarta/951%20Mochi%20de%20fresa,%20chocolate%20o%20t%C3%A9%20verde%201p.avif" alt="Mochi de fresa, chocolate o té verde" loading="lazy" decoding="async" srcset="imgcarta/sm/951%20Mochi%20de%20fresa%2C%20chocolate%20o%20t%C3%A9%20verde%201p.avif 340w, imgcarta/951%20Mochi%20de%20fresa%2C%20chocolate%20o%20t%C3%A9%20verde%201p.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
         </div>
         <div class="dish-card-body">
-          <div class="dish-name">Postre del día</div>
+          <h4 class="dish-name">Postre del día</h4>
         </div>
       </div>
 
@@ -657,6 +674,8 @@
 
 <div class="divider-section"></div>
 
+</main>
+
 <footer>
   <div class="footer-logo">TOTTORI <span>Restaurant japonès · Gavà</span></div>
   <ul class="footer-links">
@@ -666,7 +685,7 @@
     <li><a href="index.html#reservas">Reservas</a></li>
     <li><a href="avisolegal.html">Aviso Legal</a></li>
   </ul>
-  <div class="footer-copy">© 2026 Tottori Gavà · Barcelona</div>
+  <div class="footer-copy">© <span data-anio>2026</span> Tottori Gavà · Barcelona</div>
 </footer>
 
 
@@ -694,11 +713,10 @@
   <div class="lb-hint">← → para navegar · Esc para cerrar</div>
 </div>
 
-<script src="comun.js"></script>
 
 <div class="mobile-actions" role="navigation" aria-label="Acciones rápidas">
-  <a href="tel:936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
-  <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedido online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
+  <a href="tel:+34936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
+  <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedir online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
   <a href="carta.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z"/><path d="M20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/></svg><span>Carta</span></a>
   <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
 </div>

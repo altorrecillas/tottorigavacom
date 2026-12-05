@@ -21,7 +21,18 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- El pedido online necesita JavaScript: con él, la página se pinta ya desde el principio con el bloque
+     «Pedido online» y las fichas en su forma final (antes aparecían al final de la carga y empujaban todo hacia abajo). -->
+<script>document.documentElement.classList.add('pd-on')</script>
+<link rel="preload" as="image" href="principal/rainbow%20roll.avif" media="(min-width: 1025px)">
+<link rel="preload" href="fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Modo blanco: si la visita ya lo eligió, se pone antes de pintar nada (el botón está en el menú; lo maneja comun.js) -->
+<script>(function(d){d.classList.add('con-js');try{if(localStorage.getItem('tema')==='blanco'){d.setAttribute('data-tema','blanco');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#ffffff'}}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="comun.css">
+<script src="comun.js" defer onerror="document.documentElement.classList.add('sin-js')"></script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.open-status:empty{display:none}</style></noscript>
 
 <style>
   /* NAV */
@@ -53,14 +64,14 @@
   .hamburger {
     display: none;
     flex-direction: column; justify-content: center; align-items: center;
-    width: 40px; height: 40px; gap: 5px;
+    width: 44px; height: 44px; margin: -2px; gap: 5px;
     background: none; border: none; padding: 0; z-index: 600; cursor: pointer;
   }
 
   .mobile-menu {
     display: none;
     position: fixed; inset: 0; z-index: 499;
-    background: rgba(10,8,6,.97); backdrop-filter: blur(16px);
+    background: rgba(var(--black-rgb),.97); backdrop-filter: blur(16px);
     flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity .4s ease;
   }
@@ -68,7 +79,7 @@
     font-family: 'Cormorant Garamond', serif; font-size: clamp(28px,8vw,44px);
     font-weight: 300; letter-spacing: .05em; color: var(--cream-dim);
     text-decoration: none; padding: 16px 40px; transition: color .3s;
-    border-bottom: 1px solid rgba(201,169,110,.08); width: 100%; text-align: center;
+    border-bottom: 1px solid rgba(var(--gold-rgb),.08); width: 100%; text-align: center;
   }
   .mobile-menu .mobile-cta {
     margin-top: 32px; font-family: 'Montserrat', sans-serif;
@@ -81,11 +92,11 @@
   .page-hero {
     padding: 160px 60px 80px;
     position: relative; overflow: hidden;
-    border-bottom: 1px solid rgba(201,169,110,.08);
+    border-bottom: 1px solid rgba(var(--gold-rgb),.08);
   }
   .page-hero::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(201,169,110,.04), transparent 70%);
+    background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(var(--gold-rgb),.04), transparent 70%);
     pointer-events: none;
   }
   /* Foto a la derecha de la cabecera: solo en ordenador (en tableta y móvil no se muestra) */
@@ -94,8 +105,8 @@
   }
   .page-hero-foto {
     position: relative; z-index: 2; margin: 0; justify-self: end; width: 100%; max-width: 520px; aspect-ratio: 4 / 3;
-    overflow: hidden; border-radius: 12px; border: 1px solid rgba(201,169,110,.32);
-    box-shadow: 0 30px 60px -30px rgba(0,0,0,.9);
+    overflow: hidden; border-radius: 12px; border: 1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 30px 60px -30px rgba(var(--sombra-rgb),.9);
     animation: fotoEntra 1.2s ease .4s both;
   }
   .page-hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.96) saturate(1.1) contrast(1.04); }
@@ -134,12 +145,12 @@
   /* CATEGORY SECTION */
   .carta-section { padding: 100px 60px; position: relative; }
   .carta-section + .carta-section {
-    border-top: 1px solid rgba(201,169,110,.08);
+    border-top: 1px solid rgba(var(--gold-rgb),.08);
   }
   .carta-section.alt-bg { background: var(--surface); }
   .carta-section::before {
     content: ''; position: absolute; top: 0; left: 0; right: 0;
-    height: 1px; background: linear-gradient(to right, transparent, rgba(201,169,110,.2), transparent);
+    height: 1px; background: linear-gradient(to right, transparent, rgba(var(--gold-rgb),.2), transparent);
   }
 
   .section-header {
@@ -153,7 +164,7 @@
   .section-header h2 em { font-style: italic; color: var(--gold-light); }
   .section-count {
     font-family: 'Cormorant Garamond', serif; font-size: 60px; font-weight: 300;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.15); line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(var(--gold-rgb),.15); line-height: 1;
     user-select: none;
   }
 
@@ -168,14 +179,14 @@
   .dish-card {
     position: relative; background: var(--dark); overflow: hidden; cursor: pointer;
     border-radius: 12px;
-    border: 1px solid rgba(201,169,110,.32);
-    box-shadow: 0 14px 30px -20px rgba(0,0,0,.7);
+    border: 1px solid rgba(var(--gold-rgb),.32);
+    box-shadow: 0 14px 30px -20px rgba(var(--sombra-rgb),.7);
     transition: transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s, border-color .45s;
   }
   .dish-card:hover {
     transform: translateY(-6px); z-index: 2;
-    border-color: rgba(201,169,110,.6);
-    box-shadow: 0 26px 50px -24px rgba(0,0,0,1);
+    border-color: rgba(var(--gold-rgb),.6);
+    box-shadow: 0 26px 50px -24px rgba(var(--sombra-rgb),1);
   }
 
   /* — Sello 特選: marca de especialidad de la casa. Hace eco del sello rojo
@@ -187,7 +198,7 @@
     font-family: 'Noto Serif JP', serif; font-weight: 200; font-size: 17px;
     -webkit-text-stroke: .4px #fff5ee;
     box-shadow: inset 0 0 0 3px var(--sello), inset 0 0 0 4px rgba(255,245,238,.45),
-                0 4px 14px -4px rgba(0,0,0,.85);
+                0 4px 14px -4px rgba(var(--sombra-rgb),.85);
     pointer-events: none;
   }
   .dish-card-img {
@@ -200,7 +211,7 @@
   .dish-card:hover .dish-card-img img {
     transform: scale(1.06); filter: brightness(1.03) saturate(1.18) contrast(1.04);
   }
-  .dish-card-body { padding: 22px 24px 26px; border-top: 1px solid rgba(201,169,110,.18); }
+  .dish-card-body { padding: 22px 24px 26px; border-top: 1px solid rgba(var(--gold-rgb),.18); }
   .dish-num {
     font-family: 'Montserrat', sans-serif; font-size: 36px;
     font-weight: 300; line-height: 1;
@@ -246,7 +257,7 @@
 
   /* BACK LINK */
   .back-link {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
     font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--cream-dim); text-decoration: none; transition: color .3s;
     margin-top: 16px; font-weight:400;
@@ -262,7 +273,7 @@
   }
   .footer-logo span {
     display: block; font-family: 'Noto Serif JP', serif;
-    font-size: 10px; font-weight: 200; letter-spacing: .4em;
+    font-size: 11px; font-weight: 200; letter-spacing: .4em;
     color: var(--gold-muted); margin-top: 4px; text-transform: uppercase;
   }
 
@@ -272,11 +283,11 @@
     font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina);
     padding: 14px 28px; text-decoration: none;
-    box-shadow: var(--relieve), 0 8px 22px -16px rgba(201,169,110,.8);
+    box-shadow: var(--relieve), 0 8px 22px -16px rgba(var(--gold-rgb),.8);
     transition: background .3s, transform .3s, box-shadow .3s;
     margin-top: 24px; font-weight:400;
   }
-  .pdf-btn:hover { background: var(--lamina-viva); transform: translateY(-2px); box-shadow: var(--relieve), 0 14px 30px -16px rgba(201,169,110,.9); }
+  .pdf-btn:hover { background: var(--lamina-viva); transform: translateY(-2px); box-shadow: var(--relieve), 0 14px 30px -16px rgba(var(--gold-rgb),.9); }
   .pdf-btn svg { flex-shrink: 0; }
   .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 32px; }
   .hero-actions .back-link { margin-top: 0 !important; }
@@ -304,6 +315,14 @@
   @media(max-width:640px){
     .dish-grid { grid-template-columns: repeat(2, 1fr); }
     .page-tag, .cp-tag { letter-spacing: .2em; }
+    /* cabecera más corta: el buscador y las categorías asoman ya en la primera pantalla
+       («Volver al inicio» sobra aquí: el logo y el menú llevan a la portada) */
+    .page-hero { padding-top: 108px; padding-bottom: 36px; }
+    .page-tag { margin-bottom: 16px; }
+    .page-hero h1 { margin-bottom: 14px; }
+    .page-hero p { line-height: 1.75; }
+    .hero-actions { margin-top: 22px; }
+    .hero-actions .back-link { display: none; }
   }
 
   /* ── VERY SMALL (≤380px) ── */
@@ -323,11 +342,14 @@
 
 
   /* ── BUSCADOR Y CATEGORÍAS DE LA CARTA ── */
+  /* Altura de la cabecera. Registrada como «no heredada»: el código la pone solo en la barra y en las
+     secciones, y cambiarla (la cabecera se compacta al bajar) no obliga a recalcular toda la carta. */
+  @property --nav-h { syntax: '<length>'; inherits: false; initial-value: 74px; }
   .carta-toolbar {
     position: sticky; top: var(--nav-h, 74px); z-index: 460;
-    background: rgba(10,8,6,.93); backdrop-filter: blur(16px);
-    border-top: 1px solid rgba(201,169,110,.12);
-    border-bottom: 1px solid rgba(201,169,110,.12);
+    background: rgba(var(--black-rgb),.93); backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(var(--gold-rgb),.12);
+    border-bottom: 1px solid rgba(var(--gold-rgb),.12);
   }
   .carta-toolbar-inner {
     display: flex; align-items: center; gap: 22px;
@@ -335,20 +357,21 @@
   }
   .carta-search {
     display: flex; align-items: center; gap: 9px; flex-shrink: 0;
-    width: 290px; padding: 9px 12px;
-    border: 1px solid rgba(201,169,110,.22); background: rgba(201,169,110,.04);
+    width: 290px; padding: 0 12px;
+    border: 1px solid rgba(var(--gold-rgb),.22); background: rgba(var(--gold-rgb),.04);
     transition: border-color .3s, background .3s;
   }
-  .carta-search:focus-within { border-color: var(--gold); background: rgba(201,169,110,.08); }
+  .carta-search:focus-within { border-color: var(--gold); background: rgba(var(--gold-rgb),.08); }
   .carta-search svg { color: var(--gold-muted); flex-shrink: 0; transition: color .3s; }
   .carta-search:focus-within svg { color: var(--gold); }
   .carta-search input {
     flex: 1; min-width: 0; background: none; border: none; outline: none;
     font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 400;
     color: var(--white); letter-spacing: .04em;
+    padding: 9px 0;   /* el relleno va en el campo, no en la caja: se puede tocar en toda su altura */
   }
   /* en el móvil, a 16 px: con menos, el iPhone amplía la página al tocar el buscador */
-  @media (max-width: 1024px) { .carta-search input { font-size: 16px; } }
+  @media (max-width: 1024px) { .carta-search input { font-size: 16px; padding: 11px 0; } }
   .carta-search input::placeholder { color: var(--gold-muted); }
   .carta-search input::-webkit-search-cancel-button { display: none; }
   .search-clear {
@@ -356,6 +379,7 @@
     background: none; border: none; padding: 3px; cursor: pointer;
     color: var(--cream-dim); transition: color .25s;
   }
+  .search-clear[hidden] { display: none; }
   .search-clear:hover { color: var(--gold-light); }
 
   .carta-chips {
@@ -370,11 +394,11 @@
     flex-shrink: 0; white-space: nowrap; text-decoration: none;
     font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
     color: var(--cream-dim); padding: 9px 15px;
-    border: 1px solid rgba(201,169,110,.18);
+    border: 1px solid rgba(var(--gold-rgb),.18);
     transition: color .25s, border-color .25s, background .25s;
     -webkit-tap-highlight-color: transparent; font-weight:400;
   }
-  .chip:hover { color: var(--gold-light); border-color: rgba(201,169,110,.45); }
+  .chip:hover { color: var(--gold-light); border-color: rgba(var(--gold-rgb),.45); }
   .chip.active { color: var(--black); background: var(--gold); border-color: var(--gold); }
 
   .carta-count {
@@ -387,7 +411,7 @@
   .no-results { padding: 110px 60px 130px; text-align: center; }
   .no-results-kanji {
     font-family: 'Noto Serif JP', serif; font-size: 90px; font-weight: 200; line-height: 1;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.2); margin-bottom: 26px; user-select: none;
+    color: transparent; -webkit-text-stroke: 1px rgba(var(--gold-rgb),.2); margin-bottom: 26px; user-select: none;
   }
   .no-results p { font-size: 15px; color: var(--cream-dim); margin-bottom: 30px; }
   .no-results em { font-style: normal; color: var(--gold-light); }
@@ -400,6 +424,11 @@
   }
   .btn-reset:hover { background: var(--lamina-viva); transform: translateY(-2px); }
 
+  .carta-legal {
+    max-width: 760px; margin: 0 auto; padding: 44px 24px 52px; text-align: center;
+    font-size: 12.5px; line-height: 1.8; letter-spacing: .03em; color: var(--cream-dim); font-weight: 400;
+  }
+
   /* el ancla no queda debajo de la barra */
   .carta-section { scroll-margin-top: calc(var(--nav-h, 74px) + 62px); }
 
@@ -407,8 +436,8 @@
   .to-top {
     position: fixed; right: 24px; bottom: 24px; z-index: 470;
     width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
-    background: rgba(10,8,6,.9); backdrop-filter: blur(10px);
-    border: 1px solid rgba(201,169,110,.28); color: var(--gold);
+    background: rgba(var(--black-rgb),.9); backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--gold-rgb),.28); color: var(--gold);
     cursor: pointer; opacity: 0; pointer-events: none;
     transition: opacity .3s, transform .3s, background .3s;
     transform: translateY(10px);
@@ -447,7 +476,7 @@
     .dish-num { font-size: 30px; }
     .dish-name { font-size: 16px; }
     .dish-price { font-size: 18px; }
-    .dish-desc { font-size: 11.5px; font-weight:400; }
+    .dish-desc { font-size: 12.5px; font-weight:400; }
   }
 
   /* Texto solo para lectores de pantalla: el sello es un pseudoelemento y
@@ -478,7 +507,7 @@
   .pd-on .dish-card[hidden] { display: none; }
   .pd-on .dish-card-img { flex-shrink: 0; }
   .pd-on .dish-card-body { flex: 1; display: flex; flex-direction: column; }
-  .dish-card.pd-en-pedido { border-color: rgba(201,169,110,.75); }
+  .dish-card.pd-en-pedido { border-color: rgba(var(--gold-rgb),.75); }
   .dish-card-img:focus-visible { outline-offset: -3px; }
 
   .pd-ctl { margin-top: auto; padding-top: 16px; cursor: default; }
@@ -487,10 +516,10 @@
   .dish-desc.pd-oculta { display: none; }
   .pd-var-t {
     display: block; margin-bottom: 3px;
-    font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-muted); font-weight:400;
+    font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-muted); font-weight:400;
   }
   .pd-var-op {
-    display: flex; align-items: center; gap: 9px; padding: 6px 0;
+    display: flex; align-items: center; gap: 9px; padding: 8px 0;
     font-size: 12.5px; line-height: 1.3; color: var(--cream-dim); cursor: pointer; font-weight:400;
   }
   .pd-var-op input {
@@ -508,10 +537,10 @@
   .pd-var-op:hover span { color: var(--gold-light); }
   .pd-var-n { margin-left: auto; font-size: 11px; letter-spacing: .06em; color: var(--gold-light); font-weight:400; }
 
-  .pd-add, .pd-step { width: 100%; min-height: 42px; -webkit-tap-highlight-color: transparent; }
+  .pd-add, .pd-step { width: 100%; min-height: 44px; -webkit-tap-highlight-color: transparent; }
   .pd-add {
     display: flex; align-items: center; justify-content: center; gap: 9px;
-    background: rgba(201,169,110,.04); border: 1px solid rgba(201,169,110,.45); color: var(--gold-light);
+    background: rgba(var(--gold-rgb),.04); border: 1px solid rgba(var(--gold-rgb),.45); color: var(--gold-light);
     font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 400;
     letter-spacing: .22em; text-transform: uppercase;
     cursor: pointer; transition: background .25s, color .25s, border-color .25s;
@@ -525,7 +554,7 @@
     display: flex; align-items: center; justify-content: center;
     background: none; border: none; color: var(--black); cursor: pointer; transition: background .2s;
   }
-  .pd-step button:hover { background: rgba(10,8,6,.1); }
+  .pd-step button:hover { background: rgba(var(--black-rgb),.1); }
   .pd-step .pd-n {
     display: flex; align-items: center; justify-content: center;
     font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 400;
@@ -536,7 +565,7 @@
     position: absolute; z-index: 3; top: 9px; left: 9px;
     min-width: 28px; height: 28px; padding: 0 8px; border-radius: 14px;
     display: grid; place-items: center; pointer-events: none;
-    background: var(--lamina); box-shadow: var(--relieve), 0 4px 14px -4px rgba(0,0,0,.85);
+    background: var(--lamina); box-shadow: var(--relieve), 0 4px 14px -4px rgba(var(--sombra-rgb),.85);
     font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 400; color: var(--black);
   }
   .pd-cuenta[hidden] { display: none; }
@@ -548,7 +577,7 @@
     position: fixed; z-index: 478; right: 24px; bottom: 24px;
     display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 24px 0 20px;
     background: var(--lamina); color: var(--black); border: none; cursor: pointer;
-    box-shadow: var(--relieve), 0 20px 40px -18px rgba(0,0,0,.95);
+    box-shadow: var(--relieve), 0 20px 40px -18px rgba(var(--sombra-rgb),.95);
     font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 400;
     letter-spacing: .22em; text-transform: uppercase;
     opacity: 0; visibility: hidden; transform: translateY(24px);
@@ -567,7 +596,7 @@
   }
   .pd-barra-total {
     font-family: 'Cormorant Garamond', serif; font-size: 21px; letter-spacing: .03em; text-transform: none;
-    padding-left: 14px; border-left: 1px solid rgba(10,8,6,.25);
+    padding-left: 14px; border-left: 1px solid rgba(var(--black-rgb),.25);
   }
   .pd-barra.latido, .pd-minimo.latido { animation: pdLatido .45s ease; }
   @keyframes pdLatido { 40% { transform: scale(1.05); } }
@@ -584,8 +613,8 @@
   .pd-panel {
     position: fixed; z-index: 900; top: 0; right: 0; bottom: 0; width: min(480px, 100%);
     display: flex; flex-direction: column;
-    background: var(--dark); border-left: 1px solid rgba(201,169,110,.18);
-    box-shadow: -40px 0 80px -40px rgba(0,0,0,.9);
+    background: var(--dark); border-left: 1px solid rgba(var(--gold-rgb),.18);
+    box-shadow: -40px 0 80px -40px rgba(var(--sombra-rgb),.9);
     transform: translateX(100%); transition: transform .42s cubic-bezier(.2,.8,.3,1);
   }
   .pd-panel.show { transform: none; }
@@ -593,7 +622,7 @@
 
   .pd-cab {
     flex-shrink: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-    padding: 24px 28px 20px; border-bottom: 1px solid rgba(201,169,110,.12);
+    padding: 24px 28px 20px; border-bottom: 1px solid rgba(var(--gold-rgb),.12);
   }
   .pd-cab h2 {
     font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300;
@@ -602,7 +631,7 @@
   .pd-cab h2 em { font-style: italic; color: var(--gold-light); }
   .pd-cerrar {
     flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
-    background: rgba(201,169,110,.08); border: 1px solid rgba(201,169,110,.22); color: var(--gold);
+    background: rgba(var(--gold-rgb),.08); border: 1px solid rgba(var(--gold-rgb),.22); color: var(--gold);
     cursor: pointer; transition: background .25s, color .25s, border-color .25s;
   }
   .pd-cerrar:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
@@ -613,13 +642,13 @@
   }
   .pd-pie {
     flex-shrink: 0; padding: 16px 28px calc(18px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid rgba(201,169,110,.15); background: var(--black);
+    border-top: 1px solid rgba(var(--gold-rgb),.15); background: var(--black);
   }
 
   .pd-vacio { text-align: center; padding: 56px 8px 24px; }
   .pd-vacio-kanji {
     font-family: 'Noto Serif JP', serif; font-size: 76px; font-weight: 200; line-height: 1; margin-bottom: 22px;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.25); user-select: none;
+    color: transparent; -webkit-text-stroke: 1px rgba(var(--gold-rgb),.25); user-select: none;
   }
   .pd-vacio p { font-family: 'Cormorant Garamond', serif; font-size: 25px; color: var(--white); margin-bottom: 10px; }
   .pd-vacio .pd-sub {
@@ -635,8 +664,8 @@
     letter-spacing: .24em; text-transform: uppercase; transition: background .3s, opacity .3s;
   }
   .pd-btn:hover { background: var(--lamina-viva); }
-  .pd-btn-ghost { background: transparent; box-shadow: none; border: 1px solid rgba(201,169,110,.4); color: var(--gold-light); }
-  .pd-btn-ghost:hover { background: rgba(201,169,110,.1); }
+  .pd-btn-ghost { background: transparent; box-shadow: none; border: 1px solid rgba(var(--gold-rgb),.4); color: var(--gold-light); }
+  .pd-btn-ghost:hover { background: rgba(var(--gold-rgb),.1); }
   .pd-link {
     background: none; border: none; cursor: pointer; padding: 12px;
     font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
@@ -648,7 +677,7 @@
   .pd-lineas { list-style: none; }
   .pd-linea {
     display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline;
-    padding: 18px 0; border-bottom: 1px solid rgba(201,169,110,.09);
+    padding: 18px 0; border-bottom: 1px solid rgba(var(--gold-rgb),.09);
   }
   .pd-l-nombre { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--white); line-height: 1.2; }
   .pd-l-num { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: .12em; color: var(--gold); margin-right: 8px; font-weight:400; }
@@ -664,7 +693,7 @@
   .pd-quitar { margin-left: auto; padding: 10px 0 10px 10px; }
   .pd-vaciar { margin-top: 12px; padding: 10px 0; }
   .pd-quitar:hover, .pd-vaciar:hover, .pd-vaciar.confirmar { color: #e0a4a4; }
-  .pd-mini { display: inline-grid; grid-template-columns: 38px 34px 38px; height: 38px; border: 1px solid rgba(201,169,110,.32); }
+  .pd-mini { display: inline-grid; grid-template-columns: 38px 34px 38px; height: 38px; border: 1px solid rgba(var(--gold-rgb),.32); }
   .pd-mini button {
     display: flex; align-items: center; justify-content: center;
     background: none; border: none; color: var(--gold-light); cursor: pointer; transition: background .2s, color .2s;
@@ -679,7 +708,7 @@
     font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); font-weight:400;
   }
   .pd-sec-t::before { content: ''; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0; }
-  .pd-opt { font-size: 10.5px; letter-spacing: .1em; text-transform: none; color: var(--gold-muted); font-weight:400; }
+  .pd-opt { font-size: 11px; letter-spacing: .1em; text-transform: none; color: var(--gold-muted); font-weight:400; }
   .pd-req { color: var(--gold); }
 
   /* las dos opciones, siempre del mismo tamaño (aunque el texto de una ocupe dos líneas) */
@@ -690,25 +719,25 @@
   .pd-opcion span {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
     min-height: 84px; padding: 14px 10px; text-align: center;
-    border: 1px solid rgba(201,169,110,.22); background: rgba(201,169,110,.03);
+    border: 1px solid rgba(var(--gold-rgb),.22); background: rgba(var(--gold-rgb),.03);
     font-size: 11px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5; color: var(--cream-dim);
     transition: border-color .25s, background .25s, color .25s; font-weight:400;
   }
   .pd-opcion span svg { color: var(--gold-muted); transition: color .25s; }
-  .pd-opcion:hover span { border-color: rgba(201,169,110,.5); }
-  .pd-opcion input:checked + span { border-color: var(--gold); background: rgba(201,169,110,.12); color: var(--gold-light); }
+  .pd-opcion:hover span { border-color: rgba(var(--gold-rgb),.5); }
+  .pd-opcion input:checked + span { border-color: var(--gold); background: rgba(var(--gold-rgb),.12); color: var(--gold-light); }
   .pd-opcion input:checked + span svg { color: var(--gold-light); }
   .pd-opcion input:focus-visible + span { outline: 2px solid var(--gold-light); outline-offset: 2px; }
   .pd-opciones[aria-invalid="true"] .pd-opcion span { border-color: #c56d6d; }
 
   .pd-info {
-    margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(201,169,110,.12);
-    background: rgba(201,169,110,.03); font-size: 13px; line-height: 1.75; color: var(--cream-dim); font-weight:400;
+    margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(var(--gold-rgb),.12);
+    background: rgba(var(--gold-rgb),.03); font-size: 13px; line-height: 1.75; color: var(--cream-dim); font-weight:400;
   }
   .pd-info a { color: var(--gold-light); }
   .pd-info strong { color: var(--white); font-weight: 400; }
   .pd-zonas { list-style: none; margin-top: 6px; }
-  .pd-zonas li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid rgba(201,169,110,.07); }
+  .pd-zonas li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid rgba(var(--gold-rgb),.07); }
   .pd-zonas li span:last-child { color: var(--white); white-space: nowrap; }
   .pd-zonas li .pd-gratis { color: var(--gold-light); }
 
@@ -719,13 +748,13 @@
   }
   .pd-campo input, .pd-campo textarea {
     width: 100%; padding: 12px 14px; border-radius: 0; outline: none;
-    background: rgba(201,169,110,.04); border: 1px solid rgba(201,169,110,.22);
+    background: rgba(var(--gold-rgb),.04); border: 1px solid rgba(var(--gold-rgb),.22);
     font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 300; color: var(--white);
     transition: border-color .25s, background .25s;
   }
   .pd-campo textarea { display: block; resize: vertical; min-height: 78px; line-height: 1.6; }
   .pd-campo input::placeholder, .pd-campo textarea::placeholder { color: var(--gold-muted); }
-  .pd-campo input:focus, .pd-campo textarea:focus { border-color: var(--gold); background: rgba(201,169,110,.08); }
+  .pd-campo input:focus, .pd-campo textarea:focus { border-color: var(--gold); background: rgba(var(--gold-rgb),.08); }
   .pd-campo input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 40px #1a170f inset; -webkit-text-fill-color: var(--white); caret-color: var(--white);
   }
@@ -738,7 +767,7 @@
   .pd-check { display: flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; font-size: 13.5px; color: var(--cream); font-weight:400; }
   .pd-check input {
     -webkit-appearance: none; appearance: none; flex-shrink: 0; margin: 0; cursor: pointer;
-    width: 20px; height: 20px; border: 1px solid var(--gold-muted); background: rgba(201,169,110,.04);
+    width: 20px; height: 20px; border: 1px solid var(--gold-muted); background: rgba(var(--gold-rgb),.04);
     display: grid; place-items: center; transition: background .2s, border-color .2s;
   }
   .pd-check input::before {
@@ -785,8 +814,8 @@
   .pd-aviso {
     position: fixed; z-index: 905; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
     width: max-content; max-width: min(92vw, 420px); padding: 14px 20px;
-    background: rgba(17,16,9,.97); border: 1px solid rgba(201,169,110,.35);
-    box-shadow: 0 20px 40px -18px rgba(0,0,0,.95);
+    background: rgba(17,16,9,.97); border: 1px solid rgba(var(--gold-rgb),.35);
+    box-shadow: 0 20px 40px -18px rgba(var(--sombra-rgb),.95);
     font-size: 13px; line-height: 1.6; color: var(--cream); text-align: center;
     opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; font-weight:400;
   }
@@ -811,11 +840,19 @@
   @media (max-width: 380px) {
     .cp-pasos { flex-direction: column; }
     .pd-opcion span { min-height: 76px; font-size: 10.5px; letter-spacing: .12em; font-weight:400; }
-  }</style>
+  }
+  /* ══ MODO BLANCO (los colores de la casa; lo común está en comun.css) ══ */
+  /* el panel del pedido: los avisos en un rojo que se lea sobre blanco, y el autorrelleno del navegador en claro */
+  html[data-tema="blanco"] .pd-cuerpo { scrollbar-color: #cfc6c0 transparent; }
+  html[data-tema="blanco"] .pd-quitar:hover, html[data-tema="blanco"] .pd-vaciar:hover,
+  html[data-tema="blanco"] .pd-vaciar.confirmar, html[data-tema="blanco"] .pd-error { color: #b3261e; }
+  html[data-tema="blanco"] .pd-minimo { color: #8f2b25; border-color: rgba(179,38,30,.35); background: rgba(179,38,30,.05); }
+  html[data-tema="blanco"] .pd-campo input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #fff inset; }
+</style>
 </head>
 <body>
 
-<a href="#cat-entrantes" class="skip-link">Saltar al contenido</a>
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -828,20 +865,28 @@
     <li><a href="index.html#galeria">Galería</a></li>
     <li><a href="index.html#location">Ubicación</a></li>
   </ul>
-  <a href="tel:936388770" class="nav-cta">Reservar mesa</a>
-  <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-fin">
+    <button type="button" class="tema-btn" id="temaBtn" aria-label="Cambiar a modo blanco" title="Modo blanco">
+      <svg class="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
+    </button>
+    <a href="tel:+34936388770" class="nav-cta">Reservar mesa</a>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Menú">
   <a href="index.html#about" onclick="closeMobile()">El Restaurante</a>
   <a href="carta.html" class="active" aria-current="page" onclick="closeMobile()">Carta</a>
   <a href="menu.html" onclick="closeMobile()">Menú del Día</a>
   <a href="index.html#galeria" onclick="closeMobile()">Galería</a>
   <a href="index.html#location" onclick="closeMobile()">Ubicación</a>
-  <a href="tel:936388770" class="mobile-cta">Reservar mesa</a>
+  <a href="tel:+34936388770" class="mobile-cta">Reservar mesa</a>
 </div>
+
+<main id="contenido">
 
 <!-- PAGE HERO -->
 <div class="page-hero">
@@ -881,7 +926,7 @@
   <div class="carta-toolbar-inner">
     <div class="carta-search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" id="dishSearch" placeholder="Buscar plato, ingrediente o número…" aria-label="Buscar en la carta" autocomplete="off" enterkeyhint="search">
+      <input type="search" id="dishSearch" placeholder="Buscar plato o ingrediente…" aria-label="Buscar en la carta" autocomplete="off" enterkeyhint="search">
       <button type="button" class="search-clear" id="searchClear" aria-label="Limpiar búsqueda" hidden>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -905,7 +950,7 @@
 </div>
 
 <div class="no-results" id="noResults" hidden>
-  <div class="no-results-kanji">空</div>
+  <div class="no-results-kanji" lang="ja" aria-hidden="true">空</div>
   <p>No hemos encontrado ningún plato con <em id="noResultsTerm"></em>.</p>
   <button type="button" class="btn-reset" id="resetSearch">Ver la carta completa</button>
 </div>
@@ -915,7 +960,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Entrantes</em></div>
+      <h2 class="category-title"><em>Entrantes</em></h2>
     </div>
     <div class="section-count">01</div>
   </div>
@@ -928,7 +973,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">901</div>
-        <div class="dish-name">Edamame</div>
+        <h3 class="dish-name">Edamame</h3>
         <div class="dish-price">4,30 €</div>
       </div>
     </div>
@@ -939,18 +984,18 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">902</div>
-        <div class="dish-name">Ensalada wakame</div>
+        <h3 class="dish-name">Ensalada wakame</h3>
         <div class="dish-price">4,50 €</div>
       </div>
     </div>
 
     <div class="dish-card reveal">
       <div class="dish-card-img">
-        <img src="imgcarta/903%20Ensalada%20tottori.avif" alt="Ensalada tottori" loading="lazy" decoding="async" srcset="imgcarta/sm/903%20Ensalada%20tottori.avif 340w, imgcarta/903%20Ensalada%20tottori.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
+        <img src="imgcarta/903%20Ensalada%20tottori.avif" alt="Ensalada Tottori" loading="lazy" decoding="async" srcset="imgcarta/sm/903%20Ensalada%20tottori.avif 340w, imgcarta/903%20Ensalada%20tottori.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">903</div>
-        <div class="dish-name">Ensalada tottori</div>
+        <h3 class="dish-name">Ensalada Tottori</h3>
         <div class="dish-price">6,30 €</div>
       </div>
     </div>
@@ -961,7 +1006,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">904</div>
-        <div class="dish-name">Sopa de miso</div>
+        <h3 class="dish-name">Sopa de miso</h3>
         <div class="dish-price">4,20 €</div>
       </div>
     </div>
@@ -972,7 +1017,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">905</div>
-        <div class="dish-name">Yakisoba de verduras</div>
+        <h3 class="dish-name">Yakisoba de verduras</h3>
         <div class="dish-price">6,00 €</div>
       </div>
     </div>
@@ -983,7 +1028,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">913</div>
-        <div class="dish-name">Yakisoba de pollo</div>
+        <h3 class="dish-name">Yakisoba de pollo</h3>
         <div class="dish-price">6,90 €</div>
       </div>
     </div>
@@ -994,7 +1039,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">914</div>
-        <div class="dish-name">Yakisoba con gambas</div>
+        <h3 class="dish-name">Yakisoba con gambas</h3>
         <div class="dish-price">6,90 €</div>
       </div>
     </div>
@@ -1005,7 +1050,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">906</div>
-        <div class="dish-name">Yakimeshi</div>
+        <h3 class="dish-name">Yakimeshi</h3>
         <div class="dish-price">6,50 €</div>
       </div>
     </div>
@@ -1016,7 +1061,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">907</div>
-        <div class="dish-name">Gyoza de carne</div>
+        <h3 class="dish-name">Gyoza de carne</h3>
         <div class="dish-price">6,90 €</div>
       </div>
     </div>
@@ -1027,7 +1072,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">908</div>
-        <div class="dish-name">Rollito de marisco</div>
+        <h3 class="dish-name">Rollito de marisco</h3>
         <div class="dish-price">5,50 €</div>
       </div>
     </div>
@@ -1038,7 +1083,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">909</div>
-        <div class="dish-name">Chicken teriyaki</div>
+        <h3 class="dish-name">Chicken teriyaki</h3>
         <div class="dish-price">6,20 €</div>
       </div>
     </div>
@@ -1049,7 +1094,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">910</div>
-        <div class="dish-name">Tempura batter mix</div>
+        <h3 class="dish-name">Tempura batter mix</h3>
         <div class="dish-desc">Selección de tempuras de gambas, zanahoria, calabaza, cebolla, pimiento y berenjena</div>
         <div class="dish-price">10,80 €</div>
       </div>
@@ -1061,7 +1106,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">911</div>
-        <div class="dish-name">Oyakodon</div>
+        <h3 class="dish-name">Oyakodon</h3>
         <div class="dish-desc">Pollo crujiente con arroz</div>
         <div class="dish-price">10,95 €</div>
       </div>
@@ -1073,7 +1118,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">912</div>
-        <div class="dish-name">Katsudon</div>
+        <h3 class="dish-name">Katsudon</h3>
         <div class="dish-desc">Chuleta crujiente con arroz</div>
         <div class="dish-price">10,95 €</div>
       </div>
@@ -1085,7 +1130,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">915</div>
-        <div class="dish-name">Arroz blanco</div>
+        <h3 class="dish-name">Arroz blanco</h3>
         <div class="dish-price">3,30 €</div>
       </div>
     </div>
@@ -1096,7 +1141,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">916</div>
-        <div class="dish-name">Arroz con huevo</div>
+        <h3 class="dish-name">Arroz con huevo</h3>
         <div class="dish-price">4,30 €</div>
       </div>
     </div>
@@ -1107,7 +1152,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">917</div>
-        <div class="dish-name">Takoyaki</div>
+        <h3 class="dish-name">Takoyaki</h3>
         <div class="dish-price">6,30 €</div>
       </div>
     </div>
@@ -1118,7 +1163,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">920</div>
-        <div class="dish-name">Ensalada de salmón</div>
+        <h3 class="dish-name">Ensalada de salmón</h3>
         <div class="dish-price">8,60 €</div>
       </div>
     </div>
@@ -1133,7 +1178,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Makis</em></div>
+      <h2 class="category-title"><em>Makis</em></h2>
     </div>
     <div class="section-count">02</div>
   </div>
@@ -1146,7 +1191,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">001</div>
-        <div class="dish-name">Makis de salmón</div>
+        <h3 class="dish-name">Makis de salmón</h3>
         <div class="dish-price">5,35 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 2,85 €</div>
       </div>
@@ -1158,7 +1203,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">002</div>
-        <div class="dish-name">Makis de atún</div>
+        <h3 class="dish-name">Makis de atún</h3>
         <div class="dish-price">5,65 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 3,55 €</div>
       </div>
@@ -1170,7 +1215,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">003</div>
-        <div class="dish-name">Makis de anguila</div>
+        <h3 class="dish-name">Makis de anguila</h3>
         <div class="dish-price">6,35 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 4,15 €</div>
       </div>
@@ -1182,7 +1227,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">004</div>
-        <div class="dish-name">Makis de langostino</div>
+        <h3 class="dish-name">Makis de langostino</h3>
         <div class="dish-price">5,65 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 3,55 €</div>
       </div>
@@ -1194,7 +1239,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">005</div>
-        <div class="dish-name">Makis de aguacate</div>
+        <h3 class="dish-name">Makis de aguacate</h3>
         <div class="dish-price">4,35 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 2,35 €</div>
       </div>
@@ -1206,7 +1251,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">006</div>
-        <div class="dish-name">Makis de cangrejo</div>
+        <h3 class="dish-name">Makis de cangrejo</h3>
         <div class="dish-price">4,85 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 2,85 €</div>
       </div>
@@ -1218,7 +1263,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">007</div>
-        <div class="dish-name">Makis de tortilla</div>
+        <h3 class="dish-name">Makis de tortilla</h3>
         <div class="dish-price">4,85 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 2,85 €</div>
       </div>
@@ -1230,7 +1275,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">008</div>
-        <div class="dish-name">Makis de pepino</div>
+        <h3 class="dish-name">Makis de pepino</h3>
         <div class="dish-price">4,35 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 2,35 €</div>
       </div>
@@ -1242,7 +1287,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">009</div>
-        <div class="dish-name">Makis variado 6p</div>
+        <h3 class="dish-name">Makis variado 6p</h3>
         <div class="dish-desc">Salmón, atún y aguacate</div>
         <div class="dish-price">6,35 €</div>
       </div>
@@ -1254,7 +1299,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">009</div>
-        <div class="dish-name">Makis variado 12p</div>
+        <h3 class="dish-name">Makis variado 12p</h3>
         <div class="dish-desc">Salmón, atún, langostino, aguacate</div>
         <div class="dish-price">10,95 €</div>
       </div>
@@ -1262,22 +1307,22 @@
 
     <div class="dish-card reveal">
       <div class="dish-card-img">
-        <img src="imgcarta/014%20Makis%20de%20pollo.avif" alt="Makis de pollo" loading="lazy" decoding="async">
+        <img src="imgcarta/014%20Makis%20de%20pollo.avif" alt="Makis de pollo" loading="lazy" decoding="async" srcset="imgcarta/sm/014%20Makis%20de%20pollo.avif 340w, imgcarta/014%20Makis%20de%20pollo.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">014</div>
-        <div class="dish-name">Makis de pollo</div>
+        <h3 class="dish-name">Makis de pollo</h3>
         <div class="dish-price">5,35 €</div>
       </div>
     </div>
 
     <div class="dish-card reveal" data-piezas="6">
       <div class="dish-card-img">
-        <img src="imgcarta/015%20Maki%20de%20Queso%206p.avif" alt="Maki de Queso" loading="lazy" decoding="async" srcset="imgcarta/sm/015%20Maki%20de%20Queso%206p.avif 340w, imgcarta/015%20Maki%20de%20Queso%206p.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
+        <img src="imgcarta/015%20Maki%20de%20Queso%206p.avif" alt="Maki de queso" loading="lazy" decoding="async" srcset="imgcarta/sm/015%20Maki%20de%20Queso%206p.avif 340w, imgcarta/015%20Maki%20de%20Queso%206p.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">015</div>
-        <div class="dish-name">Maki de Queso</div>
+        <h3 class="dish-name">Maki de queso</h3>
         <div class="dish-price">4,60 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 3 piezas — 2,60 €</div>
       </div>
@@ -1293,7 +1338,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Verde Makis</em></div>
+      <h2 class="category-title"><em>Verde Makis</em></h2>
     </div>
     <div class="section-count">03</div>
   </div>
@@ -1306,7 +1351,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">101</div>
-        <div class="dish-name">Verde maki de salmón y aguacate 6p</div>
+        <h3 class="dish-name">Verde maki de salmón y aguacate 6p</h3>
         <div class="dish-price">7,30 €</div>
       </div>
     </div>
@@ -1317,7 +1362,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">102</div>
-        <div class="dish-name">Verde maki de atún y aguacate 6p</div>
+        <h3 class="dish-name">Verde maki de atún y aguacate 6p</h3>
         <div class="dish-price">8,50 €</div>
       </div>
     </div>
@@ -1328,7 +1373,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">103</div>
-        <div class="dish-name">Verde maki de langostino y aguacate 6p</div>
+        <h3 class="dish-name">Verde maki de langostino y aguacate 6p</h3>
         <div class="dish-price">7,60 €</div>
       </div>
     </div>
@@ -1339,7 +1384,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">104</div>
-        <div class="dish-name">Verde maki de cangrejo y aguacate 6p</div>
+        <h3 class="dish-name">Verde maki de cangrejo y aguacate 6p</h3>
         <div class="dish-price">6,60 €</div>
       </div>
     </div>
@@ -1354,7 +1399,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Futomakis</em></div>
+      <h2 class="category-title"><em>Futomakis</em></h2>
     </div>
     <div class="section-count">04</div>
   </div>
@@ -1367,7 +1412,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">201</div>
-        <div class="dish-name">Futomaki de cangrejo, aguacate y queso 8p</div>
+        <h3 class="dish-name">Futomaki de cangrejo, aguacate y queso 8p</h3>
         <div class="dish-price">9,25 €</div>
       </div>
     </div>
@@ -1378,7 +1423,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">202</div>
-        <div class="dish-name">Futomaki de salmón, mango y langostino</div>
+        <h3 class="dish-name">Futomaki de salmón, mango y langostino</h3>
         <div class="dish-price">12,65 €</div>
       </div>
     </div>
@@ -1389,7 +1434,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">203</div>
-        <div class="dish-name">Futomaki de salmón y aguacate 8p</div>
+        <h3 class="dish-name">Futomaki de salmón y aguacate 8p</h3>
         <div class="dish-price">10,60 €</div>
       </div>
     </div>
@@ -1400,7 +1445,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">204</div>
-        <div class="dish-name">Futomaki de atún y aguacate 8p</div>
+        <h3 class="dish-name">Futomaki de atún y aguacate 8p</h3>
         <div class="dish-price">12,95 €</div>
       </div>
     </div>
@@ -1411,7 +1456,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">205</div>
-        <div class="dish-name">Futomaki de tempura de gambas 8p</div>
+        <h3 class="dish-name">Futomaki de tempura de gambas 8p</h3>
         <div class="dish-price">12,95 €</div>
       </div>
     </div>
@@ -1422,7 +1467,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">206</div>
-        <div class="dish-name">Futomaki de salmón, queso y mango 8p</div>
+        <h3 class="dish-name">Futomaki de salmón, queso y mango 8p</h3>
         <div class="dish-price">12,65 €</div>
       </div>
     </div>
@@ -1433,18 +1478,18 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">207</div>
-        <div class="dish-name">Futomaki de pollo crujiente 8p</div>
+        <h3 class="dish-name">Futomaki de pollo crujiente 8p</h3>
         <div class="dish-price">12,95 €</div>
       </div>
     </div>
 
     <div class="dish-card reveal">
       <div class="dish-card-img">
-        <img src="imgcarta/208%20Futomaki%20de%20Cangrejo%208p.avif" alt="Futomaki de Cangrejo 8p" loading="lazy" decoding="async" srcset="imgcarta/sm/208%20Futomaki%20de%20Cangrejo%208p.avif 340w, imgcarta/208%20Futomaki%20de%20Cangrejo%208p.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
+        <img src="imgcarta/208%20Futomaki%20de%20Cangrejo%208p.avif" alt="Futomaki de cangrejo 8p" loading="lazy" decoding="async" srcset="imgcarta/sm/208%20Futomaki%20de%20Cangrejo%208p.avif 340w, imgcarta/208%20Futomaki%20de%20Cangrejo%208p.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">208</div>
-        <div class="dish-name">Futomaki de Cangrejo 8p</div>
+        <h3 class="dish-name">Futomaki de cangrejo 8p</h3>
         <div class="dish-desc">Ensalada, mayonesa masago, y cangrejo rebozado</div>
         <div class="dish-price">12,95 €</div>
       </div>
@@ -1460,7 +1505,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Temakis</em></div>
+      <h2 class="category-title"><em>Temakis</em></h2>
     </div>
     <div class="section-count">05</div>
   </div>
@@ -1473,7 +1518,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">301</div>
-        <div class="dish-name">Temaki de salmón, aguacate y sésamo</div>
+        <h3 class="dish-name">Temaki de salmón, aguacate y sésamo</h3>
         <div class="dish-price">5,35 €</div>
       </div>
     </div>
@@ -1484,7 +1529,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">302</div>
-        <div class="dish-name">Temaki de atún, aguacate y sésamo</div>
+        <h3 class="dish-name">Temaki de atún, aguacate y sésamo</h3>
         <div class="dish-price">5,65 €</div>
       </div>
     </div>
@@ -1495,7 +1540,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">303</div>
-        <div class="dish-name">Temaki de langostino, aguacate y sésamo</div>
+        <h3 class="dish-name">Temaki de langostino, aguacate y sésamo</h3>
         <div class="dish-price">5,60 €</div>
       </div>
     </div>
@@ -1506,7 +1551,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">304</div>
-        <div class="dish-name">Temaki vegetal</div>
+        <h3 class="dish-name">Temaki vegetal</h3>
         <div class="dish-desc">Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo</div>
         <div class="dish-price">4,95 €</div>
       </div>
@@ -1518,7 +1563,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">305</div>
-        <div class="dish-name">Temaki de anguila, aguacate y sésamo</div>
+        <h3 class="dish-name">Temaki de anguila, aguacate y sésamo</h3>
         <div class="dish-price">6,35 €</div>
       </div>
     </div>
@@ -1533,7 +1578,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Especialidades y California</em></div>
+      <h2 class="category-title"><em>Especialidades y California</em></h2>
     </div>
     <div class="section-count">06</div>
   </div>
@@ -1546,7 +1591,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">400</div>
-        <div class="dish-name">Verde roll salmón 2p</div>
+        <h3 class="dish-name">Verde roll salmón 2p</h3>
         <div class="dish-desc">Aguacate, pimiento rojo, lechuga, tortilla, sésamo y salmón</div>
         <div class="dish-price">8,60 €</div>
       </div>
@@ -1558,7 +1603,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">401</div>
-        <div class="dish-name">Verde roll vegetal 2p</div>
+        <h3 class="dish-name">Verde roll vegetal 2p</h3>
         <div class="dish-desc">Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo</div>
         <div class="dish-price">7,30 €</div>
       </div>
@@ -1570,7 +1615,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">402</div>
-        <div class="dish-name">Crunch cali roll 8p</div>
+        <h3 class="dish-name">Crunch cali roll 8p</h3>
         <div class="dish-desc">Cangrejo, pepino, aguacate, cebolla frita y salsa picante</div>
         <div class="dish-price">7,95 €</div>
       </div>
@@ -1583,7 +1628,7 @@
       <div class="dish-card-body">
         <span class="sr-solo">Especialidad de la casa</span>
         <div class="dish-num">403</div>
-        <div class="dish-name">Rainbow roll 8p</div>
+        <h3 class="dish-name">Rainbow roll 8p</h3>
         <div class="dish-desc">Salmón, atún, langostino, dorada, aguacate, cangrejo y pepino</div>
         <div class="dish-price">9,65 €</div>
       </div>
@@ -1595,7 +1640,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">404</div>
-        <div class="dish-name">Dragon roll salmón 8p</div>
+        <h3 class="dish-name">Dragon roll salmón 8p</h3>
         <div class="dish-desc">Salmón, aguacate, cangrejo y pepino</div>
         <div class="dish-price">9,35 €</div>
       </div>
@@ -1607,7 +1652,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">405</div>
-        <div class="dish-name">Dragon roll atún 8p</div>
+        <h3 class="dish-name">Dragon roll atún 8p</h3>
         <div class="dish-desc">Atún, aguacate, cangrejo y pepino</div>
         <div class="dish-price">9,65 €</div>
       </div>
@@ -1620,7 +1665,7 @@
       <div class="dish-card-body">
         <span class="sr-solo">Especialidad de la casa</span>
         <div class="dish-num">406</div>
-        <div class="dish-name">Tottori roll 8p</div>
+        <h3 class="dish-name">Tottori roll 8p</h3>
         <div class="dish-desc">Atún, cangrejo, aguacate, pepino y salsa picante</div>
         <div class="dish-price">11,30 €</div>
       </div>
@@ -1632,7 +1677,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">407</div>
-        <div class="dish-name">Salmón ikura roll 8p</div>
+        <h3 class="dish-name">Salmón ikura roll 8p</h3>
         <div class="dish-desc">Salmón, huevos de salmón, queso, cangrejo y aguacate</div>
         <div class="dish-price">11,60 €</div>
       </div>
@@ -1644,7 +1689,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">408</div>
-        <div class="dish-name">California de cangrejo 8p</div>
+        <h3 class="dish-name">California de cangrejo 8p</h3>
         <div class="dish-desc">Cangrejo, aguacate y sésamo</div>
         <div class="dish-price">8,30 €</div>
       </div>
@@ -1656,7 +1701,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">409</div>
-        <div class="dish-name">California masago 8p</div>
+        <h3 class="dish-name">California masago 8p</h3>
         <div class="dish-desc">Cangrejo, aguacate y masago</div>
         <div class="dish-price">8,30 €</div>
       </div>
@@ -1668,7 +1713,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">410</div>
-        <div class="dish-name">California de salmón 8p</div>
+        <h3 class="dish-name">California de salmón 8p</h3>
         <div class="dish-desc">Salmón, aguacate y sésamo</div>
         <div class="dish-price">8,35 €</div>
       </div>
@@ -1680,7 +1725,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">411</div>
-        <div class="dish-name">California de atún 8p</div>
+        <h3 class="dish-name">California de atún 8p</h3>
         <div class="dish-desc">Atún, aguacate y sésamo</div>
         <div class="dish-price">8,65 €</div>
       </div>
@@ -1692,7 +1737,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">412</div>
-        <div class="dish-name">Spicy roll salmón 9p</div>
+        <h3 class="dish-name">Spicy roll salmón 9p</h3>
         <div class="dish-desc">Salmón, aguacate, pepino y salsa picante</div>
         <div class="dish-price">8,50 €</div>
       </div>
@@ -1704,7 +1749,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">413</div>
-        <div class="dish-name">Spicy roll atún 9p</div>
+        <h3 class="dish-name">Spicy roll atún 9p</h3>
         <div class="dish-desc">Atún, aguacate, pepino y salsa picante</div>
         <div class="dish-price">8,80 €</div>
       </div>
@@ -1716,7 +1761,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">414</div>
-        <div class="dish-name">Spicy roll cangrejo 9p</div>
+        <h3 class="dish-name">Spicy roll cangrejo 9p</h3>
         <div class="dish-desc">Cangrejo, aguacate, pepino y salsa picante</div>
         <div class="dish-price">8,30 €</div>
       </div>
@@ -1728,7 +1773,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">415</div>
-        <div class="dish-name">Crunch cali roll con salmón 8p</div>
+        <h3 class="dish-name">Crunch cali roll con salmón 8p</h3>
         <div class="dish-desc">Salmón, pepino, aguacate, cebolla frita y salsa picante</div>
         <div class="dish-price">8,65 €</div>
       </div>
@@ -1740,7 +1785,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">418</div>
-        <div class="dish-name">California de pollo 8p</div>
+        <h3 class="dish-name">California de pollo 8p</h3>
         <div class="dish-price">8,60 €</div>
       </div>
     </div>
@@ -1751,7 +1796,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">419</div>
-        <div class="dish-name">Rollin salmón cheese 6p</div>
+        <h3 class="dish-name">Rollin salmón cheese 6p</h3>
         <div class="dish-price">7,65 €</div>
       </div>
     </div>
@@ -1762,7 +1807,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">420</div>
-        <div class="dish-name">Uramaki yamasa</div>
+        <h3 class="dish-name">Uramaki yamasa</h3>
         <div class="dish-price">12,95 €</div>
       </div>
     </div>
@@ -1773,7 +1818,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">421</div>
-        <div class="dish-name">Uramaki salmón flameado</div>
+        <h3 class="dish-name">Uramaki salmón flameado</h3>
         <div class="dish-price">9,90 €</div>
       </div>
     </div>
@@ -1784,7 +1829,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">422</div>
-        <div class="dish-name">Uramaki foie gras</div>
+        <h3 class="dish-name">Uramaki foie gras</h3>
         <div class="dish-price">13,60 €</div>
       </div>
     </div>
@@ -1795,7 +1840,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">431</div>
-        <div class="dish-name">Dragon roll anguila 8p</div>
+        <h3 class="dish-name">Dragon roll anguila 8p</h3>
         <div class="dish-price">13,30 €</div>
       </div>
     </div>
@@ -1810,7 +1855,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Gunkan</em></div>
+      <h2 class="category-title"><em>Gunkan</em></h2>
     </div>
     <div class="section-count">07</div>
   </div>
@@ -1823,7 +1868,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">501</div>
-        <div class="dish-name">Gunkan de ikura (huevos de salmón)</div>
+        <h3 class="dish-name">Gunkan de ikura (huevos de salmón)</h3>
         <div class="dish-price">3,95 €</div>
       </div>
     </div>
@@ -1834,7 +1879,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">502</div>
-        <div class="dish-name">Gunkan de tobikko rojo</div>
+        <h3 class="dish-name">Gunkan de tobikko rojo</h3>
         <div class="dish-price">3,85 €</div>
       </div>
     </div>
@@ -1845,7 +1890,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">503</div>
-        <div class="dish-name">Gunkan de tobikko verde</div>
+        <h3 class="dish-name">Gunkan de tobikko verde</h3>
         <div class="dish-price">3,85 €</div>
       </div>
     </div>
@@ -1856,7 +1901,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">504</div>
-        <div class="dish-name">Gunkan de salmón picante</div>
+        <h3 class="dish-name">Gunkan de salmón picante</h3>
         <div class="dish-price">3,35 €</div>
       </div>
     </div>
@@ -1867,7 +1912,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">505</div>
-        <div class="dish-name">Gunkan de atún picante</div>
+        <h3 class="dish-name">Gunkan de atún picante</h3>
         <div class="dish-price">3,55 €</div>
       </div>
     </div>
@@ -1878,7 +1923,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">506</div>
-        <div class="dish-name">Gunkan de cangrejo</div>
+        <h3 class="dish-name">Gunkan de cangrejo</h3>
         <div class="dish-price">2,85 €</div>
       </div>
     </div>
@@ -1889,7 +1934,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">507</div>
-        <div class="dish-name">Tulipa de ikura</div>
+        <h3 class="dish-name">Tulipa de ikura</h3>
         <div class="dish-desc">Salmón, huevos de salmón</div>
         <div class="dish-price">4,85 €</div>
       </div>
@@ -1897,11 +1942,11 @@
 
     <div class="dish-card reveal">
       <div class="dish-card-img">
-        <img src="imgcarta/508%20Inari%20de%20Cangrejo.avif" alt="Inari de Cangrejo" loading="lazy" decoding="async" srcset="imgcarta/sm/508%20Inari%20de%20Cangrejo.avif 340w, imgcarta/508%20Inari%20de%20Cangrejo.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
+        <img src="imgcarta/508%20Inari%20de%20Cangrejo.avif" alt="Inari de cangrejo" loading="lazy" decoding="async" srcset="imgcarta/sm/508%20Inari%20de%20Cangrejo.avif 340w, imgcarta/508%20Inari%20de%20Cangrejo.avif 608w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="608" height="608">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">508</div>
-        <div class="dish-name">Inari de Cangrejo</div>
+        <h3 class="dish-name">Inari de cangrejo</h3>
         <div class="dish-price">3,15 €</div>
       </div>
     </div>
@@ -1912,7 +1957,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">509</div>
-        <div class="dish-name">Inari de salmón</div>
+        <h3 class="dish-name">Inari de salmón</h3>
         <div class="dish-price">3,55 €</div>
       </div>
     </div>
@@ -1923,7 +1968,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">510</div>
-        <div class="dish-name">Inari de atún</div>
+        <h3 class="dish-name">Inari de atún</h3>
         <div class="dish-price">3,65 €</div>
       </div>
     </div>
@@ -1938,7 +1983,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Nigiri</em></div>
+      <h2 class="category-title"><em>Nigiri</em></h2>
     </div>
     <div class="section-count">08</div>
   </div>
@@ -1951,7 +1996,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">601</div>
-        <div class="dish-name">Nigiri de salmón 6p</div>
+        <h3 class="dish-name">Nigiri de salmón 6p</h3>
         <div class="dish-price">8,90 €</div>
       </div>
     </div>
@@ -1962,7 +2007,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">602</div>
-        <div class="dish-name">Nigiri de atún 6p</div>
+        <h3 class="dish-name">Nigiri de atún 6p</h3>
         <div class="dish-price">10,50 €</div>
       </div>
     </div>
@@ -1973,7 +2018,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">603</div>
-        <div class="dish-name">Nigiri de langostino 6p</div>
+        <h3 class="dish-name">Nigiri de langostino 6p</h3>
         <div class="dish-price">10,50 €</div>
       </div>
     </div>
@@ -1984,7 +2029,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">604</div>
-        <div class="dish-name">Nigiri de tortilla 6p</div>
+        <h3 class="dish-name">Nigiri de tortilla 6p</h3>
         <div class="dish-price">7,80 €</div>
       </div>
     </div>
@@ -1995,7 +2040,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">605</div>
-        <div class="dish-name">Nigiri de anguila 6p</div>
+        <h3 class="dish-name">Nigiri de anguila 6p</h3>
         <div class="dish-price">11,80 €</div>
       </div>
     </div>
@@ -2006,7 +2051,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">606</div>
-        <div class="dish-name">Nigiri de dorada 6p</div>
+        <h3 class="dish-name">Nigiri de dorada 6p</h3>
         <div class="dish-price">9,20 €</div>
       </div>
     </div>
@@ -2017,7 +2062,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">607</div>
-        <div class="dish-name">Nigiri de camarón 6p</div>
+        <h3 class="dish-name">Nigiri de camarón 6p</h3>
         <div class="dish-price">11,50 €</div>
       </div>
     </div>
@@ -2028,7 +2073,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">608</div>
-        <div class="dish-name">Nigiri de tofu 6p</div>
+        <h3 class="dish-name">Nigiri de tofu 6p</h3>
         <div class="dish-price">7,80 €</div>
       </div>
     </div>
@@ -2039,7 +2084,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">609</div>
-        <div class="dish-name">Nigiri de vieira 6p</div>
+        <h3 class="dish-name">Nigiri de vieira 6p</h3>
         <div class="dish-price">12,50 €</div>
       </div>
     </div>
@@ -2050,7 +2095,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">610</div>
-        <div class="dish-name">Nigiri de salmón flambeado 6p</div>
+        <h3 class="dish-name">Nigiri de salmón flambeado 6p</h3>
         <div class="dish-desc">Salmón y salsa mayonesa</div>
         <div class="dish-price">9,50 €</div>
       </div>
@@ -2066,7 +2111,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Chirashi Tataki</em></div>
+      <h2 class="category-title"><em>Chirashi Tataki</em></h2>
     </div>
     <div class="section-count">09</div>
   </div>
@@ -2080,7 +2125,7 @@
       <div class="dish-card-body">
         <span class="sr-solo">Especialidad de la casa</span>
         <div class="dish-num">700</div>
-        <div class="dish-name">Paste de Tottori</div>
+        <h3 class="dish-name">Paste de Tottori</h3>
         <div class="dish-desc">Atún, salmón, aguacate, menta y almendras</div>
         <div class="dish-price">12,30 €</div>
       </div>
@@ -2088,11 +2133,11 @@
 
     <div class="dish-card reveal">
       <div class="dish-card-img">
-        <img src="imgcarta/701%20Chirashi%20de%20Salm%C3%B3n.avif" alt="Chirashi de Salmón" loading="lazy" decoding="async" srcset="imgcarta/sm/701%20Chirashi%20de%20Salm%C3%B3n.avif 340w, imgcarta/701%20Chirashi%20de%20Salm%C3%B3n.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
+        <img src="imgcarta/701%20Chirashi%20de%20Salm%C3%B3n.avif" alt="Chirashi de salmón" loading="lazy" decoding="async" srcset="imgcarta/sm/701%20Chirashi%20de%20Salm%C3%B3n.avif 340w, imgcarta/701%20Chirashi%20de%20Salm%C3%B3n.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">701</div>
-        <div class="dish-name">Chirashi de Salmón</div>
+        <h3 class="dish-name">Chirashi de salmón</h3>
         <div class="dish-price">10,30 €</div>
       </div>
     </div>
@@ -2103,7 +2148,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">702</div>
-        <div class="dish-name">Chirashi variado</div>
+        <h3 class="dish-name">Chirashi variado</h3>
         <div class="dish-desc">Atún, salmón y anguila</div>
         <div class="dish-price">13,60 €</div>
       </div>
@@ -2115,7 +2160,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">703</div>
-        <div class="dish-name">Tataki de atún</div>
+        <h3 class="dish-name">Tataki de atún</h3>
         <div class="dish-price">11,60 €</div>
       </div>
     </div>
@@ -2126,7 +2171,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">704</div>
-        <div class="dish-name">Tataki de salmón</div>
+        <h3 class="dish-name">Tataki de salmón</h3>
         <div class="dish-price">10,60 €</div>
       </div>
     </div>
@@ -2141,7 +2186,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Sashimi</em></div>
+      <h2 class="category-title"><em>Sashimi</em></h2>
     </div>
     <div class="section-count">10</div>
   </div>
@@ -2154,7 +2199,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">705</div>
-        <div class="dish-name">Sashimi de salmón</div>
+        <h3 class="dish-name">Sashimi de salmón</h3>
         <div class="dish-price">13,60 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 6 piezas — 9,60 €</div>
       </div>
@@ -2166,7 +2211,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">706</div>
-        <div class="dish-name">Sashimi de atún</div>
+        <h3 class="dish-name">Sashimi de atún</h3>
         <div class="dish-price">14,50 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 6 piezas — 10,30 €</div>
       </div>
@@ -2178,7 +2223,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">707</div>
-        <div class="dish-name">Sashimi variado</div>
+        <h3 class="dish-name">Sashimi variado</h3>
         <div class="dish-price">17,50 €</div>
         <div class="dish-desc" style="margin-top:6px;">+ 6 piezas — 12,50 €</div>
       </div>
@@ -2190,7 +2235,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">710</div>
-        <div class="dish-name">Poke de salmón</div>
+        <h3 class="dish-name">Poke de salmón</h3>
         <div class="dish-price">11,95 €</div>
       </div>
     </div>
@@ -2201,7 +2246,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">711</div>
-        <div class="dish-name">Poke pollo</div>
+        <h3 class="dish-name">Poke pollo</h3>
         <div class="dish-price">10,95 €</div>
       </div>
     </div>
@@ -2216,7 +2261,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Menús Sushi</em></div>
+      <h2 class="category-title"><em>Menús Sushi</em></h2>
     </div>
     <div class="section-count">11</div>
   </div>
@@ -2229,7 +2274,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">800</div>
-        <div class="dish-name">Maki combinado</div>
+        <h3 class="dish-name">Maki combinado</h3>
         <div class="dish-desc">6p salmón, 6p atún, 6p aguacate, 6p cangrejo</div>
         <div class="dish-price">15,30 €</div>
       </div>
@@ -2241,7 +2286,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">801</div>
-        <div class="dish-name">Menú one</div>
+        <h3 class="dish-name">Menú one</h3>
         <div class="dish-desc">3p nigiri salmón, 3p nigiri atún, 3p maki salmón, 3p maki atún</div>
         <div class="dish-price">11,90 €</div>
       </div>
@@ -2253,7 +2298,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">802</div>
-        <div class="dish-name">Menú two</div>
+        <h3 class="dish-name">Menú two</h3>
         <div class="dish-desc">6p nigiri salmón, 6p california salmón</div>
         <div class="dish-price">13,30 €</div>
       </div>
@@ -2265,7 +2310,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">803</div>
-        <div class="dish-name">Menú three</div>
+        <h3 class="dish-name">Menú three</h3>
         <div class="dish-desc">4p nigiri salmón, 4p nigiri atún, 2p maki atún, 2p maki salmón, 2p california salmón</div>
         <div class="dish-price">15,30 €</div>
       </div>
@@ -2277,7 +2322,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">804</div>
-        <div class="dish-name">Menú four</div>
+        <h3 class="dish-name">Menú four</h3>
         <div class="dish-desc">1p nigiri salmón, 1p nigiri atún, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo</div>
         <div class="dish-price">16,90 €</div>
       </div>
@@ -2289,7 +2334,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">805</div>
-        <div class="dish-name">Maxi maki 1</div>
+        <h3 class="dish-name">Maxi maki 1</h3>
         <div class="dish-desc">6p maki salmón, 6p maki atún y 6p spicy atún</div>
         <div class="dish-price">15,90 €</div>
       </div>
@@ -2301,7 +2346,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">806</div>
-        <div class="dish-name">Maxi maki 2</div>
+        <h3 class="dish-name">Maxi maki 2</h3>
         <div class="dish-desc">6p verde salmón, 6p california salmón, 6p maki salmón</div>
         <div class="dish-price">15,60 €</div>
       </div>
@@ -2313,7 +2358,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">807</div>
-        <div class="dish-name">Combinación 1 (17 piezas)</div>
+        <h3 class="dish-name">Combinación 1 (17 piezas)</h3>
         <div class="dish-desc">Nigiri salmón, nigiri atún, nigiri langostino, nigiri dorada, nigiri anguila, ikura y california salmón con mango</div>
         <div class="dish-price">26,00 €</div>
       </div>
@@ -2325,7 +2370,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">808</div>
-        <div class="dish-name">Combinación 2 (24 piezas)</div>
+        <h3 class="dish-name">Combinación 2 (24 piezas)</h3>
         <div class="dish-desc">Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobikko, makis de atún y salmón, california de masago y california de salmón</div>
         <div class="dish-price">31,60 €</div>
       </div>
@@ -2337,7 +2382,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">809</div>
-        <div class="dish-name">Combinación 3 (42 piezas)</div>
+        <h3 class="dish-name">Combinación 3 (42 piezas)</h3>
         <div class="dish-desc">Nigiris de atún, langostino, dorada, salmón; gunkan de masago, tobikko; makis de salmón y atún; sashimi de salmón y atún; california de salmón</div>
         <div class="dish-price">45,00 €</div>
       </div>
@@ -2349,7 +2394,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">810</div>
-        <div class="dish-name">Combinación 4 (58 piezas)</div>
+        <h3 class="dish-name">Combinación 4 (58 piezas)</h3>
         <div class="dish-desc">Nigiris de langostino, camarón, vieira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón</div>
         <div class="dish-price">63,00 €</div>
       </div>
@@ -2362,7 +2407,7 @@
       <div class="dish-card-body">
         <span class="sr-solo">Especialidad de la casa</span>
         <div class="dish-num">811</div>
-        <div class="dish-name">Combinación 5 (44 piezas)</div>
+        <h3 class="dish-name">Combinación 5 (44 piezas)</h3>
         <div class="dish-desc">6p spicy roll salmón, 4p crunch cali roll, 6p maki de atún, 6p maki de aguacate, 6p maki de salmón, 6p maki de cangrejo, 2p nigiri de salmón, 2p nigiri de atún, 2p langostino, 4p dragon roll wakame</div>
         <div class="dish-price">39,90 €</div>
       </div>
@@ -2378,7 +2423,7 @@
   <div class="section-header reveal">
     <div>
       <div class="section-label">Nuestra carta</div>
-      <div class="category-title"><em>Postres</em></div>
+      <h2 class="category-title"><em>Postres</em></h2>
     </div>
     <div class="section-count">12</div>
   </div>
@@ -2391,7 +2436,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">951</div>
-        <div class="dish-name">Mochi de fresa, chocolate o té verde 1p</div>
+        <h3 class="dish-name">Mochi de fresa, chocolate o té verde 1p</h3>
         <div class="dish-price">4,25 €</div>
       </div>
     </div>
@@ -2402,7 +2447,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">952</div>
-        <div class="dish-name">Torayaki 1p</div>
+        <h3 class="dish-name">Torayaki 1p</h3>
         <div class="dish-price">4,65 €</div>
       </div>
     </div>
@@ -2413,7 +2458,7 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">953</div>
-        <div class="dish-name">Helado de sésamo negro o té verde 2 bolas</div>
+        <h3 class="dish-name">Helado de sésamo negro o té verde 2 bolas</h3>
         <div class="dish-price">4,25 €</div>
       </div>
     </div>
@@ -2424,18 +2469,18 @@
       </div>
       <div class="dish-card-body">
         <div class="dish-num">954</div>
-        <div class="dish-name">Tiramisú de té verde</div>
+        <h3 class="dish-name">Tiramisú de té verde</h3>
         <div class="dish-price">4,55 €</div>
       </div>
     </div>
 
     <div class="dish-card reveal" data-sabores="Yogurt|Coco|Chocolate">
       <div class="dish-card-img">
-        <img src="imgcarta/955%20Mochi%20de%20Yogurt%2C%20Coco%20o%20chocolate%202p.avif" alt="Mochi de Yogurt, Coco o chocolate 2p" loading="lazy" decoding="async" srcset="imgcarta/sm/955%20Mochi%20de%20Yogurt%2C%20Coco%20o%20chocolate%202p.avif 340w, imgcarta/955%20Mochi%20de%20Yogurt%2C%20Coco%20o%20chocolate%202p.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
+        <img src="imgcarta/955%20Mochi%20de%20Yogurt%2C%20Coco%20o%20chocolate%202p.avif" alt="Mochi de yogur, coco o chocolate 2p" loading="lazy" decoding="async" srcset="imgcarta/sm/955%20Mochi%20de%20Yogurt%2C%20Coco%20o%20chocolate%202p.avif 340w, imgcarta/955%20Mochi%20de%20Yogurt%2C%20Coco%20o%20chocolate%202p.avif 671w" sizes="(max-width:380px) 92vw, (max-width:640px) 47vw, (max-width:1024px) 31vw, 24vw" width="671" height="671">
       </div>
       <div class="dish-card-body">
         <div class="dish-num">955</div>
-        <div class="dish-name">Mochi de Yogurt, Coco o chocolate 2p</div>
+        <h3 class="dish-name">Mochi de yogur, coco o chocolate 2p</h3>
         <div class="dish-price">4,55 €</div>
       </div>
     </div>
@@ -2443,7 +2488,11 @@
   </div>
 </section>
 
+<p class="carta-legal">Precios en euros, IVA incluido. ¿Tienes alguna alergia o intolerancia alimentaria? Consúltanos antes de pedir: tenemos a tu disposición la información de alérgenos de todos los platos.</p>
+
 <div class="divider-section"></div>
+
+</main>
 
 <footer>
   <div class="footer-logo">TOTTORI <span>Restaurant japonès · Gavà</span></div>
@@ -2454,7 +2503,7 @@
     <li><a href="index.html#reservas">Reservas</a></li>
     <li><a href="avisolegal.html">Aviso Legal</a></li>
   </ul>
-  <div class="footer-copy">© 2026 Tottori Gavà · Barcelona</div>
+  <div class="footer-copy">© <span data-anio>2026</span> Tottori Gavà · Barcelona</div>
 </footer>
 
 
@@ -2510,7 +2559,7 @@
   <div class="pd-vista" id="pdVistaPedido">
     <div class="pd-cuerpo">
       <div class="pd-vacio" id="pdVacio">
-        <div class="pd-vacio-kanji" aria-hidden="true">注文</div>
+        <div class="pd-vacio-kanji" lang="ja" aria-hidden="true">注文</div>
         <p>Tu pedido está vacío</p>
         <div class="pd-sub">Pulsa «Añadir» en los platos que quieras y vuelve aquí para enviarnos el pedido por WhatsApp.</div>
         <button type="button" class="pd-btn" id="pdSeguir">Ver la carta</button>
@@ -2650,11 +2699,17 @@
 <div class="pd-aviso" id="pdAviso" role="status" aria-live="polite"></div>
 <div class="sr-solo" id="pdVivo" aria-live="polite"></div>
 
-<script src="comun.js"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function () {   // comun.js (defer) ya se ha ejecutado
   /* ── Altura real del nav: la barra de categorías se pega justo debajo ── */
-  const setNavH = () => document.documentElement.style.setProperty('--nav-h', navbar.offsetHeight + 'px');
-  setNavH();
+  const usanNavH = document.querySelectorAll('.carta-toolbar, .carta-section');
+  let navH = 0;
+  const setNavH = () => {
+    const h = navbar.offsetHeight;
+    if (h === navH) return;
+    navH = h;
+    usanNavH.forEach(n => n.style.setProperty('--nav-h', h + 'px'));   // solo en quien la usa (ver @property --nav-h)
+  };
   window.addEventListener('resize', setNavH, { passive: true });
   window.addEventListener('scroll', () => { setNavH(); }, { passive: true, once: true });
   navbar.addEventListener('transitionend', setNavH);
@@ -2745,7 +2800,7 @@
       esperando = true;
       requestAnimationFrame(() => { marcarPorScroll(); esperando = false; });
     }, { passive: true });
-    marcarPorScroll();
+    requestAnimationFrame(marcarPorScroll);   // en el primer fotograma, con la página ya preparada
   })();
 
   /* ── Volver arriba ── */
@@ -2755,6 +2810,9 @@
     bt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', () => bt.classList.toggle('show', window.scrollY > 900), { passive: true });
   })();
+
+  requestAnimationFrame(setNavH);   // después de marcarPorScroll: primero se lee y al final se escribe
+});
 </script>
 
 <script>
@@ -2766,7 +2824,7 @@
    plato que ya está en el pedido) y las que llevan
    data-sabores piden elegir sabor. No pasa nada por ningún servidor: el pedido
    se abre ya escrito en WhatsApp y el cliente lo envía desde su teléfono. */
-(function(){
+document.addEventListener('DOMContentLoaded', function () {   // comun.js (defer) ya se ha ejecutado
   // WHATSAPP (número que recibe los pedidos) y el horario están en comun.js
   const MINIMO_DOMICILIO = 1800;           // pedido mínimo a domicilio, en céntimos
   const CADUCIDAD = 12 * 60 * 60 * 1000;   // un pedido que nadie toca en 12 h se descarta
@@ -2774,7 +2832,7 @@
 
   const $ = id => document.getElementById(id);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const centimos = t => { const m = /(\d+)(?:[.,](\d{1,2}))?/.exec(t || ''); return m ? +m[1] * 100 + +(m[2] || '0').padEnd(2, '0') : null; };
   const euros = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
   const leer = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
@@ -3232,12 +3290,12 @@
     $('pdRecordar').checked = true;
   }
   pintarBarra(false);
-})();
+});
 </script>
 
 <div class="mobile-actions" role="navigation" aria-label="Acciones rápidas">
-  <a href="tel:936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
-  <a class="ma-wa" href="#como-pedir" aria-label="Pedido online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
+  <a href="tel:+34936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
+  <a class="ma-wa" href="#como-pedir" aria-label="Pedir online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
   <a href="menu.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 003 3v7M7 3v6M10 3v6"/><path d="M18 3c-1.5 2-2 4-2 7h4c0-3-.5-5-2-7zM18 10v11"/></svg><span>Menú día</span></a>
   <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
 </div>
@@ -3245,7 +3303,7 @@
 
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Menu","name":"Carta de Tottori Gavà","inLanguage":"es","url":"https://tottorigava.com/carta.html","provider":{"@type":"Restaurant","name":"Tottori Gavà","@id":"https://tottorigava.com/#restaurante"},"hasMenuSection":[{"@type":"MenuSection","name":"Entrantes","hasMenuItem":[{"@type":"MenuItem","name":"Edamame","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada wakame","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada tottori","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sopa de miso","offers":{"@type":"Offer","price":"4.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de verduras","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de pollo","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba con gambas","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakimeshi","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gyoza de carne","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollito de marisco","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chicken teriyaki","offers":{"@type":"Offer","price":"6.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tempura batter mix","description":"Selección de tempuras de gambas, zanahoria, calabaza, cebolla, pimiento y berenjena","offers":{"@type":"Offer","price":"10.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Oyakodon","description":"Pollo crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Katsudon","description":"Chuleta crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz blanco","offers":{"@type":"Offer","price":"3.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz con huevo","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Takoyaki","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada de salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Makis","hasMenuItem":[{"@type":"MenuItem","name":"Makis de salmón","description":"6 piezas","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de atún","description":"6 piezas","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de anguila","description":"6 piezas","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de langostino","description":"6 piezas","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de aguacate","description":"6 piezas","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de cangrejo","description":"6 piezas","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de tortilla","description":"6 piezas","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de pepino","description":"6 piezas","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 6p","description":"Salmón, atún y aguacate","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 12p","description":"Salmón, atún, langostino, aguacate","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de pollo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maki de Queso","description":"6 piezas","offers":{"@type":"Offer","price":"4.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Verde Makis","hasMenuItem":[{"@type":"MenuItem","name":"Verde maki de salmón y aguacate 6p","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de atún y aguacate 6p","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de langostino y aguacate 6p","offers":{"@type":"Offer","price":"7.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de cangrejo y aguacate 6p","offers":{"@type":"Offer","price":"6.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Futomakis","hasMenuItem":[{"@type":"MenuItem","name":"Futomaki de cangrejo, aguacate y queso 8p","offers":{"@type":"Offer","price":"9.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, mango y langostino","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón y aguacate 8p","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de atún y aguacate 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de tempura de gambas 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, queso y mango 8p","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de pollo crujiente 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de Cangrejo 8p","description":"Ensalada, mayonesa masago, y cangrejo rebozado","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Temakis","hasMenuItem":[{"@type":"MenuItem","name":"Temaki de salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de atún, aguacate y sésamo","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de langostino, aguacate y sésamo","offers":{"@type":"Offer","price":"5.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki vegetal","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"4.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de anguila, aguacate y sésamo","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Especialidades y California","hasMenuItem":[{"@type":"MenuItem","name":"Verde roll salmón 2p","description":"Aguacate, pimiento rojo, lechuga, tortilla, sésamo y salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde roll vegetal 2p","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll 8p","description":"Cangrejo, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"7.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rainbow roll 8p","description":"Salmón, atún, langostino, dorada, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll salmón 8p","description":"Salmón, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll atún 8p","description":"Atún, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tottori roll 8p","description":"Atún, cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"11.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salmón ikura roll 8p","description":"Salmón, huevos de salmón, queso, cangrejo y aguacate","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de cangrejo 8p","description":"Cangrejo, aguacate y sésamo","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California masago 8p","description":"Cangrejo, aguacate y masago","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de salmón 8p","description":"Salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"8.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de atún 8p","description":"Atún, aguacate y sésamo","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll salmón 9p","description":"Salmón, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll atún 9p","description":"Atún, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll cangrejo 9p","description":"Cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll con salmón 8p","description":"Salmón, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de pollo 8p","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollin salmón cheese 6p","offers":{"@type":"Offer","price":"7.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki yamasa","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki salmón flameado","offers":{"@type":"Offer","price":"9.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki foie gras","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll anguila 8p","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Gunkan","hasMenuItem":[{"@type":"MenuItem","name":"Gunkan de ikura (huevos de salmón)","offers":{"@type":"Offer","price":"3.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko rojo","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko verde","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de salmón picante","offers":{"@type":"Offer","price":"3.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de atún picante","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de cangrejo","offers":{"@type":"Offer","price":"2.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tulipa de ikura","description":"Salmón, huevos de salmón","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de Cangrejo","offers":{"@type":"Offer","price":"3.15","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de salmón","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de atún","offers":{"@type":"Offer","price":"3.65","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Nigiri","hasMenuItem":[{"@type":"MenuItem","name":"Nigiri de salmón 6p","offers":{"@type":"Offer","price":"8.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de atún 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de langostino 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tortilla 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de anguila 6p","offers":{"@type":"Offer","price":"11.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de dorada 6p","offers":{"@type":"Offer","price":"9.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de camarón 6p","offers":{"@type":"Offer","price":"11.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tofu 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de vieira 6p","offers":{"@type":"Offer","price":"12.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de salmón flambeado 6p","description":"Salmón y salsa mayonesa","offers":{"@type":"Offer","price":"9.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Chirashi Tataki","hasMenuItem":[{"@type":"MenuItem","name":"Paste de Tottori","description":"Atún, salmón, aguacate, menta y almendras","offers":{"@type":"Offer","price":"12.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi de Salmón","offers":{"@type":"Offer","price":"10.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi variado","description":"Atún, salmón y anguila","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de atún","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de salmón","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Sashimi","hasMenuItem":[{"@type":"MenuItem","name":"Sashimi de salmón","description":"9 piezas","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi de atún","description":"9 piezas","offers":{"@type":"Offer","price":"14.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi variado","description":"9 piezas","offers":{"@type":"Offer","price":"17.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke de salmón","offers":{"@type":"Offer","price":"11.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke pollo","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Menús Sushi","hasMenuItem":[{"@type":"MenuItem","name":"Maki combinado","description":"6p salmón, 6p atún, 6p aguacate, 6p cangrejo","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú one","description":"3p nigiri salmón, 3p nigiri atún, 3p maki salmón, 3p maki atún","offers":{"@type":"Offer","price":"11.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú two","description":"6p nigiri salmón, 6p california salmón","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú three","description":"4p nigiri salmón, 4p nigiri atún, 2p maki atún, 2p maki salmón, 2p california salmón","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú four","description":"1p nigiri salmón, 1p nigiri atún, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo","offers":{"@type":"Offer","price":"16.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 1","description":"6p maki salmón, 6p maki atún y 6p spicy atún","offers":{"@type":"Offer","price":"15.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 2","description":"6p verde salmón, 6p california salmón, 6p maki salmón","offers":{"@type":"Offer","price":"15.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 1 (17 piezas)","description":"Nigiri salmón, nigiri atún, nigiri langostino, nigiri dorada, nigiri anguila, ikura y california salmón con mango","offers":{"@type":"Offer","price":"26.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 2 (24 piezas)","description":"Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobikko, makis de atún y salmón, california de masago y california de salmón","offers":{"@type":"Offer","price":"31.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 3 (42 piezas)","description":"Nigiris de atún, langostino, dorada, salmón; gunkan de masago, tobikko; makis de salmón y atún; sashimi de salmón y atún; california de salmón","offers":{"@type":"Offer","price":"45.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 4 (58 piezas)","description":"Nigiris de langostino, camarón, vieira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón","offers":{"@type":"Offer","price":"63.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 5 (44 piezas)","description":"6p spicy roll salmón, 4p crunch cali roll, 6p maki de atún, 6p maki de aguacate, 6p maki de salmón, 6p maki de cangrejo, 2p nigiri de salmón, 2p nigiri de atún, 2p langostino, 4p dragon roll wakame","offers":{"@type":"Offer","price":"39.90","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Postres","hasMenuItem":[{"@type":"MenuItem","name":"Mochi de fresa, chocolate o té verde 1p","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Torayaki 1p","offers":{"@type":"Offer","price":"4.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Helado de sésamo negro o té verde 2 bolas","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tiramisú de té verde","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mochi de Yogurt, Coco o chocolate 2p","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}}]}]}
+{"@context":"https://schema.org","@type":"Menu","name":"Carta de Tottori Gavà","inLanguage":"es","url":"https://tottorigava.com/carta.html","provider":{"@type":"Restaurant","name":"Tottori Gavà","@id":"https://tottorigava.com/#restaurante"},"hasMenuSection":[{"@type":"MenuSection","name":"Entrantes","hasMenuItem":[{"@type":"MenuItem","name":"Edamame","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada wakame","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada Tottori","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sopa de miso","offers":{"@type":"Offer","price":"4.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de verduras","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba de pollo","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakisoba con gambas","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Yakimeshi","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gyoza de carne","offers":{"@type":"Offer","price":"6.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollito de marisco","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chicken teriyaki","offers":{"@type":"Offer","price":"6.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tempura batter mix","description":"Selección de tempuras de gambas, zanahoria, calabaza, cebolla, pimiento y berenjena","offers":{"@type":"Offer","price":"10.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Oyakodon","description":"Pollo crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Katsudon","description":"Chuleta crujiente con arroz","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz blanco","offers":{"@type":"Offer","price":"3.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Arroz con huevo","offers":{"@type":"Offer","price":"4.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Takoyaki","offers":{"@type":"Offer","price":"6.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ensalada de salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Makis","hasMenuItem":[{"@type":"MenuItem","name":"Makis de salmón","description":"6 piezas","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de atún","description":"6 piezas","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de anguila","description":"6 piezas","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de langostino","description":"6 piezas","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de aguacate","description":"6 piezas","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de cangrejo","description":"6 piezas","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de tortilla","description":"6 piezas","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de pepino","description":"6 piezas","offers":{"@type":"Offer","price":"4.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 6p","description":"Salmón, atún y aguacate","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis variado 12p","description":"Salmón, atún, langostino, aguacate","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Makis de pollo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maki de queso","description":"6 piezas","offers":{"@type":"Offer","price":"4.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Verde Makis","hasMenuItem":[{"@type":"MenuItem","name":"Verde maki de salmón y aguacate 6p","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de atún y aguacate 6p","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de langostino y aguacate 6p","offers":{"@type":"Offer","price":"7.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde maki de cangrejo y aguacate 6p","offers":{"@type":"Offer","price":"6.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Futomakis","hasMenuItem":[{"@type":"MenuItem","name":"Futomaki de cangrejo, aguacate y queso 8p","offers":{"@type":"Offer","price":"9.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, mango y langostino","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón y aguacate 8p","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de atún y aguacate 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de tempura de gambas 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de salmón, queso y mango 8p","offers":{"@type":"Offer","price":"12.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de pollo crujiente 8p","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Futomaki de cangrejo 8p","description":"Ensalada, mayonesa masago, y cangrejo rebozado","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Temakis","hasMenuItem":[{"@type":"MenuItem","name":"Temaki de salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"5.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de atún, aguacate y sésamo","offers":{"@type":"Offer","price":"5.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de langostino, aguacate y sésamo","offers":{"@type":"Offer","price":"5.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki vegetal","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"4.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Temaki de anguila, aguacate y sésamo","offers":{"@type":"Offer","price":"6.35","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Especialidades y California","hasMenuItem":[{"@type":"MenuItem","name":"Verde roll salmón 2p","description":"Aguacate, pimiento rojo, lechuga, tortilla, sésamo y salmón","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Verde roll vegetal 2p","description":"Aguacate, pimiento rojo, pepino, lechuga, tortilla y sésamo","offers":{"@type":"Offer","price":"7.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll 8p","description":"Cangrejo, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"7.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rainbow roll 8p","description":"Salmón, atún, langostino, dorada, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll salmón 8p","description":"Salmón, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll atún 8p","description":"Atún, aguacate, cangrejo y pepino","offers":{"@type":"Offer","price":"9.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tottori roll 8p","description":"Atún, cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"11.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salmón ikura roll 8p","description":"Salmón, huevos de salmón, queso, cangrejo y aguacate","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de cangrejo 8p","description":"Cangrejo, aguacate y sésamo","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California masago 8p","description":"Cangrejo, aguacate y masago","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de salmón 8p","description":"Salmón, aguacate y sésamo","offers":{"@type":"Offer","price":"8.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de atún 8p","description":"Atún, aguacate y sésamo","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll salmón 9p","description":"Salmón, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll atún 9p","description":"Atún, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spicy roll cangrejo 9p","description":"Cangrejo, aguacate, pepino y salsa picante","offers":{"@type":"Offer","price":"8.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crunch cali roll con salmón 8p","description":"Salmón, pepino, aguacate, cebolla frita y salsa picante","offers":{"@type":"Offer","price":"8.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"California de pollo 8p","offers":{"@type":"Offer","price":"8.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rollin salmón cheese 6p","offers":{"@type":"Offer","price":"7.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki yamasa","offers":{"@type":"Offer","price":"12.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki salmón flameado","offers":{"@type":"Offer","price":"9.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Uramaki foie gras","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dragon roll anguila 8p","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Gunkan","hasMenuItem":[{"@type":"MenuItem","name":"Gunkan de ikura (huevos de salmón)","offers":{"@type":"Offer","price":"3.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko rojo","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de tobikko verde","offers":{"@type":"Offer","price":"3.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de salmón picante","offers":{"@type":"Offer","price":"3.35","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de atún picante","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gunkan de cangrejo","offers":{"@type":"Offer","price":"2.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tulipa de ikura","description":"Salmón, huevos de salmón","offers":{"@type":"Offer","price":"4.85","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de cangrejo","offers":{"@type":"Offer","price":"3.15","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de salmón","offers":{"@type":"Offer","price":"3.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Inari de atún","offers":{"@type":"Offer","price":"3.65","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Nigiri","hasMenuItem":[{"@type":"MenuItem","name":"Nigiri de salmón 6p","offers":{"@type":"Offer","price":"8.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de atún 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de langostino 6p","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tortilla 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de anguila 6p","offers":{"@type":"Offer","price":"11.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de dorada 6p","offers":{"@type":"Offer","price":"9.20","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de camarón 6p","offers":{"@type":"Offer","price":"11.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de tofu 6p","offers":{"@type":"Offer","price":"7.80","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de vieira 6p","offers":{"@type":"Offer","price":"12.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Nigiri de salmón flambeado 6p","description":"Salmón y salsa mayonesa","offers":{"@type":"Offer","price":"9.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Chirashi Tataki","hasMenuItem":[{"@type":"MenuItem","name":"Paste de Tottori","description":"Atún, salmón, aguacate, menta y almendras","offers":{"@type":"Offer","price":"12.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi de salmón","offers":{"@type":"Offer","price":"10.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chirashi variado","description":"Atún, salmón y anguila","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de atún","offers":{"@type":"Offer","price":"11.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tataki de salmón","offers":{"@type":"Offer","price":"10.60","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Sashimi","hasMenuItem":[{"@type":"MenuItem","name":"Sashimi de salmón","description":"9 piezas","offers":{"@type":"Offer","price":"13.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi de atún","description":"9 piezas","offers":{"@type":"Offer","price":"14.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sashimi variado","description":"9 piezas","offers":{"@type":"Offer","price":"17.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke de salmón","offers":{"@type":"Offer","price":"11.95","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poke pollo","offers":{"@type":"Offer","price":"10.95","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Menús Sushi","hasMenuItem":[{"@type":"MenuItem","name":"Maki combinado","description":"6p salmón, 6p atún, 6p aguacate, 6p cangrejo","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú one","description":"3p nigiri salmón, 3p nigiri atún, 3p maki salmón, 3p maki atún","offers":{"@type":"Offer","price":"11.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú two","description":"6p nigiri salmón, 6p california salmón","offers":{"@type":"Offer","price":"13.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú three","description":"4p nigiri salmón, 4p nigiri atún, 2p maki atún, 2p maki salmón, 2p california salmón","offers":{"@type":"Offer","price":"15.30","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Menú four","description":"1p nigiri salmón, 1p nigiri atún, 1p nigiri langostino, 1p nigiri dorada, 4p maki atún, 4p maki salmón y 6p spicy roll cangrejo","offers":{"@type":"Offer","price":"16.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 1","description":"6p maki salmón, 6p maki atún y 6p spicy atún","offers":{"@type":"Offer","price":"15.90","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Maxi maki 2","description":"6p verde salmón, 6p california salmón, 6p maki salmón","offers":{"@type":"Offer","price":"15.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 1 (17 piezas)","description":"Nigiri salmón, nigiri atún, nigiri langostino, nigiri dorada, nigiri anguila, ikura y california salmón con mango","offers":{"@type":"Offer","price":"26.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 2 (24 piezas)","description":"Nigiris de pulpo, anguila, atún, salmón, caballa, dorada, langostino y tortilla; gunkan de masago, tobikko, makis de atún y salmón, california de masago y california de salmón","offers":{"@type":"Offer","price":"31.60","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 3 (42 piezas)","description":"Nigiris de atún, langostino, dorada, salmón; gunkan de masago, tobikko; makis de salmón y atún; sashimi de salmón y atún; california de salmón","offers":{"@type":"Offer","price":"45.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 4 (58 piezas)","description":"Nigiris de langostino, camarón, vieira, anguila, tortilla, dorada, pulpo, caballa, salmón y atún; sashimi de salmón y atún; gunkan de masago y tobikko; makis de salmón y atún; california de salmón; futomaki y verde maki salmón","offers":{"@type":"Offer","price":"63.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Combinación 5 (44 piezas)","description":"6p spicy roll salmón, 4p crunch cali roll, 6p maki de atún, 6p maki de aguacate, 6p maki de salmón, 6p maki de cangrejo, 2p nigiri de salmón, 2p nigiri de atún, 2p langostino, 4p dragon roll wakame","offers":{"@type":"Offer","price":"39.90","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Postres","hasMenuItem":[{"@type":"MenuItem","name":"Mochi de fresa, chocolate o té verde 1p","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Torayaki 1p","offers":{"@type":"Offer","price":"4.65","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Helado de sésamo negro o té verde 2 bolas","offers":{"@type":"Offer","price":"4.25","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tiramisú de té verde","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mochi de yogur, coco o chocolate 2p","offers":{"@type":"Offer","price":"4.55","priceCurrency":"EUR"}}]}]}
 </script>
 
 </body>

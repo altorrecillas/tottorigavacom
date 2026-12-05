@@ -1,6 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    TOTTORI GAVÀ — código común a todas las páginas
-   Lo cargan index, carta, menu y avisolegal justo antes de su propio <script>.
+   Lo cargan index, carta, menu y avisolegal desde su <head> con «defer»: se ejecuta cuando
+   la página ya está leída, sin frenar su pintado. El <script> propio de cada página que
+   use algo de aquí espera a «DOMContentLoaded» (para entonces este fichero ya ha corrido).
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ══ DATOS DEL RESTAURANTE: se cambian aquí y se actualiza toda la web ══════
@@ -80,8 +82,31 @@ const navbar = document.getElementById('navbar');
 if (navbar && !navbar.hasAttribute('data-fija')) {
   const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 80);
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  requestAnimationFrame(onScroll);   // en el primer fotograma: leer el scroll en pleno arranque obliga a maquetar la página a medias
 }
+
+/* ── Modo oscuro / modo blanco ──
+   El blanco es el de los colores de la casa (blanco, rojo y negro): está en comun.css, bajo html[data-tema="blanco"].
+   Lo que elige la visita se guarda en su navegador, y un guion del <head> de cada página lo pone antes de pintar. */
+const temaBtn = document.getElementById('temaBtn');
+function ponerTema(blanco, guardar) {
+  const raiz = document.documentElement;
+  if (blanco) raiz.setAttribute('data-tema', 'blanco'); else raiz.removeAttribute('data-tema');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = blanco ? '#ffffff' : '#0a0806';
+  if (temaBtn) {
+    temaBtn.setAttribute('aria-label', blanco ? 'Cambiar a modo oscuro' : 'Cambiar a modo blanco');
+    temaBtn.title = blanco ? 'Modo oscuro' : 'Modo blanco';
+  }
+  if (guardar) { try { localStorage.setItem('tema', blanco ? 'blanco' : 'oscuro'); } catch (e) {} }
+}
+ponerTema(document.documentElement.getAttribute('data-tema') === 'blanco', false);
+if (temaBtn) temaBtn.addEventListener('click', () => {
+  const blanco = document.documentElement.getAttribute('data-tema') !== 'blanco';
+  ponerTema(blanco, true);
+  medir('tema', { modo: blanco ? 'blanco' : 'oscuro' });
+});
+window.addEventListener('storage', e => { if (e.key === 'tema') ponerTema(e.newValue === 'blanco', false); });   // cambiado en otra pestaña
 
 /* ── Menú móvil ── */
 const hamburger = document.getElementById('hamburger');
@@ -97,8 +122,17 @@ function closeMobile() { setMobile(false); }   // la usan los enlaces del menú 
 if (hamburger && mobileMenu) {
   hamburger.addEventListener('click', () => setMobile(!mobileMenu.classList.contains('open')));
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { closeMobile(); hamburger.focus(); }
+    if (!mobileMenu.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeMobile(); hamburger.focus(); return; }
+    if (e.key !== 'Tab') return;
+    // el tabulador da la vuelta dentro del menú abierto (botón de cerrar + enlaces), sin irse a la página de detrás
+    const f = [hamburger, ...mobileMenu.querySelectorAll('a[href]')];
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
   });
+  // al pasar a pantalla ancha con el menú abierto, se cierra (si no, la página se quedaba sin poder moverse)
+  window.matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) closeMobile(); });
 }
 
 /* ── Aparición progresiva al hacer scroll ── */
@@ -121,7 +155,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update, { passive: true });
-  update();
+  requestAnimationFrame(update);
 })();
 
 /* ── Horario ──
@@ -132,15 +166,40 @@ const DIAS_CORTO = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 const hhmm = (m, fin) => (fin && m === 1440 ? '24' : String(Math.floor(m / 60) % 24).padStart(2, '0')) + ':' + String(m % 60).padStart(2, '0');
 
 const estadoApertura = (function(){
-  function ahoraMadrid() {
-    const f = new Intl.DateTimeFormat('es-ES', {
+  /* La hora de Madrid, esté donde esté quien mira la web. Lo exacto es preguntársela al navegador (Intl), pero
+     preparar ese reloj es lo más lento de todo el arranque de la página. Así que se empieza con la regla del
+     horario de verano europeo (del último domingo de marzo al último de octubre, a la 01:00 UTC), que es
+     inmediata, y en cuanto el navegador queda libre se pasa al reloj de Intl: si algún día cambiara la regla,
+     el cartel se corrige solo en ese momento. */
+  let reloj = null, conIntl = false;
+  const ultimoDomingo = (anio, mes) => {
+    const d = new Date(Date.UTC(anio, mes + 1, 0, 1));       // último día del mes, a la 01:00 UTC
+    return d.getTime() - d.getUTCDay() * 86400000;
+  };
+  function porRegla(ahora) {
+    const t = ahora.getTime(), a = ahora.getUTCFullYear();
+    const verano = t >= ultimoDomingo(a, 2) && t < ultimoDomingo(a, 9);
+    const m = new Date(t + (verano ? 2 : 1) * 3600000);
+    return { dia: m.getUTCDay(), min: m.getUTCHours() * 60 + m.getUTCMinutes() };
+  }
+  function porIntl(ahora) {
+    reloj = reloj || new Intl.DateTimeFormat('es-ES', {
       timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-    }).formatToParts(new Date());
+    });
+    const f = reloj.formatToParts(ahora);
     const g = t => f.find(p => p.type === t).value;
     const wd = { 'dom': 0, 'lun': 1, 'mar': 2, 'mié': 3, 'mie': 3, 'jue': 4, 'vie': 5, 'sáb': 6, 'sab': 6 };
     const key = g('weekday').toLowerCase().replace('.', '').slice(0, 3);
-    return { dia: wd[key] ?? new Date().getDay(), min: +g('hour') * 60 + +g('minute') };
+    return { dia: wd[key] ?? ahora.getDay(), min: +g('hour') % 24 * 60 + +g('minute') };
   }
+  const ahoraMadrid = () => { const ahora = new Date(); return conIntl ? porIntl(ahora) : porRegla(ahora); };
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => {
+    try {
+      const ahora = new Date(), r = porRegla(ahora), i = porIntl(ahora);
+      conIntl = true;
+      if (r.dia !== i.dia || r.min !== i.min) pintarEstadoApertura();
+    } catch (e) { /* navegador sin Intl: se queda con la regla */ }
+  });
   return function() {
     const { dia, min } = ahoraMadrid();
     const hoy = HORARIO[dia];
@@ -163,6 +222,9 @@ function pintarEstadoApertura() {
   });
 }
 pintarEstadoApertura();
+// con la página abierta, el cartel cambia solo a la hora de abrir o cerrar
+setInterval(pintarEstadoApertura, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pintarEstadoApertura(); });
 
 // Días con el mismo horario, agrupados y en orden de lunes a domingo; cada grupo en tramos de días seguidos.
 function horarioGrupos() {
@@ -209,6 +271,22 @@ document.querySelectorAll('[data-anios-desde]').forEach(el => {
   if (n > 0) el.textContent = n;
 });
 
+/* ── Año del pie de página: data-anio muestra el año en curso (no hay que tocarlo cada enero) ── */
+document.querySelectorAll('[data-anio]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+/* ── Foto que no carga: en su lugar queda el rótulo (clase .sin-foto, en comun.css) ── */
+document.querySelectorAll('.dish-card-img img, .menu-card-img img, .g-item img').forEach(im => {
+  const sinFoto = () => {
+    const caja = im.parentElement;
+    caja.classList.add('sin-foto');
+    im.remove();
+    // sin foto no hay nada que ampliar: la caja deja de anunciarse como botón del visor
+    ['role', 'tabindex', 'aria-label'].forEach(at => caja.removeAttribute(at));
+  };
+  if (im.complete && im.getAttribute('src') && !im.naturalWidth) sinFoto();
+  else im.addEventListener('error', sinFoto, { once: true });
+});
+
 /* ── Visor de fotos a pantalla completa ── */
 (function(){
   const lb = document.getElementById('lightbox');
@@ -218,9 +296,6 @@ document.querySelectorAll('[data-anios-desde]').forEach(el => {
   const elDesc = document.getElementById('lbDesc'), elPrice = document.getElementById('lbPrice');
   const elCount = document.getElementById('lbCounter');
   const btPrev = document.getElementById('lbPrev'), btNext = document.getElementById('lbNext');
-  // En la carta las fichas llevan los botones del pedido: allí lo que abre el visor es la foto
-  const conPedido = !!document.getElementById('pdPanel');
-
   const txt = (el, sel) => { const n = el.querySelector(sel); return n ? n.textContent.trim() : ''; };
   const items = [...document.querySelectorAll('.dish-card, .menu-card, .g-item, .strip-item, .about-img, .daily-img')]
     .filter(el => el.querySelector('img'))
@@ -235,12 +310,12 @@ document.querySelectorAll('[data-anios-desde]').forEach(el => {
   if (!items.length) return;
 
   items.forEach((it, i) => {
-    // Con pedido online, para teclado y lectores de pantalla lo que abre el visor es la foto;
-    // con el ratón, toda la ficha salvo los botones del pedido.
-    const disparador = conPedido && it.el.classList.contains('dish-card') ? it.el.querySelector('.dish-card-img') : it.el;
+    // Para teclado y lectores de pantalla lo que abre el visor es la foto (así el nombre, la descripción
+    // y el precio de la ficha se siguen leyendo como texto); con el ratón, toda la ficha salvo los botones del pedido.
+    const disparador = it.el.querySelector('.dish-card-img, .menu-card-img') || it.el;
     disparador.setAttribute('role', 'button');
     disparador.setAttribute('tabindex', '0');
-    if (disparador !== it.el) disparador.setAttribute('aria-label', 'Ver foto: ' + it.name);
+    disparador.setAttribute('aria-label', 'Ampliar la foto: ' + it.name);
     it.el.addEventListener('click', e => { if (!e.target.closest('.pd-ctl')) abrir(i); });
     disparador.addEventListener('keydown', e => {
       if (e.target !== disparador) return;
@@ -249,7 +324,8 @@ document.querySelectorAll('[data-anios-desde]').forEach(el => {
   });
 
   let idx = -1, previo = null;
-  const visibles = () => items.filter(it => !it.el.hidden && it.el.offsetParent !== null);
+  const conFoto = it => !!it.el.querySelector('img');   // una foto que no cargó se quita de la ficha
+  const visibles = () => items.filter(it => !it.el.hidden && it.el.offsetParent !== null && conFoto(it));
 
   function pintar(i) {
     const lista = visibles();
@@ -272,6 +348,7 @@ document.querySelectorAll('[data-anios-desde]').forEach(el => {
   }
 
   function abrir(i) {
+    if (!conFoto(items[i])) return;
     previo = document.activeElement;
     idx = i;
     lb.hidden = false;
@@ -305,6 +382,13 @@ document.querySelectorAll('[data-anios-desde]').forEach(el => {
     if (e.key === 'Escape') cerrar();
     else if (e.key === 'ArrowLeft') mover(-1);
     else if (e.key === 'ArrowRight') mover(1);
+    else if (e.key === 'Tab') {
+      // el tabulador da la vuelta entre los botones del visor, sin irse a la página de detrás
+      const f = [...lb.querySelectorAll('button')].filter(b => !b.hidden);
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
   });
 
   /* gestos: deslizar para cambiar o cerrar */
